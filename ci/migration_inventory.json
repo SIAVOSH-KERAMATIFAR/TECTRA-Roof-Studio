@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "cb81983e16f86fe4706e68f50a6a43630ffdb9de",
+  "inventory_as_of_parent": "3936e759331c203fce9f2e2d447969b15ead8cb8",
   "public_migration_complete": false,
   "imported": [
     {
@@ -43,6 +43,14 @@
       "git_blob_sha1": "b52a0bef917b8be084e70a85a3dd4a4bcd14f88e"
     },
     {
+      "path": "project/CURRENT_ASSIGNMENT.md",
+      "git_blob_sha1": "23f847aaee1c82e3439eacca718cbee2cc04b6b1"
+    },
+    {
+      "path": "project/DEVELOPMENT_PROTOCOL.md",
+      "git_blob_sha1": "b483f92f937588cc0be9f2748607319758b7f743"
+    },
+    {
       "path": "project/PROJECT_STATE.json",
       "git_blob_sha1": "c285c1baf857f21abb66cf414ad7717cc1dfd866"
     },
@@ -73,6 +81,10 @@
     {
       "path": "ROLLBACK.bat",
       "git_blob_sha1": "99020e715e2bee2f089aa7adecd3c7d9a87cf15f"
+    },
+    {
+      "path": "START_HERE.md",
+      "git_blob_sha1": "d0bebff620a0ce1ca344f6a9cfe4baae21ff6a46"
     },
     {
       "path": "START_TECTRA.bat",
@@ -464,5 +476,5 @@
     }
   ],
   "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
-  "unclassified_or_pending": 92
+  "unclassified_or_pending": 89
 }
