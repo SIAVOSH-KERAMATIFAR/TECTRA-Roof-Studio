@@ -21,11 +21,8 @@ try:
     lock=File.Open(path,FileMode.OpenOrCreate,FileAccess.ReadWrite,getattr(FileShare,'None'))
     extension=os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     from tectra_roof.ui.application import PRODUCT_VERSION
-    from tectra_roof.core.version import version_tuple
-    from tectra_roof.ui.inspection import inspect
-    # The additive workstream deliberately has no release authorization or regenerated marker.
-    if version_tuple(PRODUCT_VERSION)<(0,3,0) or inspect(extension,PRODUCT_VERSION)[0]['status']!='verified':
-        raise RuntimeError('A007 requires a separately approved, version-consistent verified installation')
+    from tectra_roof.core.candidate_authorization import assert_installed_candidate
+    assert_installed_candidate(extension,PRODUCT_VERSION,local)
     from tectra_roof.ui.architectural_command import launch
     message=launch(__revit__,local)
 except ValueError as error:
