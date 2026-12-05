@@ -9,6 +9,7 @@ from tectra_roof.modules.roof_design import fillet, validate_patches
 from tectra_roof.modules.design_plan import DesignPlan, parse_patches, parse_supports, chain_lines, native_slope_edge
 from tectra_roof.adapters.architectural_writer import RevitWriter, from_xyz, patch_from_face, roof_vertical_thickness, _same_points
 from tectra_roof.core.model_operation import OperationGuard, safe_rollback_observed
+from tectra_roof.modules.quantity_preview import quantities
 
 XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Roof and truss designer"
@@ -251,6 +252,11 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             msg='%d patch(es), %.2f m2 plan area; %d frame(s), %d native framing members.'%(len(plan.patches),sum(p.area for p in plan.patches),len(all_frames),plan.member_count)
             if span: msg+=' Supported spans %.2f to %.2f m.'%(min(span),max(span))
             msg+=' %d purlins; %d conceptual clerestory panels.'%(sum(len(ms) for ms in plan.secondary_by_patch),len(plan.panels))
+            takeoff=quantities(plan)
+            msg+='\nRoof surface %.2f m2; clerestory face %.2f m2; framing centerline %.2f m.'%(takeoff['roof_surface_m2'],takeoff['clerestory_face_m2'],takeoff['total_centerline_m'])
+            for role,row in sorted(takeoff['roles'].items()):
+                msg+='\n%s: %d / %.2f m'%(role,row['count'],row['centerline_m'])
+            msg+='\nGeometric quantities only; no fabrication lengths or structural sizing.'
             msg+='\nRoof modes: '+', '.join('planar' if p.is_planar else 'segmented' for p in plan.patches)
             msg+='\nNo structural calculation or certified support adequacy. No source elements modified.'
             c('Summary').Text=msg; c('Status').Text='Validated geometry. Review both previews before creation.'
@@ -323,7 +329,8 @@ def launch(uiapp,local):
     writer=RevitWriter(doc,DB,context); guard.begin()
     try: ids=writer.generate(plan,level,symbols,roof_type,material,source_id,panel_material)
     except BaseException:
-        guard.finish(safe_rollback_observed(writer.adapter))
+        try: guard.finish(safe_rollback_observed(writer.adapter))
+        except Exception: pass  # Preserve original error and retain unresolved sentinel.
         raise
     guard.finish(True)
     return 'Created and verified %d model elements. Roof representation and truss centerlines only; structural adequacy requires engineer verification.'%len(ids)

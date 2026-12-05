@@ -20,13 +20,13 @@ class SecondaryTests(unittest.TestCase):
         self.assertRaises(ValueError,DesignPlan,[self.a],'roof','geometric_solid',.2,purlin_spacing=3)
         self.assertRaises(ValueError,DesignPlan,[self.a],'roof_and_frames','geometric_solid',.2,supports=self.supports,confirmed=True,spacing=30,purlin_spacing=3)
     def test_warped_member_surface_crossing(self):
-        p=RoofPatch([(0,0,8),(20,0,10),(20,10,8),(0,10,10)])
-        # Use the actual triangulation to construct a segment that rises above
-        # the surface at an interior break even though endpoints are below.
-        q=RoofPatch([(0,0,8),(20,0,10),(20,10,8),(0,10,10)])
-        a,b=Point(0,0,7.7),Point(20,10,7.7)
-        self.assertTrue(verify_below_surface(q,a,b,.2))
-        self.assertRaises(ValueError,verify_below_surface,p,Point(0,0,8),Point(20,10,8),.2)
+        p=RoofPatch([(0,0,10),(20,0,8),(20,10,10),(0,10,8)])
+        a,b=Point(0,0,9.7),Point(20,10,9.7)
+        self.assertLess(a.z,p.height(a.x,a.y)-.2)
+        self.assertLess(b.z,p.height(b.x,b.y)-.2)
+        self.assertAlmostEqual(p.height(10,5),8.)
+        self.assertRaises(ValueError,verify_below_surface,p,a,b,.2)
+        self.assertTrue(verify_below_surface(p,Point(0,0,7.7),Point(20,10,7.7),.2))
     def test_clerestory(self):
         panel=clerestory_panel([self.a,self.b],(0,1,1,3),.2,.024,.05)
         self.assertEqual((panel.lower_patch,panel.upper_patch),(0,1))
