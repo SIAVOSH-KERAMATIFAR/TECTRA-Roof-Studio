@@ -11,6 +11,7 @@ from tectra_roof.adapters.architectural_writer import RevitWriter, from_xyz, pat
 from tectra_roof.core.model_operation import OperationGuard, safe_rollback_observed
 from tectra_roof.modules.quantity_preview import quantities
 from tectra_roof.modules.input_controls import apply_elevations, layout_metrics, require_overhang_ack
+from tectra_roof.modules.connection_joint import joint_catalog, select_joint
 
 XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Roof and truss designer"
@@ -70,17 +71,22 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBlock Margin="8,0" Text="Geometric clerestory panel thickness (m)"/><TextBox x:Name="PanelThickness" Margin="8" Text="0.024"/>
      <TextBlock Margin="8,0" Text="Panel top/bottom gap clearance (m)"/><TextBox x:Name="PanelClearance" Margin="8" Text="0.05"/>
      <TextBlock Margin="8,0" Text="Clerestory panel material (concept only)"/><ComboBox x:Name="PanelMaterial" Margin="8"/>
+     <TextBlock Text="04  OPTIONAL NATIVE JOINT" FontWeight="Bold" Margin="8,16,8,8"/>
+     <TextBlock Margin="8,0" Text="One C01 detailed connection: patch, frame, joint number (1-based); blank = no connection." TextWrapping="Wrap"/>
+     <TextBox x:Name="ConnectionJoint" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Loaded detailed Revit connection type (must match the selected actual joint)" TextWrapping="Wrap"/>
+     <ComboBox x:Name="ConnectionType" Margin="8"/>
     </StackPanel>
    </ScrollViewer>
    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
     <StackPanel Background="White" Margin="4,0,0,0">
-     <TextBlock Text="04  VALIDATION &amp; PREVIEW" FontWeight="Bold" Margin="12"/>
+     <TextBlock Text="05  VALIDATION &amp; PREVIEW" FontWeight="Bold" Margin="12"/>
      <TextBlock Text="Plan: roof outline / green supports / blue frames" Margin="12,0"/>
      <Canvas x:Name="PlanCanvas" Width="480" Height="270" Background="#EAF0F5" Margin="12"/>
      <TextBlock Text="First frame section: member centerlines" Margin="12,0"/>
      <Canvas x:Name="SectionCanvas" Width="480" Height="220" Background="#EAF0F5" Margin="12"/>
      <TextBlock x:Name="Summary" Margin="12" TextWrapping="Wrap" Text="Enter inputs, then validate. No model changes occur during preview."/>
-     <TextBlock Margin="12" TextWrapping="Wrap" Foreground="#7C4321" Text="Native footprint mode supports one planar low edge or flat roof. Geometric solid mode is a Generic Model DirectShape, not a native roof: limited hosting, scheduling and editing. Segmented surfaces may have triangle seams. No automatic columns, support adequacy, connections or load design."/>
+     <TextBlock Margin="12" TextWrapping="Wrap" Foreground="#7C4321" Text="Native footprint mode supports one planar low edge or flat roof. Geometric solid mode is a Generic Model DirectShape, not a native roof: limited hosting, scheduling and editing. Segmented surfaces may have triangle seams. No automatic columns, bearing or load design. One optional native detailed joint; not the complete connection library."/>
     </StackPanel>
    </ScrollViewer>
   </Grid>
@@ -178,6 +184,11 @@ def _preview(plan,canvas,section):
         def xz(p): return ((p.x-a.x)*(b.x-a.x)/d+(p.y-a.y)*(b.y-a.y)/d,p.z)
         project=_fit([xz(p) for p in f.top+f.bottom],section.Width,section.Height)
         for m in f.members: draw(section,project,xz(m.start),xz(m.end),Brushes.SteelBlue if m.role in ('top','bottom') else Brushes.DarkSlateGray,2)
+        for joint in joint_catalog(f):
+            p=Point(*joint['point']); x,y=project(xz(p))
+            label=TextBlock(); label.Text='J%d'%(joint['node']+1); label.FontSize=10
+            label.Foreground=Brushes.DarkSlateGray; label.Background=Brushes.White
+            Canvas.SetLeft(label,x+3); Canvas.SetTop(label,y+2); section.Children.Add(label)
     return all_frames
 
 def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,support_text=''):
@@ -211,6 +222,11 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     types=sorted(list(db.FilteredElementCollector(doc).OfClass(db.FamilySymbol).OfCategory(db.BuiltInCategory.OST_StructuralFraming)),key=lambda e:_element_label(db,e))
     roles={'top':'TopType','bottom':'BottomType','vertical':'VerticalType','diagonal':'DiagonalType'}
     for control in list(roles.values())+['PurlinType']: choices(control,types,[_element_label(db,e) for e in types])
+    connections=[None]
+    try:
+        connections+=sorted([e for e in db.FilteredElementCollector(doc).OfClass(db.Structure.StructuralConnectionHandlerType) if e.IsDetailed()],key=lambda e:_element_label(db,e))
+    except Exception: pass  # No optional detailed connection service; main geometry remains available.
+    choices('ConnectionType',connections,['No connection']+[_element_label(db,e) for e in connections[1:]])
     c('Supports').Text=support_text
     if patch is not None: c('Vertices').Text=_vertices_text(patch)
     if existing:
@@ -233,6 +249,9 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
         mode=selected('Mode',modes); rep=selected('Representation',reps)
         patches=(patch,) if existing else _fillets(apply_elevations(parse_patches(c('Vertices').Text),c('SlopeRows').Text,c('EdgeRows').Text),c('Fillets').Text)
         supports=() if mode=='roof' else parse_supports(c('Supports').Text,len(patches))
+        connection_joint=tuple(int(x)-1 for x in c('ConnectionJoint').Text.split(',')) if c('ConnectionJoint').Text.strip() else None
+        connection_type=selected('ConnectionType',connections,False)
+        if (connection_joint is None)!=(connection_type is None): raise ValueError('Choose both a joint and a compatible detailed connection type, or neither')
         plan=DesignPlan(patches,mode,rep,float(c('ThicknessValue').Text),float(c('Clearance').Text),
             supports,bool(c('SupportConfirm').IsChecked),float(c('Angle').Text),float(c('Spacing').Text),
             int(c('Panels').Text),float(c('BottomMin').Text),float(c('DepthMin').Text),selected('Pattern',patterns),
@@ -241,18 +260,19 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             clerestory_pairs=[tuple(int(v)-1 for v in row.split(',')) for row in c('ClerestoryEdges').Text.splitlines() if row.strip()],
             panel_thickness=float(c('PanelThickness').Text),panel_clearance=float(c('PanelClearance').Text),
             overhang_confirmed=bool(c('OverhangConfirm').IsChecked),section_rotation_deg=float(c('SectionRotation').Text),
-            physical_min_z=float(c('PhysicalMinZ').Text) if c('PhysicalMinZ').Text.strip() else None)
+            physical_min_z=float(c('PhysicalMinZ').Text) if c('PhysicalMinZ').Text.strip() else None,connection_joint=connection_joint)
         symbols={} if not plan.member_count else dict((role,selected(control,types)) for role,control in roles.items())
         if plan.secondary_by_patch: symbols['purlin']=selected('PurlinType',types)
         level=selected('Level',levels); roof_type=selected('RoofType',roofs) if mode!='frames_existing' and rep=='native_footprint' else None
         mat=selected('Material',materials,False); mat_id=mat.Id if mat is not None else db.ElementId.InvalidElementId
         panel_mat=selected('PanelMaterial',materials,False); panel_mat_id=panel_mat.Id if panel_mat is not None else db.ElementId.InvalidElementId
         key=json.dumps(plan.to_dict(),sort_keys=True)+str(level.UniqueId)+str(roof_type.UniqueId if roof_type is not None else '')+str(mat_id)+str(panel_mat_id)+str(sorted((role,sym.UniqueId) for role,sym in symbols.items()))
-        return plan,level,symbols,roof_type,mat_id,panel_mat_id,key
+        key+=str(connection_type.UniqueId if connection_type is not None else '')
+        return plan,level,symbols,roof_type,mat_id,panel_mat_id,connection_type,key
     def preview(sender,event):
         state['preview_key']=None; c('GenerateButton').IsEnabled=False
         try:
-            plan,level,symbols,roof_type,mat,panel_mat,key=read()
+            plan,level,symbols,roof_type,mat,panel_mat,connection_type,key=read()
             # Native preflight before write: every requested centerline and surface
             # edge must exceed Revit's actual short-curve tolerance.
             tol=doc.Application.ShortCurveTolerance*0.3048
@@ -273,6 +293,9 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
                 actual='single frame' if row['max_achieved_m'] is None else ('%.2f m'%row['max_achieved_m'])
                 msg+='\nPatch %d: target %.2f m; achieved maximum %s; first/last support setbacks %.2f/%.2f m. Unframed along-span overhang %.2f m; outside support range %.2f m.'%(row['patch'],row['target_m'],actual,row['first_support_setback_m'],row['last_support_setback_m'],row['unframed_overhang_along_frame_m'],row['outside_common_support_range_m'])
             msg+='\nEdge labels = patch:edge after fillets. Elevation overrides use the pre-fillet edge indices.'
+            if plan.connection_joint is not None:
+                joint=select_joint(plan.frames_by_patch,plan.connection_joint)
+                msg+='\nSelected detailed joint: '+', '.join(joint['roles'])+'; actual type compatibility checked on native generation.'
             takeoff=quantities(plan)
             msg+='\nRoof surface %.2f m2; clerestory face %.2f m2; framing centerline %.2f m.'%(takeoff['roof_surface_m2'],takeoff['clerestory_face_m2'],takeoff['total_centerline_m'])
             for role,row in sorted(takeoff['roles'].items()):
@@ -286,10 +309,10 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
         except Exception: c('Status').Text='Preview failed safely; no model changes.'; c('PlanCanvas').Children.Clear(); c('SectionCanvas').Children.Clear()
     def generate(sender,event):
         try:
-            plan,level,symbols,roof_type,mat,panel_mat,key=read()
+            plan,level,symbols,roof_type,mat,panel_mat,connection_type,key=read()
             if key!=state['preview_key']: raise ValueError('Inputs changed; validate and preview again')
             require_overhang_ack(plan)
-            state['result']=(plan,level,symbols,roof_type,mat,panel_mat); w.DialogResult=True
+            state['result']=(plan,level,symbols,roof_type,mat,panel_mat,connection_type); w.DialogResult=True
         except ValueError as e: c('Status').Text=str(e); c('GenerateButton').IsEnabled=False
         except Exception: c('Status').Text='Creation inputs could not be verified.'; c('GenerateButton').IsEnabled=False
     c('PreviewButton').Click+=preview; c('GenerateButton').Click+=generate
@@ -345,7 +368,7 @@ def launch(uiapp,local):
     except OperationCanceledException: return None
     result=show_dialog(uiapp,DB,doc,patch,existing,thickness,support_text)
     if result is None: return None
-    plan,level,symbols,roof_type,material,panel_material=result
+    plan,level,symbols,roof_type,material,panel_material,connection_type=result
     if not forms.alert('Create %d roof element(s), %d structural framing instance(s) and %d conceptual clerestory panels? Existing source elements will not be edited. This is not a structural adequacy assessment.'%(0 if existing else len(plan.patches),plan.member_count,len(plan.panels)),title='Confirm TECTRA generation',yes=True,no=True): return None
     if context() is not True: raise RuntimeError('Active project changed during preview')
     if existing:
@@ -361,10 +384,10 @@ def launch(uiapp,local):
             if not _same_points(actual.points,patch.points): raise RuntimeError('Existing roof geometry changed during preview')
         if abs(actual_thickness-thickness)>.0001: raise RuntimeError('Existing roof thickness changed during preview')
     guard.begin()
-    try: ids=writer.generate(plan,level,symbols,roof_type,material,source_id,panel_material)
+    try: ids=writer.generate(plan,level,symbols,roof_type,material,source_id,panel_material,connection_type)
     except BaseException:
         try: guard.finish(safe_rollback_observed(writer.adapter))
         except Exception: pass  # Preserve original error and retain unresolved sentinel.
         raise
     guard.finish(True)
-    return 'Created and verified %d model elements. Native geometry and profile checks completed; bearing and connections are unverified. Structural adequacy requires engineer verification.'%len(ids)
+    return 'Created and verified %d model elements. Native geometry and profile checks completed; any optional detailed joint is native but not engineered. Bearing and connection resistance are unverified. Structural adequacy requires engineer verification.'%len(ids)

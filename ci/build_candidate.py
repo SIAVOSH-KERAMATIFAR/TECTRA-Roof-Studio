@@ -7,6 +7,7 @@ import argparse
 import ast
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -35,7 +36,12 @@ def copy(source,target):
     if source.is_symlink() or not source.is_file(): raise ValueError('Unsafe source')
     target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(source,target)
 def source_commit():
-    return subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    expected=os.environ.get('EXPECTED_SOURCE_COMMIT')
+    if expected and commit!=expected: raise ValueError('Candidate source is not exact expected head')
+    if subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT,text=True).strip():
+        raise ValueError('Modified tracked candidate inputs')
+    return commit
 
 def build(dest):
     if dest.exists() or dest.is_relative_to(ROOT): raise ValueError('Use a new directory outside the checkout')
@@ -113,6 +119,7 @@ def build(dest):
           {'id':'M04','status':'partial','depends':['M02'],'source':['modules/frame_layout.py','modules/input_controls.py']},
           {'id':'M05','status':'partial','depends':['M04'],'source':['modules/frame_layout.py','modules/profile_rules.py','adapters/architectural_writer.py']},
           {'id':'M07','status':'partial','depends':['M02','M05'],'source':['modules/secondary_system.py']},
+          {'id':'M11','status':'partial','depends':['M05'],'source':['modules/connection_joint.py','adapters/architectural_writer.py']},
           {'id':'M13','status':'partial','depends':['M02'],'source':['modules/secondary_system.py']},
           {'id':'M15','status':'partial','depends':['M02','M05'],'source':['modules/quantity_preview.py']}]}
     for module in caps['modules']:

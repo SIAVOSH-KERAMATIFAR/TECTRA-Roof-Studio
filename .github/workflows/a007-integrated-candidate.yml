@@ -13,7 +13,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Build exact review package and execute offline regressions
+        env:
+          EXPECTED_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: powershell
         run: |
           $p=Join-Path $env:RUNNER_TEMP 'tectra-integrated-candidate'

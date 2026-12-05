@@ -13,6 +13,7 @@ from tectra_roof.modules.roof_design import RoofPatch
 from tectra_roof.modules.owned_roof import geometry_digest, validate_owned_roof
 from tectra_roof.modules.input_controls import require_overhang_ack
 from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile
+from tectra_roof.modules.connection_joint import select_joint, verify_connected_ids, TEMPLATE_ID, TEMPLATE_VERSION
 from tectra_roof.core.transactions import execute
 from tectra_roof.adapters.revit import RevitAdapter
 
@@ -272,7 +273,7 @@ class RevitWriter(object):
         result=db.BooleanOperationsUtils.ExecuteBooleanOperation(a,b,db.BooleanOperationsType.Intersect)
         if result is None: raise RuntimeError('Native solid intersection returned no result')
         return result.Volume*(0.3048**3)
-    def generate(self,plan,level,symbols,roof_type=None,material_id=None,source_id=None,panel_material_id=None):
+    def generate(self,plan,level,symbols,roof_type=None,material_id=None,source_id=None,panel_material_id=None,connection_type=None):
         self._authorize(); require_overhang_ack(plan); self._check_duplicate(plan.duplicate_keys)
         db=self.db
         source_ownership=None
@@ -298,10 +299,14 @@ class RevitWriter(object):
         if plan.mode!='frames_existing' and plan.representation=='native_footprint':
             if not isinstance(roof_type,db.RoofType) or not roof_type.IsValidObject or not roof_type.Document.Equals(self.doc):
                 raise ValueError('Select a native roof type')
+        if plan.connection_joint is not None:
+            if not isinstance(connection_type,db.Structure.StructuralConnectionHandlerType) or not connection_type.IsValidObject or not connection_type.Document.Equals(self.doc) or not connection_type.IsDetailed():
+                raise ValueError('Select a loaded detailed structural connection type')
+        elif connection_type is not None: raise ValueError('Connection type supplied without a selected joint')
         if material_id is None: material_id=db.ElementId.InvalidElementId
         if panel_material_id is None: panel_material_id=db.ElementId.InvalidElementId
         system='roof-'+uuid.uuid4().hex; operation=uuid.uuid4().hex; registry=ProjectRegistry(system)
-        output=[]; beam_checks=[]; roof_keys={}; roof_elements={}
+        output=[]; beam_checks=[]; roof_keys={}; roof_elements={}; primary_members={}
         if plan.mode=='frames_existing': roof_elements[0]=source
         def write():
             self.schema=self._schema(True)
@@ -323,7 +328,7 @@ class RevitWriter(object):
                 top_keys={}
                 for frame_index,frame in enumerate(plan.frames_by_patch[i]):
                     top_keys[frame_index]=[]
-                    for member in frame.members:
+                    for member_index,member in enumerate(frame.members):
                         key='tr-'+uuid.uuid4().hex
                         element=self._beam(member,symbols[member.role],level,plan.section_rotation_deg)
                         cfg=member.to_dict(); cfg.update(patch=i,frame=frame_index,source_unique_id=source_id,
@@ -331,6 +336,7 @@ class RevitWriter(object):
                         comp=Component(system,key,'M05',VERSION,operation,dependency,False,cfg); registry.add(comp)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                         output.append(element.Id); beam_checks.append((element,member,i))
+                        primary_members[i,frame_index,member_index]=(element,key)
                         if member.role=='top': top_keys[frame_index].append(key)
                 if plan.secondary_by_patch:
                     for entry in plan.secondary_by_patch[i]:
@@ -348,6 +354,26 @@ class RevitWriter(object):
                 registry.add(comp); self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                 output.append(element.Id)
             self.doc.Regenerate()
+            connection_evidence=None
+            if plan.connection_joint is not None:
+                pi,fi,ni=plan.connection_joint
+                joint=select_joint(plan.frames_by_patch,plan.connection_joint)
+                connected=[primary_members[pi,fi,m] for m in joint['members']]
+                native_ids=self.List[db.ElementId]()
+                for element,key in connected: native_ids.Add(element.Id)
+                handler=db.Structure.StructuralConnectionHandler.Create(self.doc,native_ids,connection_type.Id)
+                if handler is None: raise RuntimeError('Native detailed connection creation failed')
+                self.doc.Regenerate()
+                if not handler.GetTypeId().Equals(connection_type.Id): raise ValueError('Native connection type was changed')
+                verify_connected_ids([str(e.Id) for e,k in connected],[str(i) for i in handler.GetConnectedElementIds()],bool(handler.IsDetailed()),len(list(handler.GetSubelements())))
+                key='joint-'+uuid.uuid4().hex
+                connection_evidence={'template':TEMPLATE_ID,'template_version':TEMPLATE_VERSION,'selection':list(plan.connection_joint),
+                                     'point_m':joint['point'],'connected_element_unique_ids':[e.UniqueId for e,k in connected],
+                                     'type_unique_id':connection_type.UniqueId,'native_detailed':True,
+                                     'subelements':len(list(handler.GetSubelements())),'engineering_verified':False}
+                comp=Component(system,key,'M11',VERSION,operation,[k for e,k in connected],False,connection_evidence); registry.add(comp)
+                self._tag(handler,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+                output.append(handler.Id)
             physical={'checked_member_count':0,'solid_boolean_checks':0,'minimum_profile_z_m':None,
                       'section_rotation_deg':plan.section_rotation_deg,'bearing_verified':False,
                       'connections_verified':False,'structural_capacity_verified':False}
@@ -364,12 +390,12 @@ class RevitWriter(object):
                     low=physical['minimum_profile_z_m']
                     physical['minimum_profile_z_m']=result['min_z_m'] if low is None else min(low,result['min_z_m'])
                 if physical['checked_member_count']!=plan.member_count: raise RuntimeError('Physical verification member count mismatch')
-            if len(output)!=plan.member_count+len(plan.panels)+(0 if plan.mode=='frames_existing' else len(plan.patches)):
+            if len(output)!=plan.member_count+len(plan.panels)+(0 if plan.mode=='frames_existing' else len(plan.patches))+(1 if connection_evidence else 0):
                 raise RuntimeError('Created element count mismatch')
             if any(self.doc.GetElement(i) is None for i in output): raise RuntimeError('Created element missing before commit')
             storage=db.DataStorage.Create(self.doc)
             meta={'schema':1,'kind':'system','duplicate_keys':list(plan.duplicate_keys),'plan':plan.to_dict(),
-                  'source_unique_id':source_id,'source_ownership':source_ownership,'physical_profile_verification':physical,'registry':json.loads(json.dumps(registry.to_dict())),
+                  'source_unique_id':source_id,'source_ownership':source_ownership,'physical_profile_verification':physical,'native_connection_evidence':connection_evidence,'registry':json.loads(json.dumps(registry.to_dict())),
                   'elements':[self.doc.GetElement(i).UniqueId for i in output]}
             self._tag(storage,meta)
             return tuple(output)

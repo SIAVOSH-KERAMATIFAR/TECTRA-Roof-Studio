@@ -7,6 +7,7 @@ from tectra_roof.contracts.geometry import finite, Point, ImmutableContract, dif
 from tectra_roof.modules.roof_design import RoofPatch, validate_patches, EPS, _point
 from tectra_roof.modules.frame_layout import frames
 from tectra_roof.modules.secondary_system import purlins, clerestory_panel
+from tectra_roof.modules.connection_joint import select_joint
 
 MAX_OPERATION_MEMBERS=4000
 
@@ -70,11 +71,11 @@ def _canonical(patch):
                [rev[i:]+rev[:i] for i in range(len(rev))])
 
 class DesignPlan(ImmutableContract):
-    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z')
+    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z','connection_joint')
     def __init__(self,patches,mode,representation,thickness,clearance=0.15,supports=(),
                  confirmed=False,angle=0.,spacing=5.,panels=6,minimum_bottom=0.,minimum_depth=.3,kind='Pratt',
                  purlin_spacing=None,purlin_rise=0.,clerestory_pairs=(),panel_thickness=.024,panel_clearance=.05,
-                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None):
+                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None,connection_joint=None):
         patches=validate_patches(patches)
         if mode not in ('roof','roof_and_frames','frames_existing'): raise ValueError('Unsupported generation mode')
         if representation not in ('geometric_solid','native_footprint'): raise ValueError('Unsupported roof representation')
@@ -116,6 +117,8 @@ class DesignPlan(ImmutableContract):
         if not -360.<=rotation<=360.: raise ValueError('Section rotation must be between -360 and 360 degrees')
         self.overhang_confirmed=overhang_confirmed; self.section_rotation_deg=rotation
         self.physical_min_z=None if physical_min_z is None else finite(physical_min_z)
+        if connection_joint is not None: select_joint(frame_sets,connection_joint)
+        self.connection_joint=None if connection_joint is None else tuple(connection_joint)
         self.patches=patches; self.mode=mode; self.representation=representation
         self.thickness=thickness; self.clearance=clearance; self.frames_by_patch=frame_sets
         self.supports=supports; self.settings=(finite(angle),finite(spacing),panels,finite(minimum_bottom),finite(minimum_depth),kind)
@@ -128,6 +131,6 @@ class DesignPlan(ImmutableContract):
                 'support_lines':[[[list(p.xyz()) for p in l] for l in s] for s in self.supports],
                 'layout':list(self.settings),'duplicate_keys':list(self.duplicate_keys),
                 'secondary_settings':list(self.secondary_settings),
-                'overhang_confirmed':self.overhang_confirmed,'section_rotation_deg':self.section_rotation_deg,'physical_min_z':self.physical_min_z,
+                'overhang_confirmed':self.overhang_confirmed,'section_rotation_deg':self.section_rotation_deg,'physical_min_z':self.physical_min_z,'connection_joint':self.connection_joint,
                 'purlins':[[m.to_dict() for m in ms] for ms in self.secondary_by_patch],
                 'clerestory_panels':[p.to_dict() for p in self.panels]}
