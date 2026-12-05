@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "2292ad98393d67a2d21dd97177d645d73e251b33",
+  "inventory_as_of_parent": "cb81983e16f86fe4706e68f50a6a43630ffdb9de",
   "public_migration_complete": false,
   "imported": [
     {
@@ -147,6 +147,10 @@
       "git_blob_sha1": "02f6b8c2b605d4ab7ca184a474d103b328189f61"
     },
     {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/errors.py",
+      "git_blob_sha1": "174b4d30c816110f17c345f9f07c00dad8673cb4"
+    },
+    {
       "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/host.py",
       "git_blob_sha1": "7c81e12a992d423d7260eba911bd173fa55f74fe"
     },
@@ -157,6 +161,10 @@
     {
       "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/router.py",
       "git_blob_sha1": "4240bc330f53ba60f5c8b62cc8e2f6b48ad65379"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/window.py",
+      "git_blob_sha1": "04f265b1c3193a57c9c1d2b866f068bca44cc742"
     },
     {
       "path": "TECTRA_RoofStudio.extension/resources/connections/README.md",
@@ -456,5 +464,5 @@
     }
   ],
   "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
-  "unclassified_or_pending": 94
+  "unclassified_or_pending": 92
 }
