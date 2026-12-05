@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "baseline": "0.2.6",
+  "baseline_archive": "TECTRA_RoofStudio_01_RC04_C02.zip",
+  "baseline_archive_sha256": "9e45fbd5fd112a2e6d7228d628183527c9f5bc87b663df3cea46d5df33fbb29e",
+  "local_git_baseline": "abb5e7ce490a60e46dcd7542701a494d6408141c",
+  "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
+  "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
+  "original_package_files": 196,
+  "inventory_as_of_parent": "76563049d72acdaaeb0c49b8a3bdf2747c7a77a9",
+  "public_migration_complete": false,
+  "imported": [
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/geometry.py",
+      "git_blob_sha1": "3e3ec59a881cbfd96a051e8800bfa6869389d8c6"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/project.py",
+      "git_blob_sha1": "ced711400c9ccbc5829a28d85aaa57f072c39c74"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/config.py",
+      "git_blob_sha1": "6d72913c1c898f5bc290a7184be0a8096326d195"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/diagnostics.py",
+      "git_blob_sha1": "632ea5c980213909648361978ab589512986b8b2"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/registry.py",
+      "git_blob_sha1": "393e3021c034027a25cd2fcbb3d003e9db72009a"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/resources.py",
+      "git_blob_sha1": "98dac53a02fa5462dd1f66557ac72c3cc71bebc6"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/transactions.py",
+      "git_blob_sha1": "74134ce7533d5b7c01d53b213e4e41034444b1ed"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/validation.py",
+      "git_blob_sha1": "01949ec4995a3686ef25c7667399a20e463e1bdf"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/version.py",
+      "git_blob_sha1": "ef85bbbb91ba045735f39b19126dc79a8dcee675"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/modules/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/host.py",
+      "git_blob_sha1": "7c81e12a992d423d7260eba911bd173fa55f74fe"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/router.py",
+      "git_blob_sha1": "4240bc330f53ba60f5c8b62cc8e2f6b48ad65379"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/modules.json",
+      "git_blob_sha1": "5514e226e9b97cd32c003d706c42e35c48f4125e"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/presets/famagusta.json",
+      "git_blob_sha1": "29d16805e93413694db08a804c0560af2862d2d4"
+    },
+    {
+      "path": "architecture/MODULE_REGISTRY.json",
+      "git_blob_sha1": "5514e226e9b97cd32c003d706c42e35c48f4125e"
+    },
+    {
+      "path": "installer/Deploy.ps1",
+      "git_blob_sha1": "440ed6445da413ed94d3f90dabebff5a938904a8"
+    },
+    {
+      "path": "installer/Preflight.ps1",
+      "git_blob_sha1": "8556a11e8a109bdf19c9c0f82d4a0ec9d41f1172"
+    },
+    {
+      "path": "installer/ProcessRunner.cs",
+      "git_blob_sha1": "e9bb45e1eba68617dd7de4ee04cd84776cba09ea"
+    },
+    {
+      "path": "installer/ProcessRunner.ps1",
+      "git_blob_sha1": "598aaf537d65ebb6cbcba97b06945da8724e6865"
+    },
+    {
+      "path": "project/CURRENT_ASSIGNMENT.json",
+      "git_blob_sha1": "b52a0bef917b8be084e70a85a3dd4a4bcd14f88e"
+    },
+    {
+      "path": "project/PROJECT_STATE.json",
+      "git_blob_sha1": "c285c1baf857f21abb66cf414ad7717cc1dfd866"
+    },
+    {
+      "path": "project/RC04_C02_CONTINUATION.md",
+      "git_blob_sha1": "8add623900b40f11f634aae3b75adb104f11f032"
+    },
+    {
+      "path": "releases/RELEASE_MANIFEST.json",
+      "git_blob_sha1": "dca2eed4bee06457daad28fe731a6a08025feb53"
+    },
+    {
+      "path": "tests/test_core.py",
+      "git_blob_sha1": "f9b948bf00cc6abbf1bdb051af178e0645e58130"
+    },
+    {
+      "path": "tests/test_powershell_installer.py",
+      "git_blob_sha1": "b6fbcc9635759d293f37433dc6c8d9de2d203578"
+    },
+    {
+      "path": "tests/test_process_runner.ps1",
+      "git_blob_sha1": "65ae8f1676c3bec6de727d9d4460e8efbc578bd1"
+    },
+    {
+      "path": "tests/test_workflow.ps1",
+      "git_blob_sha1": "85eeb332c1de44f7396f9936b09be0809e59038b"
+    }
+  ],
+  "external": [
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_C01.zip",
+      "sha256": "2e1c42993af53fd8a7efdbdfe3fad332a5c63109431f50aa816237b57a435e92",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_C02.zip",
+      "sha256": "299a23877b9db8a110239504386b4423e981e48d082e62b1e24cba54e532e7d7",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_RC01.zip",
+      "sha256": "d7990de2bc48d6d953145d788499f3106383cf60f84b03bbf2e2955f675f9fc2",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_RC02.zip",
+      "sha256": "0454e39b0ba87741d6eb0aa6ef1abec349007b9d63af0fc3aaaf550504a00ac1",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_C01.zip",
+      "sha256": "6e586f7bb74d41356b1b782f63674f819edc0bc38a56b646f3b18914ea7b06c3",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_C02.zip",
+      "sha256": "12b82b938d046329d29abfe980f6a2ae4eeb51450719eee37249062f79b8fdd0",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC01.zip",
+      "sha256": "d862fe3bf7dc2c16f43a916e76bbd1648630a5989e35344925f9920bc8e296e1",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC02.zip",
+      "sha256": "13750bccd9c80a58169790dc928d92256310244b378aae4f67b675b29502fe38",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC03.zip",
+      "sha256": "f1f069e2d9a1235d45e2227bc0bbfca123c20c434b9861e063e7c73acc429f70",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC04_C01.zip",
+      "sha256": "7f9b412fc6fbe514cd4633af454f5a361643c6154171f6e51eaf9d66ad3f40ae",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "quality/C02_RED_ADDITIONAL.txt",
+      "sha256": "d5bc6b7471ab309b7f727857497b85155d2f1ddb28e4c90f70931cd5d8692128",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/C02_RED_DOCUMENTATION.txt",
+      "sha256": "22256573e1969e0212ae37d695913721d83241d28bdffe31678b9533148c5cd6",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/C02_RED_TEST_LOG.txt",
+      "sha256": "9cbd3d869f76aecc55579081bdb26d9e0d8cd3c398f2c19ca4b9f74d381972e5",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/C03_LEGACY_FIXTURE_DIFF.txt",
+      "sha256": "50c44631ee876494fb26eaf45810f9c29cce1081dd1d9693afe3ad4fb3ea710a",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/C03_RED_TEST_LOG.txt",
+      "sha256": "ba7d9e88a4f37f6f352ac5358de9a460a63b096d4a2401da400ba062162157a4",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_C02_RED.txt",
+      "sha256": "f0278ec143ad2f8b992ae00543d47afb26fc4f04b906debf97011cc321b83fd6",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC01_LEGACY_TEST_DIFF.txt",
+      "sha256": "07b60dfaddbfc9ae12cc302835fdf92dd47e333d62b774e0fe9ebbc550200a39",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC01_RED.txt",
+      "sha256": "e929bd9b1918f2f51ead7a6876cd1e0a966143a50a4c22c5e2884ac56bfaf2f1",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC02_LEGACY_TEST_DIFF.txt",
+      "sha256": "d34192443a1ef7529a1ef23588ef6f49251a3b76b9333ed757ca866b47883765",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC02_RED_LOG.txt",
+      "sha256": "43d029d820fbc824beb7a1095c60ae406ca57e255380734a6c56f8922e13dabe",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC03_RED_LOG.txt",
+      "sha256": "3071af2414284745fd9f3c1aa2ac5b2d05320f3d617bec9c0676bde4be6a279c",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC03_TEST_DIFF.txt",
+      "sha256": "085801d14a8526403c6dc0b23fc3e093c0de5323e1df7f43fe61fc21067b0a9f",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC04_C02_TEST_DIFF.txt",
+      "sha256": "6d00b2daad1ede9cf3357efc1e70a8929994d00e0a0ff582d1b5ccf6ce3b2ddd",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RED.txt",
+      "sha256": "2ad8680b40fa458e7eac07f533d1699e68c54e3ec3eeeb83f0b1d9087ee16362",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_TARGETED_TEST_LOG.txt",
+      "sha256": "d34902d5f9691f64795a8db7e18edb2bce9cf07f6ad51b2fed2468e2a35586dd",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC02_RED_ADDITIONAL.txt",
+      "sha256": "6fd35f5f283adc557a85a6b578dda4903fc6d547ab0750226247e9db39a7f89f",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC02_RED_TEST_LOG.txt",
+      "sha256": "e699c01a7718217ea5b1f06f36fe08e3782e3e208b234f18813e8ca1076b97df",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC03_OFFLINE_TEST_LOG.txt",
+      "sha256": "40048c768e6c9c3ea72a585c631ae9ac8e592d1bd129e72e4edc93b65b9b0c76",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RED_TEST_LOG.txt",
+      "sha256": "024f155f6bbdef01106ff42008174a6d513c839d89c6ee75d4cf16c5dc155066",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/TEST_LOG.txt",
+      "sha256": "7b5a49f7c817f8ade8649cfa4ec361b7a243865c1a41f4c5e5fa5480844704c6",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC03_OFFLINE_TEST_RESULTS.json",
+      "sha256": "1699f9f598283ce9526f082d9fd6ae0a742d4da33ac8c526bf36669fba1c67ae",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC03_compatibility.json",
+      "sha256": "fae621fd3648ceed7e730b5247445aea2ee44336292f42171847a5330ca8d1f8",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RUNTIME_RC02_WINDOWS.json",
+      "sha256": "983289c8053700d9cde4848a99dd2da051b7ef9dc43a73ec20b0589d99434248",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/TECTRA-install-failure-589c3fc1006a4effb5931092cac612ab.json",
+      "sha256": "9072f33a05a7dc58f9158c743f6a965b97fefe0351f553b5a1147f14e7f06e7e",
+      "reason": "original raw evidence retained externally pending privacy review"
+    }
+  ],
+  "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
+  "unclassified_or_pending": 130
+}
