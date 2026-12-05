@@ -70,10 +70,11 @@ def _canonical(patch):
                [rev[i:]+rev[:i] for i in range(len(rev))])
 
 class DesignPlan(ImmutableContract):
-    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings')
+    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z')
     def __init__(self,patches,mode,representation,thickness,clearance=0.15,supports=(),
                  confirmed=False,angle=0.,spacing=5.,panels=6,minimum_bottom=0.,minimum_depth=.3,kind='Pratt',
-                 purlin_spacing=None,purlin_rise=0.,clerestory_pairs=(),panel_thickness=.024,panel_clearance=.05):
+                 purlin_spacing=None,purlin_rise=0.,clerestory_pairs=(),panel_thickness=.024,panel_clearance=.05,
+                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None):
         patches=validate_patches(patches)
         if mode not in ('roof','roof_and_frames','frames_existing'): raise ValueError('Unsupported generation mode')
         if representation not in ('geometric_solid','native_footprint'): raise ValueError('Unsupported roof representation')
@@ -110,6 +111,11 @@ class DesignPlan(ImmutableContract):
             if mode!='frames_existing': keys.append('roof:'+digest)
             if mode!='roof': keys.append('framing:'+digest)
         if len(set(keys))!=len(keys): raise ValueError('Duplicate patch')
+        if type(overhang_confirmed) is not bool: raise ValueError('Overhang acknowledgement must be Boolean')
+        rotation=finite(section_rotation_deg)
+        if not -360.<=rotation<=360.: raise ValueError('Section rotation must be between -360 and 360 degrees')
+        self.overhang_confirmed=overhang_confirmed; self.section_rotation_deg=rotation
+        self.physical_min_z=None if physical_min_z is None else finite(physical_min_z)
         self.patches=patches; self.mode=mode; self.representation=representation
         self.thickness=thickness; self.clearance=clearance; self.frames_by_patch=frame_sets
         self.supports=supports; self.settings=(finite(angle),finite(spacing),panels,finite(minimum_bottom),finite(minimum_depth),kind)
@@ -122,5 +128,6 @@ class DesignPlan(ImmutableContract):
                 'support_lines':[[[list(p.xyz()) for p in l] for l in s] for s in self.supports],
                 'layout':list(self.settings),'duplicate_keys':list(self.duplicate_keys),
                 'secondary_settings':list(self.secondary_settings),
+                'overhang_confirmed':self.overhang_confirmed,'section_rotation_deg':self.section_rotation_deg,'physical_min_z':self.physical_min_z,
                 'purlins':[[m.to_dict() for m in ms] for ms in self.secondary_by_patch],
                 'clerestory_panels':[p.to_dict() for p in self.panels]}

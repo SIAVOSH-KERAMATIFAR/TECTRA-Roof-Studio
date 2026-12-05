@@ -79,6 +79,9 @@ def frames(patch,supports,angle_deg,spacing,panels,thickness,clearance,min_botto
     axes=Axes(patch.plan[0],angle_deg); lines=tuple(_support_uv(l,axes) for l in supports)
     lo=max(min(a[1],b[1]) for a,b in lines); hi=min(max(a[1],b[1]) for a,b in lines)
     if hi-lo<=EPS: raise ValueError('Support lines have no common frame range')
+    d0=_support_at(lines[1],lo)[0]-_support_at(lines[0],lo)[0]
+    d1=_support_at(lines[1],hi)[0]-_support_at(lines[0],hi)[0]
+    if abs(d0)<=EPS or abs(d1)<=EPS or d0*d1<0: raise ValueError('Support lines cross or coincide within the layout extent')
     # No silent unsupported frames: both ends of each frame must lie in the same valid roof interval.
     if positions is None:
         count=int(math.ceil((hi-lo)/spacing))

@@ -10,6 +10,7 @@ from tectra_roof.modules.design_plan import DesignPlan, parse_patches, parse_sup
 from tectra_roof.adapters.architectural_writer import RevitWriter, from_xyz, patch_from_face, roof_vertical_thickness, _same_points
 from tectra_roof.core.model_operation import OperationGuard, safe_rollback_observed
 from tectra_roof.modules.quantity_preview import quantities
+from tectra_roof.modules.input_controls import apply_elevations, layout_metrics, require_overhang_ack
 
 XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Roof and truss designer"
@@ -29,6 +30,10 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBlock Margin="8,0" Text="Mode"/><ComboBox x:Name="Mode" Margin="8"/>
      <TextBlock Margin="8,0" Text="Boundary: X,Y,Z per line; blank line separates patches." TextWrapping="Wrap"/>
      <TextBox x:Name="Vertices" Margin="8" Height="128" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+     <TextBlock Margin="8,0" Text="Optional slope: patch, base Z (m), signed pitch (%), direction (degrees from +X). Base is at minimum projected coordinate." TextWrapping="Wrap"/>
+     <TextBox x:Name="SlopeRows" Margin="8" Height="56" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+     <TextBlock Margin="8,0" Text="Optional edge elevations (override slope): patch, edge, start Z, end Z (m); indices before fillets." TextWrapping="Wrap"/>
+     <TextBox x:Name="EdgeRows" Margin="8" Height="56" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
      <TextBlock Margin="8,0" Text="Optional fillets: patch,corner,radius,segments (1-based; planar convex only)." TextWrapping="Wrap"/>
      <TextBox x:Name="Fillets" Margin="8" Height="56" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
      <TextBlock Margin="8,0" Text="Roof representation"/><ComboBox x:Name="Representation" Margin="8"/>
@@ -41,12 +46,15 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBlock Margin="8,0" Text="Two intended support centerlines per patch: patch; X,Y,Z; X,Y,Z. Z = required bottom-chord bearing centerline." TextWrapping="Wrap"/>
      <TextBox x:Name="Supports" Margin="8" Height="90" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
      <CheckBox x:Name="SupportConfirm" Margin="8" Content="I confirm the intended support geometry and elevations."/>
+     <CheckBox x:Name="OverhangConfirm" Margin="8"><TextBlock Text="I acknowledge unmodeled roof overhangs; no cantilever or bearing design is included." TextWrapping="Wrap"/></CheckBox>
      <TextBlock Margin="8,0" Text="Frame direction (degrees from project X)"/><TextBox x:Name="Angle" Margin="8" Text="0"/>
-     <TextBlock Margin="8,0" Text="Maximum target frame spacing (m)"/><TextBox x:Name="Spacing" Margin="8" Text="5"/>
+     <TextBlock Margin="8,0" Text="Maximum target frame spacing (m)"/><TextBox x:Name="Spacing" Margin="8" Text="8"/>
      <TextBlock Margin="8,0" Text="Panels per frame"/><TextBox x:Name="Panels" Margin="8" Text="6"/>
      <TextBlock Margin="8,0" Text="Top-chord centerline clearance below roof underside (m)" TextWrapping="Wrap"/><TextBox x:Name="Clearance" Margin="8" Text="0.15"/>
      <TextBlock Margin="8,0" Text="Minimum bottom-chord centerline Z (m), not physical clear headroom" TextWrapping="Wrap"/><TextBox x:Name="BottomMin" Margin="8" Text="0"/>
      <TextBlock Margin="8,0" Text="Minimum geometric truss depth (m)"/><TextBox x:Name="DepthMin" Margin="8" Text="0.40"/>
+     <TextBlock Margin="8,0" Text="Member cross-section rotation (degrees, native beam parameter)"/><TextBox x:Name="SectionRotation" Margin="8" Text="0"/>
+     <TextBlock Margin="8,0" Text="Optional minimum actual framing profile Z (m), blank = no lower bound" TextWrapping="Wrap"/><TextBox x:Name="PhysicalMinZ" Margin="8"/>
      <TextBlock Margin="8,0" Text="Truss pattern"/><ComboBox x:Name="Pattern" Margin="8"/>
      <TextBlock Margin="8,0" Text="Loaded family type: top chord"/><ComboBox x:Name="TopType" Margin="8"/>
      <TextBlock Margin="8,0" Text="Loaded family type: bottom chord"/><ComboBox x:Name="BottomType" Margin="8"/>
@@ -143,6 +151,7 @@ def _fit(points,width,height):
 def _preview(plan,canvas,section):
     from System.Windows.Shapes import Line
     from System.Windows.Media import Brushes
+    from System.Windows.Controls import TextBlock, Canvas
     canvas.Children.Clear(); section.Children.Clear()
     def draw(target,projection,a,b,brush,width):
         x1,y1=projection(a); x2,y2=projection(b)
@@ -150,8 +159,13 @@ def _preview(plan,canvas,section):
         target.Children.Add(l)
     xy=lambda p:(p.x,p.y)
     proj=_fit([p for patch in plan.patches for p in patch.plan],canvas.Width,canvas.Height)
-    for patch in plan.patches:
-        for a,b in zip(patch.plan,patch.plan[1:]+patch.plan[:1]): draw(canvas,proj,a,b,Brushes.DarkSlateGray,2)
+    for index,patch in enumerate(plan.patches):
+        for edge,(a,b) in enumerate(zip(patch.plan,patch.plan[1:]+patch.plan[:1])):
+            draw(canvas,proj,a,b,Brushes.DarkSlateGray,2)
+            x,y=proj(((a[0]+b[0])/2.,(a[1]+b[1])/2.))
+            label=TextBlock(); label.Text='%d:%d'%(index+1,edge+1); label.FontSize=10
+            label.Foreground=Brushes.DarkSlateGray; label.Background=Brushes.White
+            Canvas.SetLeft(label,x+3); Canvas.SetTop(label,y+2); canvas.Children.Add(label)
     for support in plan.supports:
         for a,b in support: draw(canvas,proj,xy(a),xy(b),Brushes.SeaGreen,3)
     all_frames=[f for fs in plan.frames_by_patch for f in fs]
@@ -201,6 +215,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     if patch is not None: c('Vertices').Text=_vertices_text(patch)
     if existing:
         c('Vertices').IsReadOnly=True; c('Fillets').IsEnabled=False; c('Representation').IsEnabled=False
+        c('SlopeRows').IsEnabled=False; c('EdgeRows').IsEnabled=False
         c('RoofType').IsEnabled=False; c('Material').IsEnabled=False; c('ClerestoryEdges').IsEnabled=False
         c('ThicknessValue').Text='%.9f'%existing_thickness; c('ThicknessValue').IsReadOnly=True
         c('TypeHint').Text='Thickness measured from selected existing roof top and underside planes.'
@@ -216,7 +231,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     state={'preview_key':None,'result':None}
     def read():
         mode=selected('Mode',modes); rep=selected('Representation',reps)
-        patches=(patch,) if existing else _fillets(parse_patches(c('Vertices').Text),c('Fillets').Text)
+        patches=(patch,) if existing else _fillets(apply_elevations(parse_patches(c('Vertices').Text),c('SlopeRows').Text,c('EdgeRows').Text),c('Fillets').Text)
         supports=() if mode=='roof' else parse_supports(c('Supports').Text,len(patches))
         plan=DesignPlan(patches,mode,rep,float(c('ThicknessValue').Text),float(c('Clearance').Text),
             supports,bool(c('SupportConfirm').IsChecked),float(c('Angle').Text),float(c('Spacing').Text),
@@ -224,7 +239,9 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             purlin_spacing=float(c('PurlinSpacing').Text) if c('PurlinEnabled').IsChecked else None,
             purlin_rise=float(c('PurlinRise').Text),
             clerestory_pairs=[tuple(int(v)-1 for v in row.split(',')) for row in c('ClerestoryEdges').Text.splitlines() if row.strip()],
-            panel_thickness=float(c('PanelThickness').Text),panel_clearance=float(c('PanelClearance').Text))
+            panel_thickness=float(c('PanelThickness').Text),panel_clearance=float(c('PanelClearance').Text),
+            overhang_confirmed=bool(c('OverhangConfirm').IsChecked),section_rotation_deg=float(c('SectionRotation').Text),
+            physical_min_z=float(c('PhysicalMinZ').Text) if c('PhysicalMinZ').Text.strip() else None)
         symbols={} if not plan.member_count else dict((role,selected(control,types)) for role,control in roles.items())
         if plan.secondary_by_patch: symbols['purlin']=selected('PurlinType',types)
         level=selected('Level',levels); roof_type=selected('RoofType',roofs) if mode!='frames_existing' and rep=='native_footprint' else None
@@ -252,6 +269,10 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             msg='%d patch(es), %.2f m2 plan area; %d frame(s), %d native framing members.'%(len(plan.patches),sum(p.area for p in plan.patches),len(all_frames),plan.member_count)
             if span: msg+=' Supported spans %.2f to %.2f m.'%(min(span),max(span))
             msg+=' %d purlins; %d conceptual clerestory panels.'%(sum(len(ms) for ms in plan.secondary_by_patch),len(plan.panels))
+            for row in layout_metrics(plan):
+                actual='single frame' if row['max_achieved_m'] is None else ('%.2f m'%row['max_achieved_m'])
+                msg+='\nPatch %d: target %.2f m; achieved maximum %s; first/last support setbacks %.2f/%.2f m. Unframed along-span overhang %.2f m; outside support range %.2f m.'%(row['patch'],row['target_m'],actual,row['first_support_setback_m'],row['last_support_setback_m'],row['unframed_overhang_along_frame_m'],row['outside_common_support_range_m'])
+            msg+='\nEdge labels = patch:edge after fillets. Elevation overrides use the pre-fillet edge indices.'
             takeoff=quantities(plan)
             msg+='\nRoof surface %.2f m2; clerestory face %.2f m2; framing centerline %.2f m.'%(takeoff['roof_surface_m2'],takeoff['clerestory_face_m2'],takeoff['total_centerline_m'])
             for role,row in sorted(takeoff['roles'].items()):
@@ -267,6 +288,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
         try:
             plan,level,symbols,roof_type,mat,panel_mat,key=read()
             if key!=state['preview_key']: raise ValueError('Inputs changed; validate and preview again')
+            require_overhang_ack(plan)
             state['result']=(plan,level,symbols,roof_type,mat,panel_mat); w.DialogResult=True
         except ValueError as e: c('Status').Text=str(e); c('GenerateButton').IsEnabled=False
         except Exception: c('Status').Text='Creation inputs could not be verified.'; c('GenerateButton').IsEnabled=False

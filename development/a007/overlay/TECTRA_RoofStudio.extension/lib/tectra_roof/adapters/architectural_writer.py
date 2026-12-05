@@ -11,6 +11,7 @@ from tectra_roof.contracts.project import Component, ProjectRegistry
 from tectra_roof.modules.design_plan import native_slope_edge, chain_lines
 from tectra_roof.modules.roof_design import RoofPatch
 from tectra_roof.modules.owned_roof import geometry_digest, validate_owned_roof
+from tectra_roof.modules.input_controls import require_overhang_ack
 from tectra_roof.core.transactions import execute
 from tectra_roof.adapters.revit import RevitAdapter
 
@@ -238,7 +239,7 @@ class RevitWriter(object):
         points=[from_xyz(loc.Curve.GetEndPoint(i)) for i in (0,1)]
         if not _same_points(points,[member.start,member.end]): raise RuntimeError('Native framing endpoints deviate from requested centerline')
     def generate(self,plan,level,symbols,roof_type=None,material_id=None,source_id=None,panel_material_id=None):
-        self._authorize(); self._check_duplicate(plan.duplicate_keys)
+        self._authorize(); require_overhang_ack(plan); self._check_duplicate(plan.duplicate_keys)
         db=self.db
         source_ownership=None
         if plan.mode=='frames_existing':
