@@ -10,6 +10,7 @@ from tectra_roof.contracts.geometry import Point, metres_to_feet, feet_to_metres
 from tectra_roof.contracts.project import Component, ProjectRegistry
 from tectra_roof.modules.design_plan import native_slope_edge, chain_lines
 from tectra_roof.modules.roof_design import RoofPatch
+from tectra_roof.modules.owned_roof import geometry_digest, validate_owned_roof
 from tectra_roof.core.transactions import execute
 from tectra_roof.adapters.revit import RevitAdapter
 
@@ -111,6 +112,34 @@ class RevitWriter(object):
         ent=element.GetEntity(schema)
         if not ent.IsValid(): return None
         return json.loads(ent.Get[self.String](schema.GetField('Payload')))
+    def _geometry_digest(self,element):
+        db=self.db; solids=[]
+        for g in element.get_Geometry(db.Options()):
+            if not isinstance(g,db.Solid) or g.Volume<=0:
+                raise ValueError('Unsupported geometry in owned roof')
+            faces=[]
+            for f in g.Faces:
+                if not isinstance(f,db.PlanarFace): raise ValueError('Nonplanar owned roof face')
+                edges=[]
+                for loop in f.GetEdgesAsCurveLoops():
+                    for curve in loop:
+                        if not isinstance(curve,db.Line): raise ValueError('Nonlinear owned roof edge')
+                        edges.append(tuple(from_xyz(curve.GetEndPoint(i)).xyz() for i in (0,1)))
+                faces.append(edges)
+            solids.append((g.Volume*(0.3048**3),faces))
+        return geometry_digest(solids)
+    def read_owned_roof(self,element):
+        self._authorize()
+        if not isinstance(element,self.db.DirectShape) or not element.IsValidObject or not element.Document.Equals(self.doc):
+            raise ValueError('Select an owned TECTRA geometric roof')
+        schema=self._schema()
+        if schema is None: raise ValueError('No TECTRA ownership schema in this project')
+        systems=[]
+        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.db.DataStorage):
+            row=self._read(e,schema)
+            if row is not None: systems.append(row)
+        return validate_owned_roof(element.UniqueId,element.ApplicationId,element.ApplicationDataId,
+                                   self._read(element,schema),systems,self._geometry_digest(element))
     def _check_duplicate(self,keys):
         schema=self._schema()
         if schema is None: return
@@ -211,6 +240,17 @@ class RevitWriter(object):
     def generate(self,plan,level,symbols,roof_type=None,material_id=None,source_id=None,panel_material_id=None):
         self._authorize(); self._check_duplicate(plan.duplicate_keys)
         db=self.db
+        source_ownership=None
+        if plan.mode=='frames_existing':
+            source=self.doc.GetElement(source_id) if source_id else None
+            if source is None: raise ValueError('Existing roof source missing')
+            if isinstance(source,db.DirectShape):
+                actual,thickness,sid,cid=self.read_owned_roof(source)
+                if actual.to_dict()!=plan.patches[0].to_dict() or abs(thickness-plan.thickness)>VERIFY_M:
+                    raise ValueError('Owned roof changed after preview')
+                source_ownership={'system_id':sid,'component_id':cid,'unique_id':source_id,'geometry_sha256':self._geometry_digest(source)}
+            elif not isinstance(source,db.RoofBase):
+                raise ValueError('Unsupported existing roof source')
         if level is None or not isinstance(level,db.Level) or not level.IsValidObject or not level.Document.Equals(self.doc):
             raise ValueError('Select a valid level from the active document')
         if plan.member_count:
@@ -238,7 +278,8 @@ class RevitWriter(object):
                     key='geo-'+uuid.uuid4().hex
                     element=(self._native_roof(patch,plan.thickness,level,roof_type) if plan.representation=='native_footprint'
                              else self._geometric_roof(patch,plan.thickness,material_id,key))
-                    cfg={'patch':patch.to_dict(),'representation':plan.representation,'vertical_thickness_m':plan.thickness}
+                    cfg={'patch':patch.to_dict(),'representation':plan.representation,'vertical_thickness_m':plan.thickness,'element_unique_id':element.UniqueId}
+                    if plan.representation=='geometric_solid': cfg['geometry_sha256']=self._geometry_digest(element)
                     comp=Component(system,key,'M02',VERSION,operation,[],False,cfg); registry.add(comp)
                     self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                     output.append(element.Id); dependency=[key]; roof_keys[i]=key
@@ -277,7 +318,7 @@ class RevitWriter(object):
             if any(self.doc.GetElement(i) is None for i in output): raise RuntimeError('Created element missing before commit')
             storage=db.DataStorage.Create(self.doc)
             meta={'schema':1,'kind':'system','duplicate_keys':list(plan.duplicate_keys),'plan':plan.to_dict(),
-                  'source_unique_id':source_id,'registry':json.loads(json.dumps(registry.to_dict())),
+                  'source_unique_id':source_id,'source_ownership':source_ownership,'registry':json.loads(json.dumps(registry.to_dict())),
                   'elements':[self.doc.GetElement(i).UniqueId for i in output]}
             self._tag(storage,meta)
             return tuple(output)

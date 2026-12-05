@@ -284,10 +284,15 @@ def launch(uiapp,local):
     doc=uidoc.Document
     if not doc.IsValidObject or doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable: raise ValueError('Writable Revit project required')
     guard=OperationGuard(local); guard.check()
-    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face']
+    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof']
     method=forms.SelectFromList.show(inputs,title='TECTRA | Roof input',button_name='Continue',multiselect=False)
     if not method: return None
-    patch=None; existing=False; thickness=None; source_ref=None; source_id=None
+    patch=None; existing=False; thickness=None; source_ref=None; source_id=None; owned=False
+    tid=threading.current_thread().ident
+    def context():
+        current=uiapp.ActiveUIDocument
+        return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
+    writer=RevitWriter(doc,DB,context)
     try:
         if method==inputs[1]:
             points=[]
@@ -305,6 +310,11 @@ def launch(uiapp,local):
             if not isinstance(source,DB.RoofBase if existing else DB.Floor): raise ValueError('Incorrect source element type')
             patch=patch_from_face(DB,source.GetGeometryObjectFromReference(source_ref)); source_id=source.UniqueId
             if existing: thickness=roof_vertical_thickness(DB,source,patch)
+        elif method==inputs[5]:
+            source_ref=uidoc.Selection.PickObject(ObjectType.Element,'Select an owned TECTRA geometric roof')
+            source=doc.GetElement(source_ref.ElementId)
+            patch,thickness,sid,cid=writer.read_owned_roof(source)
+            existing=True; owned=True; source_id=source.UniqueId
         support_text=''
         if forms.alert('Optionally select two existing straight model lines or framing centerlines for intended supports of patch 1?',title='TECTRA | Supports',yes=True,no=True):
             refs=uidoc.Selection.PickObjects(ObjectType.Element,'Select exactly two straight support lines')
@@ -315,18 +325,20 @@ def launch(uiapp,local):
     if result is None: return None
     plan,level,symbols,roof_type,material,panel_material=result
     if not forms.alert('Create %d roof element(s), %d structural framing instance(s) and %d conceptual clerestory panels? Existing source elements will not be edited. This is not a structural adequacy assessment.'%(0 if existing else len(plan.patches),plan.member_count,len(plan.panels)),title='Confirm TECTRA generation',yes=True,no=True): return None
-    tid=threading.current_thread().ident
-    def context():
-        current=uiapp.ActiveUIDocument
-        return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
     if context() is not True: raise RuntimeError('Active project changed during preview')
     if existing:
         source=doc.GetElement(source_ref.ElementId)
         if source is None or source.UniqueId!=source_id: raise RuntimeError('Existing roof changed during preview')
-        actual=patch_from_face(DB,source.GetGeometryObjectFromReference(source_ref))
-        if not _same_points(actual.points,patch.points) or abs(roof_vertical_thickness(DB,source,actual)-thickness)>.0001:
-            raise RuntimeError('Existing roof geometry changed during preview')
-    writer=RevitWriter(doc,DB,context); guard.begin()
+        if owned:
+            actual,actual_thickness,actual_sid,actual_cid=writer.read_owned_roof(source)
+            if actual.to_dict()!=patch.to_dict() or (actual_sid,actual_cid)!=(sid,cid):
+                raise RuntimeError('Owned roof geometry or identity changed during preview')
+        else:
+            actual=patch_from_face(DB,source.GetGeometryObjectFromReference(source_ref))
+            actual_thickness=roof_vertical_thickness(DB,source,actual)
+            if not _same_points(actual.points,patch.points): raise RuntimeError('Existing roof geometry changed during preview')
+        if abs(actual_thickness-thickness)>.0001: raise RuntimeError('Existing roof thickness changed during preview')
+    guard.begin()
     try: ids=writer.generate(plan,level,symbols,roof_type,material,source_id,panel_material)
     except BaseException:
         try: guard.finish(safe_rollback_observed(writer.adapter))
