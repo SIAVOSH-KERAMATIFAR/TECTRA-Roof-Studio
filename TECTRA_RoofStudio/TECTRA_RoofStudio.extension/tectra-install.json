@@ -1,0 +1,187 @@
+{
+  "product": "tectra-roof-studio",
+  "extension": "TECTRA_RoofStudio.extension",
+  "version": "0.2.6",
+  "files": [
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Open Roof Studio.pushbutton/bundle.yaml",
+      "sha256": "0ac268199dc30ef5311dc7b14edcd9d26bc9b4c362fd520991943a27c75ac8b3"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Open Roof Studio.pushbutton/icon.png",
+      "sha256": "7d9f67edd061e13ed2aa9af5a576b02580313ece9bcc17de3c9982b07459164a"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Open Roof Studio.pushbutton/script.py",
+      "sha256": "b3ab01e24fd0005245bff53152bbdce3a60358f71ba9e8fca9fdb1ad36e06a83"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/README.md",
+      "sha256": "9686dbce0b3931e017963d6a67958fafe30b95decc5e130a8c8287204eacbc0b"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Run Diagnostics.pushbutton/bundle.yaml",
+      "sha256": "ffa6305a0774495f7a28fbba2dffcb79d1f2c3f1a031ec4d2f58accc2629de93"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Run Diagnostics.pushbutton/icon.png",
+      "sha256": "41857a99ea6ef067755b1dd556748cb97ba2257996320287c6b6390e643e2e88"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Run Diagnostics.pushbutton/script.py",
+      "sha256": "28171cf837e17dee59a7a32491166fbe1def03ec60b346c7908dea335e35ebb7"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Settings.pushbutton/bundle.yaml",
+      "sha256": "97e1668fe3d1001f690b4626eb276fca76f3ed1a7d82ea4514acbfb54d7d90ff"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Settings.pushbutton/icon.png",
+      "sha256": "9171e72b3392ac7da63978c4708df2d251464df7aa2c8cb6d76e1916e586d7c3"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/Settings.pushbutton/script.py",
+      "sha256": "a762fcfbc7099cd61186676df8c3885f9dd26f606daf5a13896371e162b37348"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/bundle.yaml",
+      "sha256": "5fe2d6fa4c560712693e2c0f2189372a7ca02ed08cdc6c9c76a9f1925c9d4657"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/icon.png",
+      "sha256": "ca178222f8d960280dbdff61cdb88ee9e2830ced7b638a222599ac9a71a9a5e8"
+    },
+    {
+      "path": "TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/script.py",
+      "sha256": "525058ae12e4601da868ceddbfcf672488f2dc1712a23bf4ad5ac0c65de750ea"
+    },
+    {
+      "path": "lib/tectra_roof/__init__.py",
+      "sha256": "07786633fb6dcec8c270a3be1400745d34d8e891b5f067ed301b5669542d87ed"
+    },
+    {
+      "path": "lib/tectra_roof/adapters/__init__.py",
+      "sha256": "07786633fb6dcec8c270a3be1400745d34d8e891b5f067ed301b5669542d87ed"
+    },
+    {
+      "path": "lib/tectra_roof/adapters/revit.py",
+      "sha256": "f8d768f4d01a484b22977d90923faeb4297c154fda3f8cbe29fad8c1abfa855b"
+    },
+    {
+      "path": "lib/tectra_roof/contracts/__init__.py",
+      "sha256": "07786633fb6dcec8c270a3be1400745d34d8e891b5f067ed301b5669542d87ed"
+    },
+    {
+      "path": "lib/tectra_roof/contracts/geometry.py",
+      "sha256": "55394519d8dcdee2a1c05f030635769fe234e51ea0927fd1b580f9f5765c1b57"
+    },
+    {
+      "path": "lib/tectra_roof/contracts/project.py",
+      "sha256": "02a95ed60e2b60e9a8a899f61b939b498fb7e97e2dd03a9b801b0810064feda9"
+    },
+    {
+      "path": "lib/tectra_roof/core/__init__.py",
+      "sha256": "07786633fb6dcec8c270a3be1400745d34d8e891b5f067ed301b5669542d87ed"
+    },
+    {
+      "path": "lib/tectra_roof/core/config.py",
+      "sha256": "044878f6b3dd7decc483f48f8144b5f8ea1755c495279c3f93d8919b75f9a6dd"
+    },
+    {
+      "path": "lib/tectra_roof/core/diagnostics.py",
+      "sha256": "896f1338a636a05a0112d2874f286c37165ee9154d79c47e760e903290f03b92"
+    },
+    {
+      "path": "lib/tectra_roof/core/registry.py",
+      "sha256": "50cd995cdd491851dc44b83e9a0b7c2e9e7af0bc4638c5213d73b1e2ab344ad1"
+    },
+    {
+      "path": "lib/tectra_roof/core/resources.py",
+      "sha256": "b72d96df866f801adf51b21deaa8349c5aaeee8e12553dd4297e2d978020e11e"
+    },
+    {
+      "path": "lib/tectra_roof/core/transactions.py",
+      "sha256": "e1f529f45875367c6cd70b79c1ef612434b972ea8645b8be46384b6095fdb945"
+    },
+    {
+      "path": "lib/tectra_roof/core/validation.py",
+      "sha256": "818a804dc3fdf77263df6a9d9be521e434ead0d73e2d9603b03839c624858f1a"
+    },
+    {
+      "path": "lib/tectra_roof/core/version.py",
+      "sha256": "208d6c6d02ae8c830ceb01d8c1b52dad161da2bd9a5f91ad8d902b8c209bae66"
+    },
+    {
+      "path": "lib/tectra_roof/modules/__init__.py",
+      "sha256": "07786633fb6dcec8c270a3be1400745d34d8e891b5f067ed301b5669542d87ed"
+    },
+    {
+      "path": "lib/tectra_roof/ui/__init__.py",
+      "sha256": "07786633fb6dcec8c270a3be1400745d34d8e891b5f067ed301b5669542d87ed"
+    },
+    {
+      "path": "lib/tectra_roof/ui/application.py",
+      "sha256": "3fd034c2887620e57b42aff7c676b2f33fa4790aa00ce9e71b9ac464d201e790"
+    },
+    {
+      "path": "lib/tectra_roof/ui/errors.py",
+      "sha256": "772187f5582e6b55073a8c1133b73afb46d17e8bf343bd5155abc6d2bb643bc8"
+    },
+    {
+      "path": "lib/tectra_roof/ui/host.py",
+      "sha256": "f63a68818f5cd45966c1997ecb874000197a968809a0f6c6a34ca53ef727e1cb"
+    },
+    {
+      "path": "lib/tectra_roof/ui/inspection.py",
+      "sha256": "1234a75d4a8d4e26b6abe6264b28f0c34df5db105fab1b2722ae480a26e91998"
+    },
+    {
+      "path": "lib/tectra_roof/ui/router.py",
+      "sha256": "2509141fe7e020da8763a14b7b4fcd125615187ef1840c35166d71f15c45aae6"
+    },
+    {
+      "path": "lib/tectra_roof/ui/window.py",
+      "sha256": "657cbf7d7885d83634986975f0a4bda320725380c0378b2c20bc1b598c64fa4b"
+    },
+    {
+      "path": "resources/connections/README.md",
+      "sha256": "04ccfc8dc05bc3425500838d1700dbc695d12f95c9984649f8b10946f706ba05"
+    },
+    {
+      "path": "resources/details/README.md",
+      "sha256": "04ccfc8dc05bc3425500838d1700dbc695d12f95c9984649f8b10946f706ba05"
+    },
+    {
+      "path": "resources/families/README.md",
+      "sha256": "04ccfc8dc05bc3425500838d1700dbc695d12f95c9984649f8b10946f706ba05"
+    },
+    {
+      "path": "resources/icons/README.md",
+      "sha256": "04ccfc8dc05bc3425500838d1700dbc695d12f95c9984649f8b10946f706ba05"
+    },
+    {
+      "path": "resources/materials/README.md",
+      "sha256": "04ccfc8dc05bc3425500838d1700dbc695d12f95c9984649f8b10946f706ba05"
+    },
+    {
+      "path": "resources/modules.json",
+      "sha256": "91ecf275f83a4585698f900be79e568cecf7378da6f178c7ae465952488ca3a8"
+    },
+    {
+      "path": "resources/presets/famagusta.json",
+      "sha256": "8aaf732f7031b22a5c9e82211a8f9f1d9eec8dcc6cac997b267443b0bef7dc4c"
+    },
+    {
+      "path": "resources/profiles/README.md",
+      "sha256": "04ccfc8dc05bc3425500838d1700dbc695d12f95c9984649f8b10946f706ba05"
+    },
+    {
+      "path": "resources/ui/Studio.xaml",
+      "sha256": "853162cee4c5a2384023a67579031e0cee77264e72eb50235f838b423ec58bf8"
+    },
+    {
+      "path": "resources/ui/Theme.xaml",
+      "sha256": "416eaf85e26edfbb363bac55127c4bb98c99ae0f6f61695eb34b034c5631889d"
+    }
+  ]
+}
