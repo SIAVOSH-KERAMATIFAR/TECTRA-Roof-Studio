@@ -7,12 +7,32 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "f186366efe897c00a8a09562acef9f18d973ca38",
+  "inventory_as_of_parent": "19e6aa903e9cd89bf431f5f1d9e00a596fd9bb54",
   "public_migration_complete": false,
   "imported": [
     {
+      "path": "architecture/DATA_CONTRACTS.md",
+      "git_blob_sha1": "2f638690b6034febb88c2ae97b4462b89e139182"
+    },
+    {
+      "path": "architecture/DEPENDENCY_MAP.md",
+      "git_blob_sha1": "5ca3599db6fd836c9a64c082732a513583ace325"
+    },
+    {
+      "path": "architecture/GEOMETRY_CONTRACTS.md",
+      "git_blob_sha1": "700d97239d6c6d195efd275733dfd7daaf9b1a00"
+    },
+    {
+      "path": "architecture/MIGRATION_STRATEGY.md",
+      "git_blob_sha1": "5666ec4cf97d15e8b1ae5a6d71478fbf90ee317c"
+    },
+    {
       "path": "architecture/MODULE_REGISTRY.json",
       "git_blob_sha1": "5514e226e9b97cd32c003d706c42e35c48f4125e"
+    },
+    {
+      "path": "architecture/OWNERSHIP_MODEL.md",
+      "git_blob_sha1": "0eecdc4ec7de3d1afae97ec1bb305c52c6d7db00"
     },
     {
       "path": "fixtures/rectangle_metres.json",
@@ -51,12 +71,20 @@
       "git_blob_sha1": "b483f92f937588cc0be9f2748607319758b7f743"
     },
     {
+      "path": "project/MANAGEMENT_DECISIONS.json",
+      "git_blob_sha1": "39f7da5dbbb7f1250555e33db75c2e33afd31fc1"
+    },
+    {
       "path": "project/PROJECT_STATE.json",
       "git_blob_sha1": "c285c1baf857f21abb66cf414ad7717cc1dfd866"
     },
     {
       "path": "project/RC04_C02_CONTINUATION.md",
       "git_blob_sha1": "8add623900b40f11f634aae3b75adb104f11f032"
+    },
+    {
+      "path": "project/ROADMAP.md",
+      "git_blob_sha1": "862870e1cad67c342c6244653333afb562818c0d"
     },
     {
       "path": "project/SPECIFICATION_AMENDMENTS.json",
@@ -291,6 +319,10 @@
       "git_blob_sha1": "706c59863948e1a16e00959f3bf6617137f5fc62"
     },
     {
+      "path": "tests/test_phase01.py",
+      "git_blob_sha1": "8e9d5aeb33742a19112cf880fa3df40d13f418e4"
+    },
+    {
       "path": "tests/test_powershell_installer.py",
       "git_blob_sha1": "b6fbcc9635759d293f37433dc6c8d9de2d203578"
     },
@@ -484,5 +516,5 @@
     }
   ],
   "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
-  "unclassified_or_pending": 87
+  "unclassified_or_pending": 79
 }
