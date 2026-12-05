@@ -1,0 +1,26 @@
+{
+  "units": "m",
+  "vertices": [
+    [
+      0,
+      0,
+      5
+    ],
+    [
+      20,
+      0,
+      5
+    ],
+    [
+      20,
+      10,
+      10
+    ],
+    [
+      0,
+      10,
+      10
+    ]
+  ],
+  "purpose": "future boundary and surface test; no validation claim"
+}
