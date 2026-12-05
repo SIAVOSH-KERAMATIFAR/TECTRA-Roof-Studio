@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "19e6aa903e9cd89bf431f5f1d9e00a596fd9bb54",
+  "inventory_as_of_parent": "acb1e0419a0ce1aab235a76d01069d14dd31cccc",
   "public_migration_complete": false,
   "imported": [
     {
@@ -345,54 +345,262 @@
   ],
   "external": [
     {
-      "path": "releases/history/TECTRA_RoofStudio_00_C01.zip",
-      "sha256": "2e1c42993af53fd8a7efdbdfe3fad332a5c63109431f50aa816237b57a435e92",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/API_COMPATIBILITY.md",
+      "sha256": "5d708ca902156fce6e549feb9fca311f78e7e90b7ed4133bb10d39535f228287",
+      "size": 7225,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_00_C02.zip",
-      "sha256": "299a23877b9db8a110239504386b4423e981e48d082e62b1e24cba54e532e7d7",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/ARCHITECTURE.md",
+      "sha256": "6447344edb39372ce37260a7793ce8d3fec01775d031a9153a89bc9d22992ad3",
+      "size": 2554,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_00_RC01.zip",
-      "sha256": "d7990de2bc48d6d953145d788499f3106383cf60f84b03bbf2e2955f675f9fc2",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/decisions/ADR-0001-execution-engine.md",
+      "sha256": "9311dac34f719c5c4d2c4dd95f8b3110f0c153eab96e9bd5f101f40a4e169ce8",
+      "size": 503,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_00_RC02.zip",
-      "sha256": "0454e39b0ba87741d6eb0aa6ef1abec349007b9d63af0fc3aaaf550504a00ac1",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/decisions/ADR-0002-modular-architecture.md",
+      "sha256": "eb3d208a12003479078b46e2a5d7919e5343c987eebe683ade371d4119a63b32",
+      "size": 465,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_01_C01.zip",
-      "sha256": "6e586f7bb74d41356b1b782f63674f819edc0bc38a56b646f3b18914ea7b06c3",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/decisions/ADR-0003-project-persistence.md",
+      "sha256": "b73c7b334eb7c2ad1d9aa7055ad515d16e4b8f385a32d3d88f7f24f12525fb11",
+      "size": 523,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_01_C02.zip",
-      "sha256": "12b82b938d046329d29abfe980f6a2ae4eeb51450719eee37249062f79b8fdd0",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/decisions/ADR-0004-geometry-tolerances.md",
+      "sha256": "9eea255a0b0fb64b070948b8ffe9994915f7cdb620ca9b5fcc55685546f83c87",
+      "size": 505,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_01_RC01.zip",
-      "sha256": "d862fe3bf7dc2c16f43a916e76bbd1648630a5989e35344925f9920bc8e296e1",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/decisions/ADR-0005-ui-framework.md",
+      "sha256": "9f18eb2960630b013001d8e0b1c17a1b147397650e8cb0fbf6083aff4e4ab23a",
+      "size": 428,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_01_RC02.zip",
-      "sha256": "13750bccd9c80a58169790dc928d92256310244b378aae4f67b675b29502fe38",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/decisions/ADR-0006-connection-representation.md",
+      "sha256": "cb2b42412c83c0554a4f7719cd95ea0eeffdbec30b94552eef0c714da88c2597",
+      "size": 484,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_01_RC03.zip",
-      "sha256": "f1f069e2d9a1235d45e2227bc0bbfca123c20c434b9861e063e7c73acc429f70",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/decisions/ADR-0007-C02-foundation-policies.md",
+      "sha256": "00c8c8cfdf2aca7d6a540ec2a2022caa5a79d2ec1d9f4e07fd3f62509edd628b",
+      "size": 1628,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "releases/history/TECTRA_RoofStudio_01_RC04_C01.zip",
-      "sha256": "7f9b412fc6fbe514cd4633af454f5a361643c6154171f6e51eaf9d66ad3f40ae",
-      "reason": "historical archive; retain outside public repository"
+      "path": "architecture/decisions/ADR-0008-RC01-review-revision.md",
+      "sha256": "a445db49b2458898bcb7803773bd8c2f70f3b774c5ac26f688a03920efdd508f",
+      "size": 4473,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0009-RC02-authorization-precedence.md",
+      "sha256": "688dadaa376e0f7b08d9a43768e2e7c471b5a2db73b88641e7cc168019f99e2a",
+      "size": 3616,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0010-P01-modal-and-deployment.md",
+      "sha256": "669ca4d2b05e1bbf45ffb95b7c1a988099a9a3630b0f57d724deb12d4e541dce",
+      "size": 607,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0011-P01-C02-recovery-and-diagnostics.md",
+      "sha256": "83c6bd4b96ab2edbf9cbcce4366bb35e6c73b4e23c5c8f1d43c35bc21f87749e",
+      "size": 2385,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0012-P01-RC01-preflight.md",
+      "sha256": "495af79effe6e138cb2c5f0ff0da8bba6b3e03269355c8eec4fc69ebe6de7210",
+      "size": 1313,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0013-P01-RC02-hot-deployment.md",
+      "sha256": "6d523dbf8cd778f0c12ba29dfb14bc29999716c1912e7698b8a35148b9c36d45",
+      "size": 2312,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0014-P01-RC03-config-and-evidence.md",
+      "sha256": "084dd35f29b053306c3e05f4489cdf3d46f9a943f15e2141da76f4659d6708f8",
+      "size": 1789,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/ATELIER_original_installer_reference.txt",
+      "sha256": "a4ad35d4d2c9a9249347d9194d7e9bf0e38da4794e700ef3ceeef59a239d5975",
+      "size": 467,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/CONNECTION_LIBRARY.md",
+      "sha256": "fb7e7376e4c48b767678e509a77779725154f93609496076752bbca247dc9864",
+      "size": 261,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/DEVELOPER_GUIDE.md",
+      "sha256": "14ae42c0d2e24f1cc0f752a70440694afc170027f166b23ded1b766f186969e2",
+      "size": 3056,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/INSTALLATION_GUIDE.md",
+      "sha256": "48ef49e393234035952d933f20672ee94db61673174d95cb99bc29c2ffa23b7e",
+      "size": 3480,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/TECHNICAL_REFERENCES.md",
+      "sha256": "1960c5d14fb4f11edd82ec535a3993b6848ebc716c2dd2e9f044bc56a625665f",
+      "size": 3202,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/UI_DESIGN_SYSTEM.md",
+      "sha256": "3ce045331ab7abb231fc1e7809c1ec7bf4356549c670a778597655107a06c69c",
+      "size": 1482,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/USER_GUIDE.md",
+      "sha256": "4d6fce73a9e4c8f5ec54eea1bd4c257cdaab23fde85034571aadf75bf195032c",
+      "size": 2750,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/APPROVAL_HISTORY.md",
+      "sha256": "06310d49417fffb337ca9d73e9bad351b7d00cd6c3165a7b6ce263c760c07f91",
+      "size": 2488,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/HANDOFF.md",
+      "sha256": "bea64a8475ec7d669c561d0cf799f6aa058d80a2123665f468e5a51a066b1a43",
+      "size": 2136,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/IMPLEMENTATION_PLAN.md",
+      "sha256": "0551b0a3dd4613fea6b0eab97f9f90d8030b4c68870124ae1907da9bc4698471",
+      "size": 778,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_APPROVAL_RC02.md",
+      "sha256": "58be33dd0b6da20649d9bbd9f6d97adb313b39377242d112ab2695231647d94f",
+      "size": 991,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_DIRECTIVE_01_RC04_C01_CONTINUATION.txt",
+      "sha256": "75b2663d2db06cc06b5f9f118afe208239482595e1a20d1e881297bc790e1849",
+      "size": 13802,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "sha256": "035b87c918f434ed87f6417d97c9009ffc7e6becaf418458592995001c32ce23",
+      "size": 12161,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_01_C01.md",
+      "sha256": "7654b16327e09af6cee65fda10eeab083f46c290200c4cb3393594d00c051444",
+      "size": 1366,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_01_C02.md",
+      "sha256": "5e0df8ec9e78f164d9c9882485dda415f1e06683ccd8a76085d86c09ac5812c8",
+      "size": 2614,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_01_RC01.md",
+      "sha256": "8ad00891e4395a31f2afb2d41e8e968ff6f8ed07430509e2b2635cce0acae8b4",
+      "size": 31820,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_01_RC02.md",
+      "sha256": "fb12109ac2bbbb78ac1227bbf3585e2d53909e3e187949cc14ccf7358046d876",
+      "size": 3128,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_C01.md",
+      "sha256": "519ba65802a17c807a36ee70dcd347b3bda28b024ac7bca50b4b562c2ef19beb",
+      "size": 1650,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_C02.md",
+      "sha256": "c95e5368e0668c22078f9843e200b701c3f3f0bc55146eef00572b794dbd677a",
+      "size": 16126,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_RC01.md",
+      "sha256": "38029bf3aa1aa830be05c8a759a5b15a6dee017251b61a107715d17e9b444f74",
+      "size": 3120,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MASTER_SPECIFICATION.md",
+      "sha256": "6b5b273c27cb0eb0c72565be40bae5b0772673453a60f63f69773e3b3ea6902c",
+      "size": 83109,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/PENDING_DECISIONS.md",
+      "sha256": "924b3adeaa5aa2cea28959bde315dc663762b3e8f298242a34c2e1778b295b74",
+      "size": 1222,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/PROJECT_CONTEXT.md",
+      "sha256": "ab4e1f1788aa56b9a9c9343eb935c43560b550f20fff86bab0973ef7de2e92eb",
+      "size": 2112,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/RC04_C01_CONTINUATION.md",
+      "sha256": "40bcba5431bc78c899c851647d5df8464ca0054f00092ebe1f2521629f273e0f",
+      "size": 4768,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/REQUIREMENTS_MATRIX.csv",
+      "sha256": "eb45b03724b8eb704c7d757a10c65e76d1201e9820bd824ca7e415a0c9f8cec4",
+      "size": 35300,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/SESSION_HISTORY.md",
+      "sha256": "58b9fd555524d3b813bd0994578a1f37fe3304634abe08a6524bcda5005b2ad8",
+      "size": 4878,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/ACCEPTANCE_GATE.md",
+      "sha256": "899d290378fcd45e87ecb55ac950c2ef437a8f670dc7e7e36950878d8dd05ad1",
+      "size": 3071,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
       "path": "quality/C02_RED_ADDITIONAL.txt",
@@ -470,6 +678,18 @@
       "reason": "original raw evidence retained externally pending privacy review"
     },
     {
+      "path": "quality/PRE_SUBMISSION_REVIEW.md",
+      "sha256": "a8a926b979f6b22e3d11a63609139938a0bb9282be2472f2a1dba643c3830d20",
+      "size": 983,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/PS51_COMPATIBILITY_REVIEW.md",
+      "sha256": "6b934ee95bef5583f727ef214c7ee686cbaef2c27c87dd2b05f364c07cad4ad4",
+      "size": 5292,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
       "path": "quality/RC02_RED_ADDITIONAL.txt",
       "sha256": "6fd35f5f283adc557a85a6b578dda4903fc6d547ab0750226247e9db39a7f89f",
       "reason": "original raw evidence retained externally pending privacy review"
@@ -480,18 +700,13 @@
       "reason": "original raw evidence retained externally pending privacy review"
     },
     {
+      "path": "quality/RC03_compatibility.json",
+      "sha256": "fae621fd3648ceed7e730b5247445aea2ee44336292f42171847a5330ca8d1f8",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
       "path": "quality/RC03_OFFLINE_TEST_LOG.txt",
       "sha256": "40048c768e6c9c3ea72a585c631ae9ac8e592d1bd129e72e4edc93b65b9b0c76",
-      "reason": "original raw evidence retained externally pending privacy review"
-    },
-    {
-      "path": "quality/RED_TEST_LOG.txt",
-      "sha256": "024f155f6bbdef01106ff42008174a6d513c839d89c6ee75d4cf16c5dc155066",
-      "reason": "original raw evidence retained externally pending privacy review"
-    },
-    {
-      "path": "quality/TEST_LOG.txt",
-      "sha256": "7b5a49f7c817f8ade8649cfa4ec361b7a243865c1a41f4c5e5fa5480844704c6",
       "reason": "original raw evidence retained externally pending privacy review"
     },
     {
@@ -500,9 +715,45 @@
       "reason": "original raw evidence retained externally pending privacy review"
     },
     {
-      "path": "quality/RC03_compatibility.json",
-      "sha256": "fae621fd3648ceed7e730b5247445aea2ee44336292f42171847a5330ca8d1f8",
+      "path": "quality/RC04_C02_RESEARCH_AND_REVIEW.md",
+      "sha256": "1a5748f8319620996033d1083a5ff6ea8fb57018fdc41a3376ed0209c2d73779",
+      "size": 4810,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RC04_HANDOFF_SHA256.json",
+      "sha256": "744c095a9979369f652a3a831d605e5622533d6c4d2303658369c46c660c5587",
+      "size": 614,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RC04_PROCESS_RESEARCH.md",
+      "sha256": "cfd9a1a4060e8ca8edad2464a70d208cf319ea9d5ef1a5c52cd7ece5153ab2de",
+      "size": 1181,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RED_TEST_LOG.txt",
+      "sha256": "024f155f6bbdef01106ff42008174a6d513c839d89c6ee75d4cf16c5dc155066",
       "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/REGRESSION_REPORT.md",
+      "sha256": "d6f1d71fb5326ff07508770c574d3fea592d4c01be565c89395012d9bed61ce9",
+      "size": 2155,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RESOLVED_ISSUES.md",
+      "sha256": "f5fc6440a9ed61ab51cbf2e8ac841ce8b73e7fa3b76aed996d77685b84510f57",
+      "size": 5787,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RISK_REGISTER.md",
+      "sha256": "67514ae21125ab8ec63ba0ae487cac3f5d0b89a9f598756c6abda264b64e8acf",
+      "size": 2110,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
       "path": "quality/RUNTIME_RC02_WINDOWS.json",
@@ -510,11 +761,235 @@
       "reason": "original raw evidence retained externally pending privacy review"
     },
     {
+      "path": "quality/RUNTIME_VERIFICATION.md",
+      "sha256": "9a31956d1d797f1f7ffef3e8c8f96a898fe5ab0ffd015f3f63005c1e5f01abd0",
+      "size": 1882,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
       "path": "quality/TECTRA-install-failure-589c3fc1006a4effb5931092cac612ab.json",
       "sha256": "9072f33a05a7dc58f9158c743f6a965b97fefe0351f553b5a1147f14e7f06e7e",
       "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/TEST_LOG.txt",
+      "sha256": "7b5a49f7c817f8ade8649cfa4ec361b7a243865c1a41f4c5e5fa5480844704c6",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/TEST_PLAN.md",
+      "sha256": "5ccde3a5d1c2f407926d3636c064fc5c0a2da8a760060c3d052bb5038b5f870b",
+      "size": 2601,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/TEST_RESULTS.json",
+      "sha256": "aac52efd3abd3e6ec1027f27ccf496a7a241cf98b30558fa58926c63f05a4b5e",
+      "size": 25468,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/C02_FILE_CHANGES.json",
+      "sha256": "a6282e2e3e44a9f4f34c129a52ebbb0101d825d23a29a4456b207052e5a15ba3",
+      "size": 2227,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/CHANGELOG.md",
+      "sha256": "957569419bddb53462250fdbf0128c2b1271944488f5fac45dd06c1e8a0534a2",
+      "size": 4772,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/FILE_MANIFEST.sha256",
+      "sha256": "0382fc8bde9989ad404a0e758c1aaa409c650e44db59ef347ccdcff29b7cf879",
+      "size": 21222,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_C01.zip",
+      "sha256": "2e1c42993af53fd8a7efdbdfe3fad332a5c63109431f50aa816237b57a435e92",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_C02.zip",
+      "sha256": "299a23877b9db8a110239504386b4423e981e48d082e62b1e24cba54e532e7d7",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_RC01.zip",
+      "sha256": "d7990de2bc48d6d953145d788499f3106383cf60f84b03bbf2e2955f675f9fc2",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_RC02.zip",
+      "sha256": "0454e39b0ba87741d6eb0aa6ef1abec349007b9d63af0fc3aaaf550504a00ac1",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_C01.zip",
+      "sha256": "6e586f7bb74d41356b1b782f63674f819edc0bc38a56b646f3b18914ea7b06c3",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_C02.zip",
+      "sha256": "12b82b938d046329d29abfe980f6a2ae4eeb51450719eee37249062f79b8fdd0",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC01.zip",
+      "sha256": "d862fe3bf7dc2c16f43a916e76bbd1648630a5989e35344925f9920bc8e296e1",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC02.zip",
+      "sha256": "13750bccd9c80a58169790dc928d92256310244b378aae4f67b675b29502fe38",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC03.zip",
+      "sha256": "f1f069e2d9a1235d45e2227bc0bbfca123c20c434b9861e063e7c73acc429f70",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC04_C01.zip",
+      "sha256": "7f9b412fc6fbe514cd4633af454f5a361643c6154171f6e51eaf9d66ad3f40ae",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/P01_C01_FILE_CHANGES.json",
+      "sha256": "9792e2c759c028f0aeaf36c3c1368c888ed53c8ff89c4e2b7e077bc5713381f2",
+      "size": 3186,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_C02_FILE_CHANGES.json",
+      "sha256": "16a7da79bc55c86145e559b713a2220ca0c5747d9024c27fb6e7d5b36a889a82",
+      "size": 2552,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC01_FILE_CHANGES.json",
+      "sha256": "6d28da083025af44356890dbe25c5415814d25ac3e36e5af282083ec3225e628",
+      "size": 8148,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC02_FILE_CHANGES.json",
+      "sha256": "3ac1db23ff9e0d25cf1aa22fc9a081d62790c2fa84e9a81347167258165150be",
+      "size": 8684,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC03_FILE_CHANGES.json",
+      "sha256": "711089e692c33bf6a33677dd86d979b232d617199d9cd092e83a16c9c3ca8657",
+      "size": 8933,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC04_C01_FILE_CHANGES.json",
+      "sha256": "4edaf0155972664837da4fe0471b644161936f4cbfb4067d836ec5a582fc9762",
+      "size": 2600,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC04_C02_FILE_CHANGES.json",
+      "sha256": "c2505f37b1a69a64d0f7ba6b7c81f7f065fa2f4cf4c27bf36a400fcdef62406c",
+      "size": 10177,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/RC01_FILE_CHANGES.json",
+      "sha256": "a05fb934a9926f16cd4add5e3581e7b38c082f84e9d585cade010834c19a7a7b",
+      "size": 1963,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/RC02_FILE_CHANGES.json",
+      "sha256": "85875d14a868b52ab9751de280aadd5ef11bc1b68c9d7047d891a45e345e4634",
+      "size": 1537,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/RELEASE_NOTES.md",
+      "sha256": "8bf5f40c045d6c83de1d9437521868b1566c7d89ea62a0811ecade88e5d5d055",
+      "size": 1250,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "reports/PHASE_REPORT.md",
+      "sha256": "7a588233a5edc4c683232bbb6a628079e0ab553b1e4b96c60df5b3a0e61af977",
+      "size": 3375,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_checkpoint02.py",
+      "sha256": "eb8767b8cc0c5840f546cdf4004d14b00dce8f4ca3b902b71d37df29961bea1a",
+      "size": 14589,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_checkpoint03.py",
+      "sha256": "f61591097a08b7bfd7d57540db011ee04b21e2f16bb13996a658f327abb25911",
+      "size": 18812,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_phase01_c02.py",
+      "sha256": "6a53fa42341ee35946d23839d2208aa5e9d5c19ee5ce6ba7695230108a6f3d62",
+      "size": 7758,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_phase01_payload.py",
+      "sha256": "c99263224a0a44bb6d1b479ab8452597a59a24276c11c2b53e2265416874aeb5",
+      "size": 3771,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_phase01_rc01.py",
+      "sha256": "ccefe19eab6a152b15275a70809e7484f0680a4d7e39266fd599be7a6e833a7a",
+      "size": 5485,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_phase01_rc02.py",
+      "sha256": "2cfce3ade94213415d5204c92962cdf3f710078789d030c5083656d5712533a9",
+      "size": 5529,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_phase01_rc03.py",
+      "sha256": "927fdecf8a25019415bdfb719a0869c9047e51ed230062761108505ab6e7506e",
+      "size": 6265,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_phase01_rc04_c02.py",
+      "sha256": "a95c99fbea77cdd1d5eb420ba4a6b3259b60fc0ea422ff90eea6c1c7024ad0a1",
+      "size": 6426,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_phase01_rc04.py",
+      "sha256": "5bc3f990bfeb5f8e3d6cd1af1ae505f08781845852b18ff882ceb70553b59457",
+      "size": 2851,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/test_rc02_authorization.py",
+      "sha256": "03afd59cf2d0b63dd518b4c096ca00c895a4817acec499d3646c696e6c0a3f63",
+      "size": 6963,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "tests/verify_release.py",
+      "sha256": "a293aa1fd384876f533b3c2419e6e5513b8726b63d904e471d4786227b5ed14c",
+      "size": 21337,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     }
   ],
-  "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
-  "unclassified_or_pending": 79
+  "external_location": "Original TECTRA_RoofStudio_01_RC04_C02.zip preserved in ChatGPT Library; verified archive SHA-256 above. Each member is TECTRA_RoofStudio/<path>. Private original archive not published to GitHub.",
+  "unclassified_or_pending": 0,
+  "external_source_pending": 79
 }
