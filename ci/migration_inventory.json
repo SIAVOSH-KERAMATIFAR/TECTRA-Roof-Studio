@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "ab649f9315a90260e2e0a5a298e3ba7f58f3de55",
+  "inventory_as_of_parent": "c8c67154ba84f1777c2c32c344317a1f26105ded",
   "public_migration_complete": false,
   "imported": [
     {
@@ -191,6 +191,10 @@
       "git_blob_sha1": "399d48cf9113f0f8e056557d4cb851775a1e9401"
     },
     {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Open Roof Studio.pushbutton/icon.png",
+      "git_blob_sha1": "8a19947f2aac71f21df5540e01f4d343d09a80df"
+    },
+    {
       "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Open Roof Studio.pushbutton/script.py",
       "git_blob_sha1": "2e4af73d80123c3c3dd5076134c14586d914c020"
     },
@@ -203,6 +207,10 @@
       "git_blob_sha1": "d525a20ca770c5140a1d9a7d0bc660bc4c106184"
     },
     {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Run Diagnostics.pushbutton/icon.png",
+      "git_blob_sha1": "c76362098ed0622eea38df2005d0587a930395ad"
+    },
+    {
       "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Run Diagnostics.pushbutton/script.py",
       "git_blob_sha1": "1cf4b6930eccec27d366ee5993e2612f6b5f295b"
     },
@@ -211,12 +219,20 @@
       "git_blob_sha1": "7e690eb84f462e24683513a166cf12e0233b10f0"
     },
     {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Settings.pushbutton/icon.png",
+      "git_blob_sha1": "9e096f79f55a04bac11d9cb8df07ed0f15bdb568"
+    },
+    {
       "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Settings.pushbutton/script.py",
       "git_blob_sha1": "64296d6b0cefe1e8d7d39806bb3e69c2ae53cc8d"
     },
     {
       "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/bundle.yaml",
       "git_blob_sha1": "89f9551139f675bbabf07eac7a0d6ea555678e14"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/icon.png",
+      "git_blob_sha1": "2c1215920df870e7a2977a883bccdae5b753146c"
     },
     {
       "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/script.py",
@@ -424,5 +440,5 @@
     }
   ],
   "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
-  "unclassified_or_pending": 102
+  "unclassified_or_pending": 98
 }
