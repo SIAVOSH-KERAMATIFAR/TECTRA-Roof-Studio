@@ -7,9 +7,57 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "76563049d72acdaaeb0c49b8a3bdf2747c7a77a9",
+  "inventory_as_of_parent": "235229b548f9fc1fdef2a226d2bf44d9095202d2",
   "public_migration_complete": false,
   "imported": [
+    {
+      "path": "architecture/MODULE_REGISTRY.json",
+      "git_blob_sha1": "5514e226e9b97cd32c003d706c42e35c48f4125e"
+    },
+    {
+      "path": "installer/Deploy.ps1",
+      "git_blob_sha1": "440ed6445da413ed94d3f90dabebff5a938904a8"
+    },
+    {
+      "path": "installer/Preflight.ps1",
+      "git_blob_sha1": "8556a11e8a109bdf19c9c0f82d4a0ec9d41f1172"
+    },
+    {
+      "path": "installer/ProcessRunner.cs",
+      "git_blob_sha1": "e9bb45e1eba68617dd7de4ee04cd84776cba09ea"
+    },
+    {
+      "path": "installer/ProcessRunner.ps1",
+      "git_blob_sha1": "598aaf537d65ebb6cbcba97b06945da8724e6865"
+    },
+    {
+      "path": "project/CURRENT_ASSIGNMENT.json",
+      "git_blob_sha1": "b52a0bef917b8be084e70a85a3dd4a4bcd14f88e"
+    },
+    {
+      "path": "project/PROJECT_STATE.json",
+      "git_blob_sha1": "c285c1baf857f21abb66cf414ad7717cc1dfd866"
+    },
+    {
+      "path": "project/RC04_C02_CONTINUATION.md",
+      "git_blob_sha1": "8add623900b40f11f634aae3b75adb104f11f032"
+    },
+    {
+      "path": "quality/ISSUE_REGISTER.md",
+      "git_blob_sha1": "d3b144398d8adb3ac4215ccb033540bf4751a22d"
+    },
+    {
+      "path": "quality/KNOWN_ISSUES.md",
+      "git_blob_sha1": "ed0f9cff8d4473963bd64646d351916304aafa21"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "44b0c61b00c2b2da735ec3235f17d4aded8488ff"
+    },
+    {
+      "path": "releases/RELEASE_MANIFEST.json",
+      "git_blob_sha1": "dca2eed4bee06457daad28fe731a6a08025feb53"
+    },
     {
       "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/__init__.py",
       "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
@@ -85,42 +133,6 @@
     {
       "path": "TECTRA_RoofStudio.extension/resources/presets/famagusta.json",
       "git_blob_sha1": "29d16805e93413694db08a804c0560af2862d2d4"
-    },
-    {
-      "path": "architecture/MODULE_REGISTRY.json",
-      "git_blob_sha1": "5514e226e9b97cd32c003d706c42e35c48f4125e"
-    },
-    {
-      "path": "installer/Deploy.ps1",
-      "git_blob_sha1": "440ed6445da413ed94d3f90dabebff5a938904a8"
-    },
-    {
-      "path": "installer/Preflight.ps1",
-      "git_blob_sha1": "8556a11e8a109bdf19c9c0f82d4a0ec9d41f1172"
-    },
-    {
-      "path": "installer/ProcessRunner.cs",
-      "git_blob_sha1": "e9bb45e1eba68617dd7de4ee04cd84776cba09ea"
-    },
-    {
-      "path": "installer/ProcessRunner.ps1",
-      "git_blob_sha1": "598aaf537d65ebb6cbcba97b06945da8724e6865"
-    },
-    {
-      "path": "project/CURRENT_ASSIGNMENT.json",
-      "git_blob_sha1": "b52a0bef917b8be084e70a85a3dd4a4bcd14f88e"
-    },
-    {
-      "path": "project/PROJECT_STATE.json",
-      "git_blob_sha1": "c285c1baf857f21abb66cf414ad7717cc1dfd866"
-    },
-    {
-      "path": "project/RC04_C02_CONTINUATION.md",
-      "git_blob_sha1": "8add623900b40f11f634aae3b75adb104f11f032"
-    },
-    {
-      "path": "releases/RELEASE_MANIFEST.json",
-      "git_blob_sha1": "dca2eed4bee06457daad28fe731a6a08025feb53"
     },
     {
       "path": "tests/test_core.py",
@@ -312,5 +324,5 @@
     }
   ],
   "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
-  "unclassified_or_pending": 130
+  "unclassified_or_pending": 127
 }

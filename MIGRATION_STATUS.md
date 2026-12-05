@@ -1,9 +1,11 @@
-# RC04 C02 migration — INCOMPLETE; DO NOT MERGE OR INSTALL
+# RC04 C02 migration status — 2026-12-05
 
-Independent management directive: PR #1 comment 7438691536. This is a staged public source migration, not an approved release. The original C02 package contains 196 files. The current inventory records 32 exact imported package files, 34 externally preserved evidence/archive files and 130 pending or unclassified files. The complete C02 archive and original local Git bundle remain preserved; see ci/migration_inventory.json for exact hashes and locations.
+**INCOMPLETE — DO NOT MERGE OR INSTALL.** Phase 01 remains unapproved; Phase 02 unauthorized.
 
-All four original installer services and three-case workflow probe source are now present, plus core services, contracts, original core tests and authorization metadata. Do not execute live deployment. The standalone runner smoke check succeeded at 91ab305e6200c4adfa11414b75694c223c6ee3a9, Actions run 47524022223, job 145686372454. This is not full installer or Revit verification. The new CI lane executes the original C02 runner test through the actual installer library and core tests only; full native fixture and workflow execution still requires the remaining source, payload, tests and package inventory.
+Original package: 196 files. Exact imported files: 35. External preserved archive/evidence references: 34. Pending/unclassified: 127. See ci/migration_inventory.json for exact original blob IDs, archive hashes and preservation locations. No raw private incident reports or historical binary archives published. Original package release checks are unchanged.
 
-The repository-only inventory verifier explicitly distinguishes a partial import from complete migration. It preserves original release verification requirements and does not change the production package manifest or safety gates. Original external bytes may be independently verified against the preserved C02 archive. Full release verification requires restoration of exact external files in a private isolated copy, not upload of private historical records.
+## Windows native verification
 
-Phase 01 remains unapproved; Phase 02 unauthorized. No user-side commands or installation requested.
+Commit 235229b548f9fc1fdef2a226d2bf44d9095202d2, run 47526271834, job 145693402646: SUCCESS. Windows PowerShell 5.1 Desktop ran the original C02 test_process_runner.ps1 through Deploy.ps1; log: PASS RC04 direct process runner regressions. Original core suite: 11 tests, OK. Inventory check: 32 imported, 34 external references, 130 pending at tested commit; external bytes were not checked in CI. Separate runner smoke run 47526271769 succeeded. Original historical register entries are retained byte-for-byte, not rewritten to claim closure.
+
+Full native 36+6 fixture suites and 3 workflow probes remain unexecuted for C02. Complete original payload, tests, manifests, specifications and JSON issue register must still migrate. Revit/pyRevit runtime not verified. No installation authorization or independent issue closure implied. Source migration uses hash-checked Git data API batches; direct git DNS failure does not block that method, but connector has no direct local filesystem byte bridge. Complete original archive preserved.
