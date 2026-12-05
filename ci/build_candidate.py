@@ -39,8 +39,8 @@ def source_commit():
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     expected=os.environ.get('EXPECTED_SOURCE_COMMIT')
     if expected and commit!=expected: raise ValueError('Candidate source is not exact expected head')
-    if subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT,text=True).strip():
-        raise ValueError('Modified tracked candidate inputs')
+    if subprocess.check_output(['git','status','--porcelain','--untracked-files=all'],cwd=ROOT,text=True).strip():
+        raise ValueError('Modified or untracked candidate inputs')
     return commit
 
 def build(dest):
@@ -75,6 +75,9 @@ def build(dest):
     patch(lib/'ui/window.py',"Phase 01 / compatibility checkpoint","0.3.0 / architectural candidate")
     patch(lib/'ui/inspection.py',"BUTTONS=('Open Roof Studio','System Manager','Run Diagnostics','Settings')","BUTTONS=('Open Roof Studio','System Manager','Run Diagnostics','Settings','Roof and Trusses')")
     patch(lib/'ui/inspection.py',"BASE=('resources/modules.json',","BASE=('resources/release_authorization.json','resources/architectural_capabilities.json','resources/modules.json',")
+    # Keep exported diagnostics compatible with the installer's fixed safe reasons.
+    patch(lib/'ui/errors.py',"_FAILURE_REASONS = (","_FAILURE_REASONS = ('Expected tree identity invalid', 'Verified tree identity changed', 'Recovery move identity changed', 'Backup destination occupied unexpectedly', 'Unresolved TECTRA model operation; independent recovery review required', ")
+    patch(lib/'ui/errors.py',"_FAILURE_IDS = (","_FAILURE_IDS = ('TREE_IDENTITY_INVALID', 'TREE_IDENTITY_CHANGED', 'RECOVERY_MOVE_IDENTITY_CHANGED', 'BACKUP_DESTINATION_OCCUPIED', 'MODEL_OPERATION_UNRESOLVED', ")
     deploy=dest/'installer/Deploy.ps1'
     patch(deploy,"version='0.2.6'","version='0.3.0'",2)
     # Require the runtime authorization record to agree with the existing independent
@@ -98,8 +101,13 @@ def build(dest):
                    status='development_incomplete',approved=False,installation_authorized=False,
                    assignment_id='A007-0.3.0-DEVELOPMENT',source_commit=commit,
                    runtime_verification='NOT TESTED IN REVIT; blocked review candidate',
-                   candidate_kind='architectural_vertical_slice',next_phase_authorized=True)
+                   candidate_kind='architectural_vertical_slice',next_phase_authorized=True,
+                   report='reports/CANDIDATE_REVIEW.md',test_results='quality/CANDIDATE_VERIFICATION_CONTRACT.json')
     dump(dest/'releases/RELEASE_MANIFEST.json',release)
+    report=dest/'reports/CANDIDATE_REVIEW.md'
+    report.parent.mkdir(parents=True,exist_ok=True)
+    report.write_bytes((' # TECTRA 0.3.0 review candidate\n\nSource: '+commit+'\n\nInstallation blocked. No Revit runtime or engineering certification. See CANDIDATE_FIRST_USE.md. Original migration remains incomplete; the original archive inventory is in project/ORIGINAL_MIGRATION_INVENTORY.json. CI results must be verified against this source commit and artifact digest.\n').lstrip().encode('utf-8'))
+    dump(dest/'quality/CANDIDATE_VERIFICATION_CONTRACT.json',{'source_commit':commit,'status':'execution_evidence_external_to_package','required_windows_cases':45,'additional_identity_cases':4,'offline_suite':'ci/test_integrated_candidate.py','workflow':'.github/workflows/a007-integrated-candidate.yml','native_revit':'not_tested','installation_authorized':False})
     assignment=json.loads((dest/'project/CURRENT_ASSIGNMENT.json').read_text(encoding='utf-8-sig'))
     assignment.update(id=release['assignment_id'],release_version=VERSION,authorization='development_only',
                       delivery_status='review_candidate_installation_blocked',next_phase_authorized=True,

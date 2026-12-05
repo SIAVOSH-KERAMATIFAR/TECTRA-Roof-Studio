@@ -1,5 +1,5 @@
 """Integrated A007 modal command. Refuses historical/incomplete installed payloads."""
-__cleanengine__=True
+__cleanengine__ = True
 import os
 from System.IO import File, Directory, FileMode, FileAccess, FileShare, FileAttributes
 from pyrevit import forms
@@ -21,10 +21,11 @@ try:
     lock=File.Open(path,FileMode.OpenOrCreate,FileAccess.ReadWrite,getattr(FileShare,'None'))
     extension=os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     from tectra_roof.ui.application import PRODUCT_VERSION
+    if PRODUCT_VERSION!='0.3.0': raise RuntimeError('TECTRA version mismatch; candidate command requires 0.3.0')
     from tectra_roof.core.candidate_authorization import assert_installed_candidate
     assert_installed_candidate(extension,PRODUCT_VERSION,local)
-    from tectra_roof.ui.architectural_command import launch
-    message=launch(__revit__,local)
+    from tectra_roof.ui.architectural_command import launch as run
+    message=run(__revit__,local)
 except ValueError as error:
     message=str(error)
 except Exception as error:
