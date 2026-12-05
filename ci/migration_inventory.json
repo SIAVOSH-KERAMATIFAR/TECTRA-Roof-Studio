@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "3936e759331c203fce9f2e2d447969b15ead8cb8",
+  "inventory_as_of_parent": "f186366efe897c00a8a09562acef9f18d973ca38",
   "public_migration_complete": false,
   "imported": [
     {
@@ -57,6 +57,14 @@
     {
       "path": "project/RC04_C02_CONTINUATION.md",
       "git_blob_sha1": "8add623900b40f11f634aae3b75adb104f11f032"
+    },
+    {
+      "path": "project/SPECIFICATION_AMENDMENTS.json",
+      "git_blob_sha1": "147461ef1b626dbcf09809f3c293b006d3e2728c"
+    },
+    {
+      "path": "quality/ISSUE_REGISTER.json",
+      "git_blob_sha1": "ff7999bd05b8902ff7e36b024e3927e74032846b"
     },
     {
       "path": "quality/ISSUE_REGISTER.md",
@@ -476,5 +484,5 @@
     }
   ],
   "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
-  "unclassified_or_pending": 89
+  "unclassified_or_pending": 87
 }

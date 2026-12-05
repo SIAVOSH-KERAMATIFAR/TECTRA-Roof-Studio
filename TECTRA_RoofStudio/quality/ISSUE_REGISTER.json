@@ -1,0 +1,948 @@
+{
+  "schema": 1,
+  "release": "0.2.6",
+  "issues": [
+    {
+      "id": "ISS-001",
+      "description": "Actual Revit/pyRevit/IronPython/Windows/WPF compatibility",
+      "severity": "HIGH",
+      "discovery_release": "00 C01",
+      "affected_files": [],
+      "reproduction": "Run controlled installed checkpoint",
+      "expected_behavior": "Actual compatibility evidence",
+      "observed_behavior": "RC01 installer failed; RC02 actual preflight 27 PASS/1 FAIL; live deployment and native host not attempted",
+      "required_correction": "Verify actual environment",
+      "responsible_phase": "01/11",
+      "regression_tests": [],
+      "verification_evidence": "quality/RUNTIME_RC02_WINDOWS.json; project/MANAGEMENT_REVIEW_01_RC01.md",
+      "status": "runtime verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.3",
+          "prior_status": "runtime verification pending",
+          "prior_evidence": "project/MANAGEMENT_REVIEW_01_RC01.md",
+          "prior_observed_behavior": "RC01 installer failed; host untested"
+        }
+      ]
+    },
+    {
+      "id": "ISS-002",
+      "description": "Mutable in-memory ownership",
+      "severity": "historical severity not recorded",
+      "discovery_release": "00 C01",
+      "affected_files": [],
+      "reproduction": "See archived RISK_REGISTER.md",
+      "expected_behavior": "Accepted foundation or later runtime evidence",
+      "observed_behavior": "Historical risk; related fixes/limitations retained",
+      "required_correction": "Review linked issues; no invented closure",
+      "responsible_phase": "00/01",
+      "regression_tests": [],
+      "verification_evidence": "Archived RISK_REGISTER.md and RESOLVED_ISSUES.md",
+      "status": "historical risk retained; related corrections reviewed as scoped",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-003",
+      "description": "Pending transaction failure state",
+      "severity": "historical severity not recorded",
+      "discovery_release": "00 C01",
+      "affected_files": [],
+      "reproduction": "See archived RISK_REGISTER.md",
+      "expected_behavior": "Accepted foundation or later runtime evidence",
+      "observed_behavior": "Historical risk; related fixes/limitations retained",
+      "required_correction": "Review linked issues; no invented closure",
+      "responsible_phase": "00/01",
+      "regression_tests": [],
+      "verification_evidence": "Archived RISK_REGISTER.md and RESOLVED_ISSUES.md",
+      "status": "historical risk retained; related corrections reviewed as scoped",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-004",
+      "description": "Incomplete config/geometry contracts",
+      "severity": "historical severity not recorded",
+      "discovery_release": "00 C01",
+      "affected_files": [],
+      "reproduction": "See archived RISK_REGISTER.md",
+      "expected_behavior": "Accepted foundation or later runtime evidence",
+      "observed_behavior": "Historical risk; related fixes/limitations retained",
+      "required_correction": "Review linked issues; no invented closure",
+      "responsible_phase": "00/01",
+      "regression_tests": [],
+      "verification_evidence": "Archived RISK_REGISTER.md and RESOLVED_ISSUES.md",
+      "status": "historical risk retained; related corrections reviewed as scoped",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-005",
+      "description": "Windows installer locks and duplicate roots",
+      "severity": "historical severity not recorded",
+      "discovery_release": "00 C01",
+      "affected_files": [],
+      "reproduction": "See archived RISK_REGISTER.md",
+      "expected_behavior": "Accepted foundation or later runtime evidence",
+      "observed_behavior": "Historical risk; related fixes/limitations retained",
+      "required_correction": "Review linked issues; no invented closure",
+      "responsible_phase": "00/01",
+      "regression_tests": [],
+      "verification_evidence": "Archived RISK_REGISTER.md and RESOLVED_ISSUES.md",
+      "status": "historical risk retained; related corrections reviewed as scoped",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-006",
+      "description": "Incomplete traceability and service composition",
+      "severity": "historical severity not recorded",
+      "discovery_release": "00 C01",
+      "affected_files": [],
+      "reproduction": "See archived RISK_REGISTER.md",
+      "expected_behavior": "Accepted foundation or later runtime evidence",
+      "observed_behavior": "Historical risk; related fixes/limitations retained",
+      "required_correction": "Review linked issues; no invented closure",
+      "responsible_phase": "00/01",
+      "regression_tests": [],
+      "verification_evidence": "Archived RISK_REGISTER.md and RESOLVED_ISSUES.md",
+      "status": "historical risk retained; related corrections reviewed as scoped",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-007",
+      "description": "Prior deferred issue; exact ID-to-description mapping not present in RC01 active records",
+      "severity": "not recorded",
+      "discovery_release": "historical",
+      "affected_files": [],
+      "reproduction": "See archived known limitations and prior state",
+      "expected_behavior": "Recover mapping and complete designated scope",
+      "observed_behavior": "Listed unresolved without individual description in RC01",
+      "required_correction": "Retain ID; reconcile with independent management, do not invent mapping",
+      "responsible_phase": "deferred / as previously assigned",
+      "regression_tests": [],
+      "verification_evidence": "RC01 PROJECT_STATE.json; historical known limitations: boundary/roof, persistence, transaction, lifecycle/config/logging and validator limitations",
+      "status": "open/deferred; exact historical mapping unavailable",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-008",
+      "description": "Prior deferred issue; exact ID-to-description mapping not present in RC01 active records",
+      "severity": "not recorded",
+      "discovery_release": "historical",
+      "affected_files": [],
+      "reproduction": "See archived known limitations and prior state",
+      "expected_behavior": "Recover mapping and complete designated scope",
+      "observed_behavior": "Listed unresolved without individual description in RC01",
+      "required_correction": "Retain ID; reconcile with independent management, do not invent mapping",
+      "responsible_phase": "deferred / as previously assigned",
+      "regression_tests": [],
+      "verification_evidence": "RC01 PROJECT_STATE.json; historical known limitations: boundary/roof, persistence, transaction, lifecycle/config/logging and validator limitations",
+      "status": "open/deferred; exact historical mapping unavailable",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-009",
+      "description": "Prior deferred issue; exact ID-to-description mapping not present in RC01 active records",
+      "severity": "not recorded",
+      "discovery_release": "historical",
+      "affected_files": [],
+      "reproduction": "See archived known limitations and prior state",
+      "expected_behavior": "Recover mapping and complete designated scope",
+      "observed_behavior": "Listed unresolved without individual description in RC01",
+      "required_correction": "Retain ID; reconcile with independent management, do not invent mapping",
+      "responsible_phase": "deferred / as previously assigned",
+      "regression_tests": [],
+      "verification_evidence": "RC01 PROJECT_STATE.json; historical known limitations: boundary/roof, persistence, transaction, lifecycle/config/logging and validator limitations",
+      "status": "open/deferred; exact historical mapping unavailable",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-010",
+      "description": "Prior deferred issue; exact ID-to-description mapping not present in RC01 active records",
+      "severity": "not recorded",
+      "discovery_release": "historical",
+      "affected_files": [],
+      "reproduction": "See archived known limitations and prior state",
+      "expected_behavior": "Recover mapping and complete designated scope",
+      "observed_behavior": "Listed unresolved without individual description in RC01",
+      "required_correction": "Retain ID; reconcile with independent management, do not invent mapping",
+      "responsible_phase": "deferred / as previously assigned",
+      "regression_tests": [],
+      "verification_evidence": "RC01 PROJECT_STATE.json; historical known limitations: boundary/roof, persistence, transaction, lifecycle/config/logging and validator limitations",
+      "status": "open/deferred; exact historical mapping unavailable",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-011",
+      "description": "Prior deferred issue; exact ID-to-description mapping not present in RC01 active records",
+      "severity": "not recorded",
+      "discovery_release": "historical",
+      "affected_files": [],
+      "reproduction": "See archived known limitations and prior state",
+      "expected_behavior": "Recover mapping and complete designated scope",
+      "observed_behavior": "Listed unresolved without individual description in RC01",
+      "required_correction": "Retain ID; reconcile with independent management, do not invent mapping",
+      "responsible_phase": "deferred / as previously assigned",
+      "regression_tests": [],
+      "verification_evidence": "RC01 PROJECT_STATE.json; historical known limitations: boundary/roof, persistence, transaction, lifecycle/config/logging and validator limitations",
+      "status": "open/deferred; exact historical mapping unavailable",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-012",
+      "description": "Parent transaction group recovery",
+      "severity": "CRITICAL",
+      "discovery_release": "00 C02",
+      "affected_files": [],
+      "reproduction": "See archived management findings",
+      "expected_behavior": "Correct foundation behavior",
+      "observed_behavior": "Previously reproduced",
+      "required_correction": "Preserve independently accepted scoped fixes",
+      "responsible_phase": "00",
+      "regression_tests": [
+        "test_checkpoint03.py",
+        "test_rc02_authorization.py"
+      ],
+      "verification_evidence": "Phase 00 approval in MANAGEMENT_APPROVAL_RC02.md",
+      "status": "independently accepted within reviewed foundation scope",
+      "independent_management_closure": "accepted within Phase 00 foundation scope; no runtime approval"
+    },
+    {
+      "id": "ISS-013",
+      "description": "Document-scoped coordination",
+      "severity": "CRITICAL",
+      "discovery_release": "00 C02",
+      "affected_files": [],
+      "reproduction": "See archived management findings",
+      "expected_behavior": "Correct foundation behavior",
+      "observed_behavior": "Previously reproduced",
+      "required_correction": "Preserve independently accepted scoped fixes",
+      "responsible_phase": "00",
+      "regression_tests": [
+        "test_checkpoint03.py",
+        "test_rc02_authorization.py"
+      ],
+      "verification_evidence": "Phase 00 approval in MANAGEMENT_APPROVAL_RC02.md",
+      "status": "independently accepted within reviewed foundation scope",
+      "independent_management_closure": "accepted within Phase 00 foundation scope; no runtime approval"
+    },
+    {
+      "id": "ISS-014",
+      "description": "Geometry immutability",
+      "severity": "HIGH",
+      "discovery_release": "00 C02",
+      "affected_files": [],
+      "reproduction": "See archived management findings",
+      "expected_behavior": "Correct foundation behavior",
+      "observed_behavior": "Previously reproduced",
+      "required_correction": "Preserve independently accepted scoped fixes",
+      "responsible_phase": "00",
+      "regression_tests": [
+        "test_checkpoint03.py",
+        "test_rc02_authorization.py"
+      ],
+      "verification_evidence": "Phase 00 approval in MANAGEMENT_APPROVAL_RC02.md",
+      "status": "independently accepted within reviewed foundation scope",
+      "independent_management_closure": "accepted within Phase 00 foundation scope; no runtime approval"
+    },
+    {
+      "id": "ISS-015",
+      "description": "Management authorization consistency",
+      "severity": "HIGH",
+      "discovery_release": "00 C02",
+      "affected_files": [],
+      "reproduction": "See archived management findings",
+      "expected_behavior": "Correct foundation behavior",
+      "observed_behavior": "Previously reproduced",
+      "required_correction": "Preserve independently accepted scoped fixes",
+      "responsible_phase": "00",
+      "regression_tests": [
+        "test_checkpoint03.py",
+        "test_rc02_authorization.py"
+      ],
+      "verification_evidence": "Phase 00 approval in MANAGEMENT_APPROVAL_RC02.md",
+      "status": "independently accepted within reviewed foundation scope",
+      "independent_management_closure": "accepted within Phase 00 foundation scope; no runtime approval"
+    },
+    {
+      "id": "ISS-016",
+      "description": "Undeclared service dependencies",
+      "severity": "HIGH",
+      "discovery_release": "00 C02",
+      "affected_files": [],
+      "reproduction": "See archived management findings",
+      "expected_behavior": "Correct foundation behavior",
+      "observed_behavior": "Previously reproduced",
+      "required_correction": "Preserve independently accepted scoped fixes",
+      "responsible_phase": "00",
+      "regression_tests": [
+        "test_checkpoint03.py",
+        "test_rc02_authorization.py"
+      ],
+      "verification_evidence": "Phase 00 approval in MANAGEMENT_APPROVAL_RC02.md",
+      "status": "independently accepted within reviewed foundation scope",
+      "independent_management_closure": "accepted within Phase 00 foundation scope; no runtime approval"
+    },
+    {
+      "id": "ISS-017",
+      "description": "Revoked phase-entry authorization",
+      "severity": "HIGH",
+      "discovery_release": "00 RC01",
+      "affected_files": [],
+      "reproduction": "See archived management findings",
+      "expected_behavior": "Correct foundation behavior",
+      "observed_behavior": "Previously reproduced",
+      "required_correction": "Preserve independently accepted scoped fixes",
+      "responsible_phase": "00",
+      "regression_tests": [
+        "test_checkpoint03.py",
+        "test_rc02_authorization.py"
+      ],
+      "verification_evidence": "Phase 00 approval in MANAGEMENT_APPROVAL_RC02.md",
+      "status": "independently accepted within reviewed foundation scope",
+      "independent_management_closure": "accepted within Phase 00 foundation scope; no runtime approval"
+    },
+    {
+      "id": "ISS-018",
+      "description": "Windows installer safety/recovery",
+      "severity": "CRITICAL",
+      "discovery_release": "01 C01",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1"
+      ],
+      "reproduction": "Controlled installed checkpoint and prior regressions",
+      "expected_behavior": "Verified source and actual runtime behavior",
+      "observed_behavior": "27 of 28 actual RC02 Windows PS5.1 cases passed; config fixture failed; fail-closed no live deployment",
+      "required_correction": "Verify installed behavior after independent authorization",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_phase01_c02.py",
+        "test_deploy.ps1",
+        "test_workflow.ps1"
+      ],
+      "verification_evidence": "quality/RUNTIME_RC02_WINDOWS.json; RC03 offline contract checks; RC03 actual 36 individual fixture PASS, null process exit, live deployment not attempted; RC04 C01 native untested",
+      "status": "partial Windows fixture verification for RC02; RC03 execution pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.3",
+          "prior_status": "runtime verification pending",
+          "prior_evidence": "Prior offline tests, RC01 failure source and current test evidence",
+          "prior_observed_behavior": "Offline/source changes; runtime not established"
+        },
+        {
+          "release": "0.2.4",
+          "prior_status": "partial Windows fixture verification for RC02; RC03 execution pending",
+          "prior_evidence": "quality/RUNTIME_RC02_WINDOWS.json; RC03 offline contract checks"
+        }
+      ]
+    },
+    {
+      "id": "ISS-019",
+      "description": "Native document identity/lifecycle",
+      "severity": "MEDIUM",
+      "discovery_release": "01 C01",
+      "affected_files": [
+        "ui/host.py"
+      ],
+      "reproduction": "Controlled installed checkpoint and prior regressions",
+      "expected_behavior": "Verified source and actual runtime behavior",
+      "observed_behavior": "Offline/source changes; runtime not established",
+      "required_correction": "Verify installed behavior after independent authorization",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_phase01_c02.py"
+      ],
+      "verification_evidence": "Prior offline tests, RC01 failure source and current test evidence",
+      "status": "runtime verification pending",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-020",
+      "description": "Actual UI rendering/usability",
+      "severity": "MEDIUM",
+      "discovery_release": "01 C01",
+      "affected_files": [
+        "resources/ui/Studio.xaml",
+        "resources/ui/Theme.xaml"
+      ],
+      "reproduction": "Controlled installed checkpoint and prior regressions",
+      "expected_behavior": "Verified source and actual runtime behavior",
+      "observed_behavior": "Offline/source changes; runtime not established",
+      "required_correction": "Verify installed behavior after independent authorization",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_phase01_c02.py"
+      ],
+      "verification_evidence": "Prior offline tests, RC01 failure source and current test evidence",
+      "status": "runtime verification pending",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-021",
+      "description": "Installed diagnostic integrity",
+      "severity": "HIGH",
+      "discovery_release": "01 C01",
+      "affected_files": [
+        "ui/inspection.py"
+      ],
+      "reproduction": "Controlled installed checkpoint and prior regressions",
+      "expected_behavior": "Verified source and actual runtime behavior",
+      "observed_behavior": "Offline/source changes; runtime not established",
+      "required_correction": "Verify installed behavior after independent authorization",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_phase01_c02.py"
+      ],
+      "verification_evidence": "Prior offline tests, RC01 failure source and current test evidence",
+      "status": "runtime verification pending",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-022",
+      "description": "Installed error reporting/fallback",
+      "severity": "HIGH",
+      "discovery_release": "01 C01",
+      "affected_files": [
+        "ui/errors.py"
+      ],
+      "reproduction": "Controlled installed checkpoint and prior regressions",
+      "expected_behavior": "Verified source and actual runtime behavior",
+      "observed_behavior": "Offline/source changes; runtime not established",
+      "required_correction": "Verify installed behavior after independent authorization",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_phase01_c02.py"
+      ],
+      "verification_evidence": "Prior offline tests, RC01 failure source and current test evidence",
+      "status": "runtime verification pending",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-023",
+      "description": "Component.__init__ can replace registered ownership",
+      "severity": "HIGH",
+      "discovery_release": "01 RC01",
+      "affected_files": [
+        "contracts/project.py"
+      ],
+      "reproduction": "registry.components[C].__init__(R,C,M02,...)",
+      "expected_behavior": "M01 remains owner; reinitialization refused",
+      "observed_behavior": "Reproduced original ownership bypass",
+      "required_correction": "Guard re-init; defensive query snapshots; preserve controlled registry updates",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_phase01_rc02.OwnershipReinitialization"
+      ],
+      "verification_evidence": "RC02 red log and CPython results",
+      "status": "previously verified within offline regression scope; preserved",
+      "independent_management_closure": "offline correction verified within stated scope; no model-write authorization"
+    },
+    {
+      "id": "ISS-024",
+      "description": "Insufficient preflight failure details",
+      "severity": "MEDIUM",
+      "discovery_release": "01 RC01",
+      "affected_files": [
+        "installer/Preflight.ps1",
+        "installer/Deploy.ps1",
+        "tests/test_deploy.ps1"
+      ],
+      "reproduction": "Failed fixture or primary report write",
+      "expected_behavior": "Original error and sanitized failure evidence retained",
+      "observed_behavior": "RC02 local fallback produced reports; safe Invalid userextensions value reason suppressed",
+      "required_correction": "Allowlisted safe exact internal messages and stable IDs, outer and inner exception types, consolidated final failure and preserved per-case results",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_deploy.ps1: locked report preserves prior and independent fallback",
+        "test_workflow.ps1: actual repeated workflow blocked by locked report",
+        "test_phase01_rc03.RC03Contracts.test_safe_configuration_failure_retained",
+        "test_deploy.ps1: config failure detail preserves safe internal reason"
+      ],
+      "verification_evidence": "quality/RUNTIME_RC02_WINDOWS.json; test_phase01_rc03.RC03Contracts; test_deploy.ps1 (unexecuted RC03); RC03 actual 36 individual fixture PASS, null process exit, live deployment not attempted; RC04 C01 native untested",
+      "status": "source corrected; offline sanitizer tested; actual RC03 Windows behavior pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.3",
+          "prior_status": "source corrected; Windows verification pending",
+          "prior_evidence": "Static source and offline contract tests; actual PS not executed",
+          "prior_observed_behavior": "Fixture stdout/stderr removed; insufficient diagnostic details"
+        },
+        {
+          "release": "0.2.4",
+          "prior_status": "source corrected; offline sanitizer tested; actual RC03 Windows behavior pending",
+          "prior_evidence": "quality/RUNTIME_RC02_WINDOWS.json; test_phase01_rc03.RC03Contracts; test_deploy.ps1 (unexecuted RC03)"
+        }
+      ]
+    },
+    {
+      "id": "ISS-025",
+      "description": "Actual Windows File.Replace installation failure",
+      "severity": "BLOCKER",
+      "discovery_release": "01 RC01",
+      "affected_files": [
+        "installer/Preflight.ps1",
+        "installer/Deploy.ps1"
+      ],
+      "reproduction": "START_TECTRA.bat on user Windows; repeat evidence write",
+      "expected_behavior": "Atomic report update with explicit valid backup path",
+      "observed_behavior": "RC01 actual File.Replace failure; did not recur in RC02 Windows run; atomic report/journal/repeated update/locked fallback fixtures passed",
+      "required_correction": "Shared flushed atomic writer with explicit backup; independent fallback; actual top-level gate",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_deploy.ps1: atomic report creation repeated updates and prior evidence",
+        "test_workflow.ps1: actual isolated full workflow"
+      ],
+      "verification_evidence": "quality/RUNTIME_RC02_WINDOWS.json; management decision in project/MANAGEMENT_REVIEW_01_RC02.md; RC03 actual 36 individual fixture PASS, null process exit, live deployment not attempted; RC04 C01 native untested",
+      "status": "independently verified within tested Windows report-writing scope; broader installation pending",
+      "independent_management_closure": "accepted as resolved within tested Windows report-writing scope; no overall installer/RC03 runtime approval",
+      "history": [
+        {
+          "release": "0.2.3",
+          "prior_status": "source corrected; blocker not independently closed, Windows verification pending",
+          "prior_evidence": "project/MANAGEMENT_REVIEW_01_RC01.md; probable diagnosis not actual local reproduction",
+          "prior_observed_behavior": "Actual path illegal error; report-save warning; no successful completion"
+        },
+        {
+          "release": "0.2.4",
+          "prior_status": "independently verified within tested Windows report-writing scope; broader installation pending",
+          "prior_evidence": "quality/RUNTIME_RC02_WINDOWS.json; management decision in project/MANAGEMENT_REVIEW_01_RC02.md"
+        }
+      ]
+    },
+    {
+      "id": "UI-001",
+      "description": "Individual module-specific navigation icons",
+      "severity": "LOW",
+      "discovery_release": "01 RC01",
+      "affected_files": [
+        "resources/ui/Studio.xaml"
+      ],
+      "reproduction": "Inspect WPF navigation",
+      "expected_behavior": "Module-specific icons",
+      "observed_behavior": "Generic navigation indicators in current UI",
+      "required_correction": "Defer to functional workspace refinement; not installation blocker",
+      "responsible_phase": "01/later workspace",
+      "regression_tests": [],
+      "verification_evidence": "Management instruction",
+      "status": "open / explicitly deferred",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "UI-002",
+      "description": "DPI, keyboard and accessibility verification",
+      "severity": "MEDIUM",
+      "discovery_release": "01 RC01",
+      "affected_files": [
+        "resources/ui/Studio.xaml",
+        "resources/ui/Theme.xaml"
+      ],
+      "reproduction": "Run WPF at varied DPI and keyboard only",
+      "expected_behavior": "Accessible readable UI",
+      "observed_behavior": "Actual rendering untested",
+      "required_correction": "Verify at host checkpoint",
+      "responsible_phase": "01",
+      "regression_tests": [],
+      "verification_evidence": "Runtime unavailable",
+      "status": "runtime verification pending",
+      "independent_management_closure": "pending"
+    },
+    {
+      "id": "ISS-026",
+      "description": "Excessive historical reports, temporary evidence and repeated backups",
+      "severity": "MEDIUM",
+      "discovery_release": "01 RC02",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1"
+      ],
+      "reproduction": "Repeat prior installer runs; management reviewed 15 files including duplicate current reports, old temps and backups",
+      "expected_behavior": "One identified current compatibility report and final failure report, compact transient writes; preserve unresolved history",
+      "observed_behavior": "Multiple current/historical artifacts made selecting evidence difficult",
+      "required_correction": "Archive recognized prior reports by operation; verify copies; compact only own stage backups after exact readback; retain unknown files and unresolved history; print one final failure path",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_deploy.ps1: managed evidence archives prior operation and compacts stages",
+        "test_workflow.ps1: actual repeated full preflight discovery failure",
+        "test_phase01_rc03.RC03Contracts.test_production_compacts_only_after_archive"
+      ],
+      "verification_evidence": "RC03 static contract tests pass; actual PowerShell fixture and workflow unexecuted; RC03 actual 36 individual fixture PASS, null process exit, live deployment not attempted; RC04 C01 native untested",
+      "status": "source corrected; runtime verification pending; no automatic deletion of unresolved history",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.4",
+          "prior_status": "source corrected; runtime verification pending; no automatic deletion of unresolved history",
+          "prior_evidence": "RC03 static contract tests pass; actual PowerShell fixture and workflow unexecuted"
+        }
+      ]
+    },
+    {
+      "id": "ISS-027",
+      "description": "PowerShell 5.1 JSON array enumeration in configuration discovery",
+      "severity": "BLOCKER",
+      "discovery_release": "01 RC02",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "tests/test_deploy.ps1",
+        "tests/test_workflow.ps1"
+      ],
+      "reproduction": "Actual failed registered custom config without CLI, Read-ConfigRoots Deploy.ps1:169, PowerShell 5.1.22621.6133, operation 7a7ef68e770946d3a48c4f3784118067",
+      "expected_behavior": "Validated array of individual string roots without flattening malformed values; no skipped mandatory case",
+      "observed_behavior": "RuntimeException at string validation, probable nested array output; actual runtime object type not independently observed",
+      "required_correction": "Validate JSON string-array grammar, parse inside scalar object, validate array property, validate and normalize roots, fail closed for corrupt config, require confirmation",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "test_deploy.ps1: registered custom config without CLI (unchanged)",
+        "test_deploy.ps1: config accepts empty JSON array",
+        "test_deploy.ps1: config accepts multiple escaped Unicode roots and duplicates",
+        "test_deploy.ps1: config rejects non-string JSON elements",
+        "test_deploy.ps1: config rejects malformed or injected JSON",
+        "test_deploy.ps1: config rejects ambiguous or invalid sections and roots",
+        "test_deploy.ps1: config fallback requires confirmation and available roots",
+        "test_workflow.ps1: actual isolated full workflow; actual repeated full preflight discovery failure",
+        "test_phase01_rc03.RC03Contracts"
+      ],
+      "verification_evidence": "quality/RUNTIME_RC02_WINDOWS.json; RC03 source/static tests; actual new PS5.1 fixture execution pending; RC03 actual 36 individual fixture PASS, null process exit, live deployment not attempted; RC04 C01 native untested",
+      "status": "historical RC03 individual Windows fixture scope passed; full gate and independent closure pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.4",
+          "prior_status": "source correction complete; blocker remains open pending actual Windows preflight",
+          "prior_evidence": "quality/RUNTIME_RC02_WINDOWS.json; RC03 source/static tests; actual new PS5.1 fixture execution pending"
+        }
+      ]
+    },
+    {
+      "id": "ISS-028",
+      "description": "Fixture child null exit code",
+      "severity": "CRITICAL",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Fixture child null exit code corrected and independently verified",
+      "observed_behavior": "Creation-time Windows Job Object containment, native process handle exit retrieval, fail-closed null exit handling. Native compilation/execution pending.",
+      "required_correction": "Fixture child null exit code",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — partial source correction, native runtime pending",
+          "prior_evidence": "Shared direct .NET process runner replaces Start-Process; explicit null rejection; Windows compile/run pending.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-029",
+      "description": "Full workflow child process verification",
+      "severity": "CRITICAL",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Full workflow child process verification corrected and independently verified",
+      "observed_behavior": "Same shared contained process runner; nested job accounting and descendant timeout/argv fixture implemented; native execution pending.",
+      "required_correction": "Full workflow child process verification",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — partial source correction, native runtime pending",
+          "prior_evidence": "Same process runner and separate workflow exit/validation evidence; nested process containment and actual native probe pending.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-030",
+      "description": "Separate stage-specific child process evidence",
+      "severity": "HIGH",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Separate stage-specific child process evidence corrected and independently verified",
+      "observed_behavior": "Distinct native/fixture/workflow/discovery process records, outcome categories, current nonce and exact case inventories; failure-path native checks pending.",
+      "required_correction": "Separate stage-specific child process evidence",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — partial source correction, native runtime pending",
+          "prior_evidence": "Separate fixture/workflow/discovery process records, elapsed time, exit code and validation; launch/parse/reporting failure coverage incomplete.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-031",
+      "description": "Sanitized actionable child error evidence",
+      "severity": "HIGH",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Sanitized actionable child error evidence corrected and independently verified",
+      "observed_behavior": "Nested evidence allowlisting, process outcome validation, strict installed evidence, bounded report/export size and fallback overlay implemented. Broader local log privacy and native verification pending.",
+      "required_correction": "Sanitized actionable child error evidence",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — partial source correction, native runtime pending",
+          "prior_evidence": "Bounded stream capture, safe category/type/length, separate failure fields, fallback and nested context. More detailed privacy and failure-path tests pending.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-032",
+      "description": "Recovery/rollback independent of new payload",
+      "severity": "CRITICAL",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Recovery/rollback independent of new payload corrected and independently verified",
+      "observed_behavior": "Recovery entry skips unrelated preflight and process runner; report archive and write failures degraded; private locked-report test added. Independent recovery distribution/integrity and Windows execution pending.",
+      "required_correction": "Recovery/rollback independent of new payload",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — partial source correction, native runtime pending",
+          "prior_evidence": "Recovery and rollback bypass unrelated new-payload gate, verify local journal and backup; report archive dependency and independent recovery artifact verification remain unresolved.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-033",
+      "description": "Deployment outcome separated from reporting",
+      "severity": "HIGH",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Deployment outcome separated from reporting corrected and independently verified",
+      "observed_behavior": "Recovery checks expected absence or verified prior/new identity; primary/fallback outcome separation and UI degraded overlay; locked-report recovery tests added. Native verification pending.",
+      "required_correction": "Deployment outcome separated from reporting",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — partial source correction, native runtime pending",
+          "prior_evidence": "Move verified flag after final tree verification; degraded reporting distinct; further failure injection and report/UI consistency testing pending.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-034",
+      "description": "Staging interruption and cleanup",
+      "severity": "HIGH",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Staging interruption and cleanup corrected and independently verified",
+      "observed_behavior": "Copy path rechecks and backup identity check before/after move; verified journal snapshot compaction. Partial stage and restore lifecycle still conservative and incomplete.",
+      "required_correction": "Staging interruption and cleanup",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — partial source correction, native runtime pending",
+          "prior_evidence": "Journal copy_pending before copy; no live rename before verified stage; preserve partial stage rather than delete unknown files. Ownership-validated cleanup and retention incomplete.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-035",
+      "description": "Bounded validated retention across storage classes",
+      "severity": "MEDIUM",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Bounded validated retention across storage classes corrected and independently verified",
+      "observed_behavior": "Bounded two same-operation verified journal snapshots, preserve unknown/unresolved history, no recursive live cleanup. Other artifact-class retention incomplete.",
+      "required_correction": "Bounded validated retention across storage classes",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — implementation incomplete",
+          "prior_evidence": "Not implemented comprehensively. Preserve existing incident evidence and backups; need explicit retention policy and ownership-safe pruning with fault tests.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-036",
+      "description": "Destination revalidation after confirmation",
+      "severity": "CRITICAL",
+      "discovery_release": "01 RC03 / RC04 directive",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "installer/Preflight.ps1",
+        "installer/ProcessRunner.ps1",
+        "installer/ProcessRunner.cs"
+      ],
+      "reproduction": "See project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "expected_behavior": "Destination revalidation after confirmation corrected and independently verified",
+      "observed_behavior": "Re-discover CLI/config identity and hash plus normalized roots, reuse manual confirmed list only with matching discovery source and reconfirmation; external TOCTOU and native coverage pending.",
+      "required_correction": "Destination revalidation after confirmation",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_phase01_rc04.py",
+        "tests/test_phase01_rc04_c02.py",
+        "tests/test_process_runner.ps1",
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md; project/RC04_C02_CONTINUATION.md",
+      "status": "partial source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": [
+        {
+          "release": "0.2.5",
+          "prior_status": "open — partial source correction, native runtime pending",
+          "prior_evidence": "Repeat discovery and compare normalized roots, live ownership marker or journal digest. Real CLI/config/manual workflow and race boundary not yet verified.",
+          "prior_observed_behavior": "See historical Windows evidence for ISS-028; other issues from management directive/source review"
+        }
+      ]
+    },
+    {
+      "id": "ISS-037",
+      "description": "Incomplete checkpoint live installation protection",
+      "severity": "CRITICAL",
+      "discovery_release": "01 RC04 C01 independent review",
+      "affected_files": [
+        "installer/Deploy.ps1",
+        "releases/RELEASE_MANIFEST.json",
+        "project/CURRENT_ASSIGNMENT.json"
+      ],
+      "reproduction": "Ordinary INSTALL.bat / UPDATE.bat in incomplete checkpoint",
+      "expected_behavior": "Refuse live install and update, preserve authorized recovery and private test gate",
+      "observed_behavior": "Checkpoint readiness guard blocks live install/update before preflight; checks manifest, assignment and version-bound independent controlled authorization, preserves isolated tests and recovery. Windows guard tests pending.",
+      "required_correction": "Version-bound readiness guard and native regression",
+      "responsible_phase": "01",
+      "regression_tests": [
+        "tests/test_rc04_c02.ps1"
+      ],
+      "verification_evidence": "quality/TEST_RESULTS.json; quality/RC04_C02_RESEARCH_AND_REVIEW.md",
+      "status": "source implementation; native verification pending",
+      "independent_management_closure": "pending",
+      "history": []
+    }
+  ]
+}
