@@ -1,0 +1,50 @@
+name: A007 corrected installer native verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'development/a007/installer_overlay/**'
+      - 'ci/prepare_installer_candidate.py'
+      - 'ci/test_installer_identity.ps1'
+      - '.github/workflows/a007-installer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-fixtures:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify original migrated bytes
+        shell: powershell
+        run: |
+          python -B ci/verify_migration.py --allow-incomplete
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run 36 installer fixtures, 6 native regressions and 3 isolated workflow probes
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1 -or $PSVersionTable.PSEdition -ne 'Desktop') { throw 'Windows PowerShell 5.1 Desktop required' }
+          python -B ci/prepare_installer_candidate.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $fixture = Join-Path $env:RUNNER_TEMP 'tectra-ci-only-package'
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ci/test_installer_identity.ps1 -Fixture $fixture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $failed = $false
+          foreach ($case in @(@{file='test_deploy.ps1';count=36},@{file='test_rc04_c02.ps1';count=6},@{file='test_workflow.ps1';count=3})) {
+            $nonce = [guid]::NewGuid().ToString('N')
+            $result = Join-Path $env:RUNNER_TEMP ('tectra-ci-'+$nonce+'.json')
+            & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $fixture ('tests/'+$case.file)) -ResultPath $result -RunId $nonce
+            $code = $LASTEXITCODE
+            if (!(Test-Path -LiteralPath $result -PathType Leaf)) { Write-Warning ('Missing result: '+$case.file); $failed=$true; continue }
+            $data = Get-Content -LiteralPath $result -Raw -Encoding UTF8 | ConvertFrom-Json
+            $pass = @($data.results | Where-Object status -ceq 'PASS').Count
+            $bad = @($data.results | Where-Object status -cne 'PASS')
+            Write-Host ('SUITE '+$case.file+': '+$pass+'/'+$case.count+' passed; exit='+$code)
+            foreach ($entry in $bad) { Write-Host ('NONPASS '+$entry.name+' '+$entry.status); if ($entry.failure) { Write-Host ('Failure: '+$entry.failure.error_id+' '+$entry.failure.reason+' '+$entry.failure.exception_type+' line '+$entry.failure.line) }; if ($entry.probe_context) { Write-Host ('Probe: '+$entry.probe_context.stage+' '+$entry.probe_context.failure.error_id+' '+$entry.probe_context.failure.reason) } }
+            if ($code -ne 0 -or $data.schema -ne 1 -or $data.run_id -cne $nonce -or @($data.results).Count -ne $case.count -or $pass -ne $case.count -or @($data.results.name | Sort-Object -Unique).Count -ne $case.count) { $failed=$true }
+          }
+          if ($failed) { throw 'Mandatory isolated CI suite failed' }
+          Write-Host 'PASS 45/45 isolated CI cases. NOT a complete original release or Revit certification.'
