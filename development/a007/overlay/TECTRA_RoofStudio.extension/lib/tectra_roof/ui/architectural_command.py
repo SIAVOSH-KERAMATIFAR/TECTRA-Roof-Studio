@@ -20,7 +20,7 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
   <StackPanel Margin="0,0,0,14">
    <TextBlock Text="TECTRA ROOF STUDIO" FontSize="26" FontWeight="SemiBold" Foreground="#173655"/>
    <TextBlock Text="Architectural surface / adaptive primary framing" FontSize="15" Foreground="#46627B"/>
-   <TextBlock Text="Project coordinates in metres. Framing is geometric, not engineered or load-checked." TextWrapping="Wrap" Foreground="#7C4321"/>
+   <TextBlock Text="Revit internal XYZ in metres (not survey coordinates). Framing is geometric, not engineered or load-checked." TextWrapping="Wrap" Foreground="#7C4321"/>
   </StackPanel>
   <Grid Grid.Row="1">
    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -279,7 +279,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
                 msg+='\n%s: %d / %.2f m'%(role,row['count'],row['centerline_m'])
             msg+='\nGeometric quantities only; no fabrication lengths or structural sizing.'
             msg+='\nRoof modes: '+', '.join('planar' if p.is_planar else 'segmented' for p in plan.patches)
-            msg+='\nNo structural calculation or certified support adequacy. No source elements modified.'
+            msg+='\nNative write will check actual section rotation, profile/roof intersections and optional minimum profile elevation. No structural calculation, verified bearing or connections. No source elements modified.'
             c('Summary').Text=msg; c('Status').Text='Validated geometry. Review both previews before creation.'
             state['preview_key']=key; c('GenerateButton').IsEnabled=True
         except ValueError as e: c('Status').Text=str(e); c('PlanCanvas').Children.Clear(); c('SectionCanvas').Children.Clear()
@@ -367,4 +367,4 @@ def launch(uiapp,local):
         except Exception: pass  # Preserve original error and retain unresolved sentinel.
         raise
     guard.finish(True)
-    return 'Created and verified %d model elements. Roof representation and truss centerlines only; structural adequacy requires engineer verification.'%len(ids)
+    return 'Created and verified %d model elements. Native geometry and profile checks completed; bearing and connections are unverified. Structural adequacy requires engineer verification.'%len(ids)

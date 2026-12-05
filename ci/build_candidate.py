@@ -108,10 +108,10 @@ def build(dest):
     caps={'schema':1,'version':VERSION,'source_commit':commit,'runtime':'not_tested',
           'entrypoint':BUTTON+'/script.py','modules':[
           {'id':'M01','status':'partial','source':['modules/roof_design.py']},
-          {'id':'M02','status':'partial','depends':['M01','M03'],'source':['modules/design_plan.py','adapters/architectural_writer.py']},
+          {'id':'M02','status':'partial','depends':['M01','M03'],'source':['modules/design_plan.py','modules/owned_roof.py','adapters/architectural_writer.py']},
           {'id':'M03','status':'partial','depends':['M01'],'source':['modules/roof_design.py']},
-          {'id':'M04','status':'partial','depends':['M02'],'source':['modules/frame_layout.py']},
-          {'id':'M05','status':'partial','depends':['M04'],'source':['modules/frame_layout.py','adapters/architectural_writer.py']},
+          {'id':'M04','status':'partial','depends':['M02'],'source':['modules/frame_layout.py','modules/input_controls.py']},
+          {'id':'M05','status':'partial','depends':['M04'],'source':['modules/frame_layout.py','modules/profile_rules.py','adapters/architectural_writer.py']},
           {'id':'M07','status':'partial','depends':['M02','M05'],'source':['modules/secondary_system.py']},
           {'id':'M13','status':'partial','depends':['M02'],'source':['modules/secondary_system.py']},
           {'id':'M15','status':'partial','depends':['M02','M05'],'source':['modules/quantity_preview.py']}]}

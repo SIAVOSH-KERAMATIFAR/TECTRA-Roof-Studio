@@ -12,6 +12,7 @@ from tectra_roof.modules.design_plan import native_slope_edge, chain_lines
 from tectra_roof.modules.roof_design import RoofPatch
 from tectra_roof.modules.owned_roof import geometry_digest, validate_owned_roof
 from tectra_roof.modules.input_controls import require_overhang_ack
+from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile
 from tectra_roof.core.transactions import execute
 from tectra_roof.adapters.revit import RevitAdapter
 
@@ -225,19 +226,52 @@ class RevitWriter(object):
         if abs(roof_vertical_thickness(db,roof,actual)-thickness)>VERIFY_M:
             raise ValueError('Selected native roof type does not match the requested vertical thickness')
         return roof
-    def _beam(self,member,symbol,level):
+    def _beam(self,member,symbol,level,rotation_deg):
         db=self.db
         instance=self.doc.Create.NewFamilyInstance(self._curve(member.start,member.end),symbol,level,db.Structure.StructuralType.Beam)
         if instance is None: raise RuntimeError('Native structural framing creation failed')
+        rotation=instance.get_Parameter(db.BuiltInParameter.STRUCTURAL_BEND_DIR_ANGLE)
+        if rotation is None: raise ValueError('Selected structural family does not expose a native section rotation parameter')
+        if not same_rotation(rotation.AsDouble(),rotation_deg):
+            if rotation.IsReadOnly or not rotation.Set(math.radians(rotation_deg)):
+                raise ValueError('Requested section rotation cannot be applied to selected framing family')
         db.Structure.StructuralFramingUtils.DisallowJoinAtEnd(instance,0)
         db.Structure.StructuralFramingUtils.DisallowJoinAtEnd(instance,1)
         return instance
-    def _verify_beam(self,element,member):
+    def _verify_beam(self,element,member,rotation_deg):
         loc=element.Location
         if not isinstance(loc,self.db.LocationCurve) or not isinstance(loc.Curve,self.db.Line):
             raise RuntimeError('Created framing instance lacks the requested straight location curve')
         points=[from_xyz(loc.Curve.GetEndPoint(i)) for i in (0,1)]
         if not _same_points(points,[member.start,member.end]): raise RuntimeError('Native framing endpoints deviate from requested centerline')
+        rotation=element.get_Parameter(self.db.BuiltInParameter.STRUCTURAL_BEND_DIR_ANGLE)
+        if rotation is None or not same_rotation(rotation.AsDouble(),rotation_deg):
+            raise RuntimeError('Native cross-section rotation readback mismatch')
+    def _physical_solids(self,element):
+        db=self.db; options=db.Options(); options.DetailLevel=db.ViewDetailLevel.Fine
+        result=[]
+        def walk(geometry,depth):
+            if depth>8 or geometry is None: raise ValueError('Actual geometry unavailable or too deeply nested')
+            for g in geometry:
+                if isinstance(g,db.GeometryInstance):
+                    walk(g.GetInstanceGeometry(),depth+1)
+                elif isinstance(g,db.Mesh):
+                    raise ValueError('Mesh-only or mixed mesh profile geometry cannot be verified')
+                elif isinstance(g,db.Solid) and g.Volume>1e-12:
+                    box=g.GetBoundingBox()
+                    if box is None: raise ValueError('Actual solid extent unavailable')
+                    t=box.Transform; lo=box.Min; hi=box.Max
+                    vertices=[from_xyz(t.OfPoint(db.XYZ(x,y,z))).xyz()
+                              for x in (lo.X,hi.X) for y in (lo.Y,hi.Y) for z in (lo.Z,hi.Z)]
+                    result.append((g,bounds(vertices)))
+        walk(element.get_Geometry(options),0)
+        if not result: raise ValueError('No positive-volume native solids in selected roof or framing family')
+        return result
+    def _intersection_volume(self,a,b):
+        db=self.db
+        result=db.BooleanOperationsUtils.ExecuteBooleanOperation(a,b,db.BooleanOperationsType.Intersect)
+        if result is None: raise RuntimeError('Native solid intersection returned no result')
+        return result.Volume*(0.3048**3)
     def generate(self,plan,level,symbols,roof_type=None,material_id=None,source_id=None,panel_material_id=None):
         self._authorize(); require_overhang_ack(plan); self._check_duplicate(plan.duplicate_keys)
         db=self.db
@@ -267,7 +301,8 @@ class RevitWriter(object):
         if material_id is None: material_id=db.ElementId.InvalidElementId
         if panel_material_id is None: panel_material_id=db.ElementId.InvalidElementId
         system='roof-'+uuid.uuid4().hex; operation=uuid.uuid4().hex; registry=ProjectRegistry(system)
-        output=[]; beam_checks=[]; roof_keys={}
+        output=[]; beam_checks=[]; roof_keys={}; roof_elements={}
+        if plan.mode=='frames_existing': roof_elements[0]=source
         def write():
             self.schema=self._schema(True)
             for sym in symbols.values():
@@ -283,29 +318,29 @@ class RevitWriter(object):
                     if plan.representation=='geometric_solid': cfg['geometry_sha256']=self._geometry_digest(element)
                     comp=Component(system,key,'M02',VERSION,operation,[],False,cfg); registry.add(comp)
                     self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
-                    output.append(element.Id); dependency=[key]; roof_keys[i]=key
+                    output.append(element.Id); dependency=[key]; roof_keys[i]=key; roof_elements[i]=element
                 if plan.mode=='roof': continue
                 top_keys={}
                 for frame_index,frame in enumerate(plan.frames_by_patch[i]):
                     top_keys[frame_index]=[]
                     for member in frame.members:
                         key='tr-'+uuid.uuid4().hex
-                        element=self._beam(member,symbols[member.role],level)
+                        element=self._beam(member,symbols[member.role],level,plan.section_rotation_deg)
                         cfg=member.to_dict(); cfg.update(patch=i,frame=frame_index,source_unique_id=source_id,
                                                         symbol_unique_id=symbols[member.role].UniqueId)
                         comp=Component(system,key,'M05',VERSION,operation,dependency,False,cfg); registry.add(comp)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
-                        output.append(element.Id); beam_checks.append((element,member))
+                        output.append(element.Id); beam_checks.append((element,member,i))
                         if member.role=='top': top_keys[frame_index].append(key)
                 if plan.secondary_by_patch:
                     for entry in plan.secondary_by_patch[i]:
                         member=entry.member; key='pu-'+uuid.uuid4().hex
-                        element=self._beam(member,symbols['purlin'],level)
+                        element=self._beam(member,symbols['purlin'],level,plan.section_rotation_deg)
                         cfg=entry.to_dict(); cfg.update(patch=i,symbol_unique_id=symbols['purlin'].UniqueId)
                         deps=top_keys[entry.left_frame]+top_keys[entry.right_frame]
                         comp=Component(system,key,'M07',VERSION,operation,deps,False,cfg); registry.add(comp)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
-                        output.append(element.Id); beam_checks.append((element,member))
+                        output.append(element.Id); beam_checks.append((element,member,i))
             for panel in plan.panels:
                 key='env-'+uuid.uuid4().hex
                 element=self._clerestory(panel,panel_material_id,key)
@@ -313,13 +348,28 @@ class RevitWriter(object):
                 registry.add(comp); self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                 output.append(element.Id)
             self.doc.Regenerate()
-            for e,m in beam_checks: self._verify_beam(e,m)
+            physical={'checked_member_count':0,'solid_boolean_checks':0,'minimum_profile_z_m':None,
+                      'section_rotation_deg':plan.section_rotation_deg,'bearing_verified':False,
+                      'connections_verified':False,'structural_capacity_verified':False}
+            if beam_checks:
+                roof_solids=dict((i,self._physical_solids(e)) for i,e in roof_elements.items())
+                for e,m,i in beam_checks:
+                    self._verify_beam(e,m,plan.section_rotation_deg)
+                    # Compare actual material solids against all new roof patches,
+                    # including adjacent roofs at stepped clerestories.
+                    result=check_profile(self._physical_solids(e),[s for group in roof_solids.values() for s in group],
+                                         plan.physical_min_z,self._intersection_volume)
+                    physical['checked_member_count']+=1
+                    physical['solid_boolean_checks']+=result['boolean_checks']
+                    low=physical['minimum_profile_z_m']
+                    physical['minimum_profile_z_m']=result['min_z_m'] if low is None else min(low,result['min_z_m'])
+                if physical['checked_member_count']!=plan.member_count: raise RuntimeError('Physical verification member count mismatch')
             if len(output)!=plan.member_count+len(plan.panels)+(0 if plan.mode=='frames_existing' else len(plan.patches)):
                 raise RuntimeError('Created element count mismatch')
             if any(self.doc.GetElement(i) is None for i in output): raise RuntimeError('Created element missing before commit')
             storage=db.DataStorage.Create(self.doc)
             meta={'schema':1,'kind':'system','duplicate_keys':list(plan.duplicate_keys),'plan':plan.to_dict(),
-                  'source_unique_id':source_id,'source_ownership':source_ownership,'registry':json.loads(json.dumps(registry.to_dict())),
+                  'source_unique_id':source_id,'source_ownership':source_ownership,'physical_profile_verification':physical,'registry':json.loads(json.dumps(registry.to_dict())),
                   'elements':[self.doc.GetElement(i).UniqueId for i in output]}
             self._tag(storage,meta)
             return tuple(output)
