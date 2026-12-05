@@ -56,7 +56,7 @@ class GeometryTests(unittest.TestCase):
 
 class LayoutTests(unittest.TestCase):
     def setUp(self):
-        self.p=RoofPatch([(0,0,8),(20,0,12),(18,10,12),(0,10,8)])
+        self.p=RoofPatch([(0,0,8),(20,0,12),(18,10,11.6),(0,10,8)])
         self.supports=[[(1,0,5),(1,10,5)],[(19,0,5),(17,10,5)]]
     def make(self,kind='Pratt',**kw):
         args=dict(angle_deg=0,spacing=4,panels=6,thickness=.2,clearance=.15,min_bottom=4.5,min_depth=.4,kind=kind)

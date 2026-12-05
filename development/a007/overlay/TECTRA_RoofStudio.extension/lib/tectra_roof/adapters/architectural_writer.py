@@ -1,0 +1,248 @@
+"""Revit API adapter for A007. No Autodesk imports until native command invocation.
+Model output: verified native footprint roof or explicit geometric DirectShape;
+real Structural Framing family instances; persistent per-component ownership.
+"""
+from __future__ import division
+import json
+import math
+import uuid
+from tectra_roof.contracts.geometry import Point, metres_to_feet, feet_to_metres, difference
+from tectra_roof.contracts.project import Component, ProjectRegistry
+from tectra_roof.modules.design_plan import native_slope_edge, chain_lines
+from tectra_roof.modules.roof_design import RoofPatch
+from tectra_roof.core.transactions import execute
+from tectra_roof.adapters.revit import RevitAdapter
+
+VERSION='0.3.0'
+SCHEMA_GUID='f3d9b40a-9c31-43fa-b81e-d3c34f164eb0'
+SCHEMA_NAME='TECTRARoofStudioOwnershipV1'
+APP_ID='tectra-roof-studio'
+VERIFY_M=0.0001
+
+def from_xyz(x):
+    return Point(feet_to_metres(x.X),feet_to_metres(x.Y),feet_to_metres(x.Z))
+
+def patch_from_face(db,face):
+    if not isinstance(face,db.PlanarFace) or face.FaceNormal.Z<=1e-6:
+        raise ValueError('Select one upward planar face')
+    loops=list(face.GetEdgesAsCurveLoops())
+    if len(loops)!=1: raise ValueError('Holes or multiple face loops are not supported in this increment')
+    lines=[]
+    for c in loops[0]:
+        if not isinstance(c,db.Line): raise ValueError('Curved face boundaries require the later native curve adapter')
+        lines.append((from_xyz(c.GetEndPoint(0)),from_xyz(c.GetEndPoint(1))))
+    return chain_lines(lines)
+
+def _same_points(a,b,xy=False):
+    if len(a)!=len(b): return False
+    remaining=list(b)
+    for p in a:
+        matches=[i for i,q in enumerate(remaining) if
+                 (math.hypot(p.x-q.x,p.y-q.y) if xy else difference(p,q).magnitude())<=VERIFY_M]
+        if len(matches)!=1: return False
+        remaining.pop(matches[0])
+    return not remaining
+
+def _face_plane_z(face,x,y):
+    n,o=face.FaceNormal,face.Origin
+    if abs(n.Z)<=1e-6: raise ValueError('Horizontal projection of a vertical face is unsupported')
+    return feet_to_metres(o.Z-(n.X*(metres_to_feet(x)-o.X)+n.Y*(metres_to_feet(y)-o.Y))/n.Z)
+
+def roof_vertical_thickness(db,roof,patch):
+    refs=list(db.HostObjectUtils.GetBottomFaces(roof))
+    if len(refs)!=1: raise ValueError('Existing roof underside must have one planar face in this increment')
+    face=roof.GetGeometryObjectFromReference(refs[0])
+    if not isinstance(face,db.PlanarFace) or face.FaceNormal.Z>=-1e-6: raise ValueError('Unsupported roof underside')
+    values=[p.z-_face_plane_z(face,p.x,p.y) for p in patch.points]
+    if min(values)<=VERIFY_M or max(values)-min(values)>VERIFY_M: raise ValueError('Roof vertical thickness is not constant')
+    return values[0]
+
+def create_with_transaction(adapter,operation):
+    result=execute(adapter.transaction(),'TECTRA Roof + Structure',operation)
+    history=adapter.operation_history()
+    if adapter.recovery_status() or not history or history[-1]['outcome']!='success' or history[-1]['host_status']!='Committed':
+        raise RuntimeError('Model transaction not conclusively committed')
+    return result
+
+class RevitWriter(object):
+    def __init__(self,doc,db,context_check):
+        import clr
+        from System import Guid, String
+        from System.Collections.Generic import List
+        from Autodesk.Revit.DB.ExtensibleStorage import Schema, SchemaBuilder, Entity, AccessLevel
+        self.doc=doc; self.db=db; self.context_check=context_check; self.adapter=RevitAdapter(doc,db,context_check)
+        self.clr=clr; self.String=String; self.List=List
+        self.guid=Guid(SCHEMA_GUID); self.Schema=Schema; self.SchemaBuilder=SchemaBuilder
+        self.Entity=Entity; self.AccessLevel=AccessLevel
+        self.schema=None
+    def _authorize(self):
+        self.adapter._authorize()
+        if self.doc.IsFamilyDocument or self.doc.IsReadOnly or self.doc.IsModifiable:
+            raise RuntimeError('A writable project document without an open transaction is required')
+        if str(self.doc.Application.VersionNumber)!='2027': raise RuntimeError('This development adapter targets Revit 2027 only')
+    def xyz(self,p):
+        return self.db.XYZ(*(metres_to_feet(v) for v in p.xyz()))
+    def _curve(self,a,b):
+        aa,bb=self.xyz(a),self.xyz(b)
+        if aa.DistanceTo(bb)<=self.doc.Application.ShortCurveTolerance:
+            raise ValueError('Member or boundary below native Revit short-curve tolerance')
+        return self.db.Line.CreateBound(aa,bb)
+    def _schema(self,create=False):
+        schema=self.Schema.Lookup(self.guid)
+        if schema is None and create:
+            builder=self.SchemaBuilder(self.guid); builder.SetSchemaName(SCHEMA_NAME)
+            builder.SetReadAccessLevel(self.AccessLevel.Public); builder.SetWriteAccessLevel(self.AccessLevel.Public)
+            builder.AddSimpleField('Payload',self.clr.GetClrType(self.String))
+            schema=builder.Finish()
+        if schema is not None:
+            field=schema.GetField('Payload')
+            if schema.SchemaName!=SCHEMA_NAME or field is None or str(field.ValueType.FullName)!='System.String':
+                raise RuntimeError('Existing ownership schema conflicts with TECTRA')
+        return schema
+    def _tag(self,element,payload):
+        entity=self.Entity(self.schema)
+        raw=json.dumps(payload,ensure_ascii=True,sort_keys=True,allow_nan=False)
+        if len(raw)>2000000: raise ValueError('Ownership metadata exceeds operation limit')
+        entity.Set[self.String](self.schema.GetField('Payload'),raw)
+        element.SetEntity(entity)
+        verify=self._read(element,self.schema)
+        if verify!=payload: raise RuntimeError('Ownership storage readback mismatch')
+    def _read(self,element,schema):
+        ent=element.GetEntity(schema)
+        if not ent.IsValid(): return None
+        return json.loads(ent.Get[self.String](schema.GetField('Payload')))
+    def _check_duplicate(self,keys):
+        schema=self._schema()
+        if schema is None: return
+        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.db.DataStorage):
+            record=self._read(e,schema)
+            if record is None: continue
+            if record.get('schema')!=1 or record.get('kind')!='system' or not isinstance(record.get('duplicate_keys'),list):
+                raise RuntimeError('Existing TECTRA ownership record needs review')
+            if set(record['duplicate_keys']).intersection(keys):
+                raise ValueError('An owned roof or framing system with this boundary already exists; editing is not enabled yet')
+    def _solids(self,patch,thickness,material_id):
+        db=self.db; result=self.List[db.GeometryObject]()
+        polygons=[patch.points] if patch.is_planar else [tuple(patch.points[i] for i in t) for t in patch.triangles]
+        for poly in polygons:
+            loop=db.CurveLoop()
+            for a,b in zip(poly,poly[1:]+poly[:1]): loop.Append(self._curve(a,b))
+            loops=self.List[db.CurveLoop](); loops.Add(loop)
+            options=db.SolidOptions(material_id,db.ElementId.InvalidElementId)
+            solid=db.GeometryCreationUtilities.CreateExtrusionGeometry(loops,db.XYZ(0,0,-1),metres_to_feet(thickness),options)
+            if solid is None or solid.Volume<=0: raise RuntimeError('Native roof solid creation failed')
+            result.Add(solid)
+        expected=patch.area*thickness/(0.3048**3)
+        if abs(sum(x.Volume for x in result)-expected)>max(1e-5,expected*1e-7): raise RuntimeError('Roof solid volume mismatch')
+        return result,expected
+    def _geometric_roof(self,patch,thickness,material_id,component_id):
+        db=self.db; solids,volume=self._solids(patch,thickness,material_id)
+        cat=db.ElementId(db.BuiltInCategory.OST_GenericModel)
+        shape=db.DirectShape.CreateElement(self.doc,cat)
+        shape.ApplicationId=APP_ID; shape.ApplicationDataId=component_id
+        shape.SetShape(solids); self.doc.Regenerate()
+        actual=sum(g.Volume for g in shape.get_Geometry(db.Options()) if isinstance(g,db.Solid))
+        if abs(actual-volume)>max(1e-5,volume*1e-6): raise RuntimeError('Stored DirectShape roof geometry mismatch')
+        return shape
+    def _native_top(self,roof):
+        refs=list(self.db.HostObjectUtils.GetTopFaces(roof))
+        if len(refs)!=1: raise RuntimeError('Native roof does not have one supported top face')
+        return patch_from_face(self.db,roof.GetGeometryObjectFromReference(refs[0]))
+    def _native_roof(self,patch,thickness,level,roof_type):
+        db=self.db; edge,angle=native_slope_edge(patch)
+        footprint=db.CurveArray(); z=feet_to_metres(level.ProjectElevation)
+        for a,b in zip(patch.points,patch.points[1:]+patch.points[:1]):
+            footprint.Append(self._curve(Point(a.x,a.y,z),Point(b.x,b.y,z)))
+        mapping=self.clr.Reference[db.ModelCurveArray]()
+        roof=self.doc.Create.NewFootPrintRoof(footprint,level,roof_type,mapping)
+        if roof is None: raise RuntimeError('Native footprint roof creation failed')
+        curves=list(mapping.Value)
+        if len(curves)!=len(patch.points): raise RuntimeError('Native footprint curve mapping mismatch')
+        for i,curve in enumerate(curves):
+            g=curve.GeometryCurve
+            if not _same_points([from_xyz(g.GetEndPoint(j)) for j in (0,1)],
+                                [patch.points[i],patch.points[(i+1)%len(patch.points)]],xy=True):
+                raise RuntimeError('Native footprint edge order mismatch')
+            roof.set_DefinesSlope(curve,i==edge)
+            if i==edge: roof.set_SlopeAngle(curve,angle)
+        self.doc.Regenerate()
+        actual=self._native_top(roof)
+        if not _same_points(actual.points,patch.points,xy=True): raise RuntimeError('Native roof boundary deviates from requested plan')
+        p=patch.points[0]; shift=p.z-actual.height(p.x,p.y)
+        offset=roof.get_Parameter(db.BuiltInParameter.ROOF_LEVEL_OFFSET_PARAM)
+        if offset is None or offset.IsReadOnly or not offset.Set(offset.AsDouble()+metres_to_feet(shift)):
+            raise RuntimeError('Native roof level offset cannot be set')
+        self.doc.Regenerate()
+        actual=self._native_top(roof)
+        if not _same_points(actual.points,patch.points): raise RuntimeError('Native roof elevation verification failed')
+        if abs(roof_vertical_thickness(db,roof,actual)-thickness)>VERIFY_M:
+            raise ValueError('Selected native roof type does not match the requested vertical thickness')
+        return roof
+    def _beam(self,member,symbol,level):
+        db=self.db
+        instance=self.doc.Create.NewFamilyInstance(self._curve(member.start,member.end),symbol,level,db.Structure.StructuralType.Beam)
+        if instance is None: raise RuntimeError('Native structural framing creation failed')
+        db.Structure.StructuralFramingUtils.DisallowJoinAtEnd(instance,0)
+        db.Structure.StructuralFramingUtils.DisallowJoinAtEnd(instance,1)
+        return instance
+    def _verify_beam(self,element,member):
+        loc=element.Location
+        if not isinstance(loc,self.db.LocationCurve) or not isinstance(loc.Curve,self.db.Line):
+            raise RuntimeError('Created framing instance lacks the requested straight location curve')
+        points=[from_xyz(loc.Curve.GetEndPoint(i)) for i in (0,1)]
+        if not _same_points(points,[member.start,member.end]): raise RuntimeError('Native framing endpoints deviate from requested centerline')
+    def generate(self,plan,level,symbols,roof_type=None,material_id=None,source_id=None):
+        self._authorize(); self._check_duplicate(plan.duplicate_keys)
+        db=self.db
+        if level is None or not isinstance(level,db.Level) or not level.IsValidObject or not level.Document.Equals(self.doc):
+            raise ValueError('Select a valid level from the active document')
+        if plan.member_count:
+            if set(symbols)!=set(('top','bottom','vertical','diagonal')): raise ValueError('Select a family type for each framing role')
+            for sym in symbols.values():
+                if not isinstance(sym,db.FamilySymbol) or not sym.IsValidObject or not sym.Document.Equals(self.doc) or sym.Category is None or not sym.Category.Id.Equals(db.ElementId(db.BuiltInCategory.OST_StructuralFraming)):
+                    raise ValueError('Framing type must be a loaded Structural Framing family symbol')
+        if plan.mode!='frames_existing' and plan.representation=='native_footprint':
+            if not isinstance(roof_type,db.RoofType) or not roof_type.IsValidObject or not roof_type.Document.Equals(self.doc):
+                raise ValueError('Select a native roof type')
+        if material_id is None: material_id=db.ElementId.InvalidElementId
+        system='roof-'+uuid.uuid4().hex; operation=uuid.uuid4().hex; registry=ProjectRegistry(system)
+        output=[]; beam_checks=[]
+        def write():
+            self.schema=self._schema(True)
+            for sym in symbols.values():
+                if not sym.IsActive: sym.Activate()
+            self.doc.Regenerate()
+            for i,patch in enumerate(plan.patches):
+                dependency=[]
+                if plan.mode!='frames_existing':
+                    key='geo-'+uuid.uuid4().hex
+                    element=(self._native_roof(patch,plan.thickness,level,roof_type) if plan.representation=='native_footprint'
+                             else self._geometric_roof(patch,plan.thickness,material_id,key))
+                    cfg={'patch':patch.to_dict(),'representation':plan.representation,'vertical_thickness_m':plan.thickness}
+                    comp=Component(system,key,'M02',VERSION,operation,[],False,cfg); registry.add(comp)
+                    self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+                    output.append(element.Id); dependency=[key]
+                if plan.mode=='roof': continue
+                for frame_index,frame in enumerate(plan.frames_by_patch[i]):
+                    for member in frame.members:
+                        key='tr-'+uuid.uuid4().hex
+                        element=self._beam(member,symbols[member.role],level)
+                        cfg=member.to_dict(); cfg.update(patch=i,frame=frame_index,source_unique_id=source_id,
+                                                        symbol_unique_id=symbols[member.role].UniqueId)
+                        comp=Component(system,key,'M05',VERSION,operation,dependency,False,cfg); registry.add(comp)
+                        self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+                        output.append(element.Id); beam_checks.append((element,member))
+            self.doc.Regenerate()
+            for e,m in beam_checks: self._verify_beam(e,m)
+            if len(output)!=plan.member_count+(0 if plan.mode=='frames_existing' else len(plan.patches)):
+                raise RuntimeError('Created element count mismatch')
+            if any(self.doc.GetElement(i) is None for i in output): raise RuntimeError('Created element missing before commit')
+            storage=db.DataStorage.Create(self.doc)
+            meta={'schema':1,'kind':'system','duplicate_keys':list(plan.duplicate_keys),'plan':plan.to_dict(),
+                  'source_unique_id':source_id,'registry':json.loads(json.dumps(registry.to_dict())),
+                  'elements':[self.doc.GetElement(i).UniqueId for i in output]}
+            self._tag(storage,meta)
+            return tuple(output)
+        ids=create_with_transaction(self.adapter,write)
+        if any(self.doc.GetElement(i) is None for i in ids): raise RuntimeError('Post-commit element verification failed; review model before further operations')
+        return ids

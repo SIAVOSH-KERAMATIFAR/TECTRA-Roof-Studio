@@ -1,0 +1,107 @@
+"""Validated immutable command plan and deterministic duplicate keys."""
+from __future__ import division
+import hashlib
+import json
+import math
+from tectra_roof.contracts.geometry import finite, Point, ImmutableContract, difference
+from tectra_roof.modules.roof_design import RoofPatch, validate_patches, EPS, _point
+from tectra_roof.modules.frame_layout import frames
+
+MAX_OPERATION_MEMBERS=4000
+
+def chain_lines(lines):
+    """Order unordered straight segments. Refuse ambiguous, open or disjoint loops."""
+    remaining=[tuple(_point(p) for p in line) for line in lines]
+    if not 3<=len(remaining)<=256 or any(len(l)!=2 for l in remaining):
+        raise ValueError('Select 3 to 256 straight edges of one closed loop')
+    def equal(a,b): return difference(a,b).magnitude()<=EPS
+    a,b=remaining.pop(0); points=[a,b]
+    while remaining:
+        matches=[]
+        for i,(p,q) in enumerate(remaining):
+            if equal(points[-1],p): matches.append((i,q))
+            if equal(points[-1],q): matches.append((i,p))
+        if len(matches)!=1: raise ValueError('Open, branching or disconnected edge selection')
+        i,p=matches[0]; remaining.pop(i); points.append(p)
+        if equal(points[-1],points[0]) and remaining: raise ValueError('Multiple boundary loops')
+    if not equal(points[-1],points[0]): raise ValueError('Open boundary')
+    return RoofPatch(points[:-1])
+
+def parse_patches(text):
+    blocks=[]; block=[]
+    for line in text.splitlines():
+        if line.strip():
+            values=line.split(',')
+            if len(values)!=3: raise ValueError('Roof rows must be x,y,z in metres')
+            block.append(tuple(float(v.strip()) for v in values))
+        elif block: blocks.append(block); block=[]
+    if block: blocks.append(block)
+    return validate_patches(RoofPatch(b) for b in blocks)
+
+def parse_supports(text,count):
+    supports=[[] for i in range(count)]
+    for line in text.splitlines():
+        if not line.strip(): continue
+        row=line.split(';')
+        if len(row)!=3: raise ValueError('Support rows must be patch number; x,y,z; x,y,z')
+        i=int(row[0])-1
+        if not 0<=i<count: raise ValueError('Support patch number outside range')
+        supports[i].append(tuple(tuple(float(x) for x in end.split(',')) for end in row[1:]))
+    if any(len(s)!=2 for s in supports): raise ValueError('Exactly two confirmed support lines per patch are required')
+    return tuple(tuple(tuple(_point(p) for p in line) for line in s) for s in supports)
+
+def native_slope_edge(patch):
+    """Single-slope footprint suitability; no silent approximation."""
+    if not patch.is_planar: raise ValueError('Native footprint mode requires a planar patch')
+    slope=math.hypot(patch.plane[3],patch.plane[4])
+    if slope<=1e-9: return None,0.
+    z=min(p.z for p in patch.points)
+    for i,a in enumerate(patch.points):
+        b=patch.points[(i+1)%len(patch.points)]
+        if abs(a.z-z)<=EPS and abs(b.z-z)<=EPS and abs(a.z-b.z)<=EPS:
+            return i,math.atan(slope)
+    raise ValueError('Native single-slope footprint needs a constant-elevation low boundary edge; choose explicit geometric solid mode')
+
+def _canonical(patch):
+    values=tuple(tuple(round(v,6) for v in p.xyz()) for p in patch.points)
+    rev=tuple(reversed(values))
+    return min([values[i:]+values[:i] for i in range(len(values))]+
+               [rev[i:]+rev[:i] for i in range(len(rev))])
+
+class DesignPlan(ImmutableContract):
+    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count')
+    def __init__(self,patches,mode,representation,thickness,clearance=0.15,supports=(),
+                 confirmed=False,angle=0.,spacing=5.,panels=6,minimum_bottom=0.,minimum_depth=.3,kind='Pratt'):
+        patches=validate_patches(patches)
+        if mode not in ('roof','roof_and_frames','frames_existing'): raise ValueError('Unsupported generation mode')
+        if representation not in ('geometric_solid','native_footprint'): raise ValueError('Unsupported roof representation')
+        thickness=finite(thickness); clearance=finite(clearance)
+        if thickness<=EPS or thickness>5 or clearance<0 or clearance>10: raise ValueError('Invalid vertical roof thickness or top-chord clearance')
+        if mode!='frames_existing' and representation=='native_footprint':
+            for p in patches: native_slope_edge(p)
+        if mode=='frames_existing' and len(patches)!=1: raise ValueError('Select one supported existing roof face')
+        frame_sets=()
+        if mode!='roof':
+            if confirmed is not True: raise ValueError('Confirm the intended support lines explicitly')
+            if len(supports)!=len(patches): raise ValueError('Support layout required for every patch')
+            supports=tuple(tuple(tuple(_point(v) for v in line) for line in support) for support in supports)
+            frame_sets=tuple(frames(p,s,angle,spacing,panels,thickness,clearance,minimum_bottom,minimum_depth,kind)
+                             for p,s in zip(patches,supports))
+        else: supports=()
+        count=sum(len(f.members) for fs in frame_sets for f in fs)
+        if count>MAX_OPERATION_MEMBERS: raise ValueError('Operation exceeds 4000 framing members; subdivide the work')
+        keys=[]
+        for p in patches:
+            digest=hashlib.sha256(json.dumps(_canonical(p),separators=(',',':')).encode('ascii')).hexdigest()
+            if mode!='frames_existing': keys.append('roof:'+digest)
+            if mode!='roof': keys.append('framing:'+digest)
+        if len(set(keys))!=len(keys): raise ValueError('Duplicate patch')
+        self.patches=patches; self.mode=mode; self.representation=representation
+        self.thickness=thickness; self.clearance=clearance; self.frames_by_patch=frame_sets
+        self.supports=supports; self.settings=(finite(angle),finite(spacing),panels,finite(minimum_bottom),finite(minimum_depth),kind)
+        self.duplicate_keys=tuple(sorted(keys)); self.member_count=count
+    def to_dict(self):
+        return {'patches':[p.to_dict() for p in self.patches],'mode':self.mode,'representation':self.representation,
+                'vertical_thickness_m':self.thickness,'top_centerline_clearance_m':self.clearance,
+                'support_lines':[[[list(p.xyz()) for p in l] for l in s] for s in self.supports],
+                'layout':list(self.settings),'duplicate_keys':list(self.duplicate_keys)}
