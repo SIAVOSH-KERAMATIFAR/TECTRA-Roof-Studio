@@ -106,7 +106,7 @@ class RevitWriter(object):
         entity.Set[self.String](self.schema.GetField('Payload'),raw)
         element.SetEntity(entity)
         verify=self._read(element,self.schema)
-        if verify!=payload: raise RuntimeError('Ownership storage readback mismatch')
+        if verify!=json.loads(raw): raise RuntimeError('Ownership storage readback mismatch')
     def _read(self,element,schema):
         ent=element.GetEntity(schema)
         if not ent.IsValid(): return None

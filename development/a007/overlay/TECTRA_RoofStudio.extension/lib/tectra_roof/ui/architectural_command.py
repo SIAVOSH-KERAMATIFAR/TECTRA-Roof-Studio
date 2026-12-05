@@ -1,0 +1,304 @@
+"""Modal Revit command for the first A007 vertical slice. Preview is read-only."""
+from __future__ import division
+import os
+import json
+import math
+import threading
+from tectra_roof.contracts.geometry import Point, difference
+from tectra_roof.modules.roof_design import fillet, validate_patches
+from tectra_roof.modules.design_plan import DesignPlan, parse_patches, parse_supports, chain_lines, native_slope_edge
+from tectra_roof.adapters.architectural_writer import RevitWriter, from_xyz, patch_from_face, roof_vertical_thickness, _same_points
+from tectra_roof.core.model_operation import OperationGuard, safe_rollback_observed
+
+XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Roof and truss designer"
+ Width="1160" Height="820" MinWidth="820" MinHeight="620" WindowStartupLocation="CenterOwner" Background="#F4F6F9">
+ <Grid Margin="18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,14">
+   <TextBlock Text="TECTRA ROOF STUDIO" FontSize="26" FontWeight="SemiBold" Foreground="#173655"/>
+   <TextBlock Text="Architectural surface / adaptive primary framing" FontSize="15" Foreground="#46627B"/>
+   <TextBlock Text="Project coordinates in metres. Framing is geometric, not engineered or load-checked." TextWrapping="Wrap" Foreground="#7C4321"/>
+  </StackPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,12,0">
+    <StackPanel Background="White" Margin="0,0,4,0">
+     <TextBlock Text="01  ROOF INPUT" FontWeight="Bold" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Mode"/><ComboBox x:Name="Mode" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Boundary: X,Y,Z per line; blank line separates patches." TextWrapping="Wrap"/>
+     <TextBox x:Name="Vertices" Margin="8" Height="128" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+     <TextBlock Margin="8,0" Text="Optional fillets: patch,corner,radius,segments (1-based; planar convex only)." TextWrapping="Wrap"/>
+     <TextBox x:Name="Fillets" Margin="8" Height="56" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+     <TextBlock Margin="8,0" Text="Roof representation"/><ComboBox x:Name="Representation" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Native roof type (for footprint mode)"/><ComboBox x:Name="RoofType" Margin="8"/>
+     <TextBlock Margin="8,0" x:Name="TypeHint" TextWrapping="Wrap" Foreground="#46627B"/>
+     <TextBlock Margin="8,0" Text="Vertical roof thickness (m); must match native type"/><TextBox x:Name="ThicknessValue" Margin="8" Text="0.20"/>
+     <TextBlock Margin="8,0" Text="Geometric solid material"/><ComboBox x:Name="Material" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Reference level"/><ComboBox x:Name="Level" Margin="8"/>
+     <TextBlock Text="02  PRIMARY STRUCTURE" FontWeight="Bold" Margin="8,16,8,8"/>
+     <TextBlock Margin="8,0" Text="Two intended support centerlines per patch: patch; X,Y,Z; X,Y,Z. Z = required bottom-chord bearing centerline." TextWrapping="Wrap"/>
+     <TextBox x:Name="Supports" Margin="8" Height="90" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+     <CheckBox x:Name="SupportConfirm" Margin="8" Content="I confirm the intended support geometry and elevations."/>
+     <TextBlock Margin="8,0" Text="Frame direction (degrees from project X)"/><TextBox x:Name="Angle" Margin="8" Text="0"/>
+     <TextBlock Margin="8,0" Text="Maximum target frame spacing (m)"/><TextBox x:Name="Spacing" Margin="8" Text="5"/>
+     <TextBlock Margin="8,0" Text="Panels per frame"/><TextBox x:Name="Panels" Margin="8" Text="6"/>
+     <TextBlock Margin="8,0" Text="Top-chord centerline clearance below roof underside (m)" TextWrapping="Wrap"/><TextBox x:Name="Clearance" Margin="8" Text="0.15"/>
+     <TextBlock Margin="8,0" Text="Minimum bottom-chord centerline Z (m), not physical clear headroom" TextWrapping="Wrap"/><TextBox x:Name="BottomMin" Margin="8" Text="0"/>
+     <TextBlock Margin="8,0" Text="Minimum geometric truss depth (m)"/><TextBox x:Name="DepthMin" Margin="8" Text="0.40"/>
+     <TextBlock Margin="8,0" Text="Truss pattern"/><ComboBox x:Name="Pattern" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Loaded family type: top chord"/><ComboBox x:Name="TopType" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Loaded family type: bottom chord"/><ComboBox x:Name="BottomType" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Loaded family type: verticals"/><ComboBox x:Name="VerticalType" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Loaded family type: diagonals"/><ComboBox x:Name="DiagonalType" Margin="8"/>
+    </StackPanel>
+   </ScrollViewer>
+   <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+    <StackPanel Background="White" Margin="4,0,0,0">
+     <TextBlock Text="03  VALIDATION &amp; PREVIEW" FontWeight="Bold" Margin="12"/>
+     <TextBlock Text="Plan: roof outline / green supports / blue frames" Margin="12,0"/>
+     <Canvas x:Name="PlanCanvas" Width="480" Height="270" Background="#EAF0F5" Margin="12"/>
+     <TextBlock Text="First frame section: member centerlines" Margin="12,0"/>
+     <Canvas x:Name="SectionCanvas" Width="480" Height="220" Background="#EAF0F5" Margin="12"/>
+     <TextBlock x:Name="Summary" Margin="12" TextWrapping="Wrap" Text="Enter inputs, then validate. No model changes occur during preview."/>
+     <TextBlock Margin="12" TextWrapping="Wrap" Foreground="#7C4321" Text="Native footprint mode supports one planar low edge or flat roof. Geometric solid mode is a Generic Model DirectShape, not a native roof: limited hosting, scheduling and editing. Segmented surfaces may have triangle seams. No automatic columns, support adequacy, connections or load design."/>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="0,14,0,0">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+    <Button x:Name="PreviewButton" Content="Validate and preview" Padding="16,9" Margin="4"/>
+    <Button x:Name="GenerateButton" Content="Create model elements" Padding="16,9" Margin="4" IsEnabled="False" Background="#CBE1F5"/>
+    <Button x:Name="CancelButton" Content="Cancel" Padding="16,9" Margin="4" IsCancel="True"/>
+   </StackPanel>
+   <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" Margin="4" Foreground="#173655"/>
+  </DockPanel>
+ </Grid>
+</Window>'''
+
+def _line_endpoints(db,curve):
+    if not isinstance(curve,db.Line): raise ValueError('Only straight model edges are supported by this increment')
+    return tuple(from_xyz(curve.GetEndPoint(i)) for i in (0,1))
+
+def _read_model_edges(db,doc,refs):
+    rows=[]
+    for ref in refs:
+        e=doc.GetElement(ref.ElementId)
+        if not isinstance(e,db.ModelCurve): raise ValueError('Select model lines only')
+        rows.append(_line_endpoints(db,e.GeometryCurve))
+    return chain_lines(rows)
+
+def _picked_support(db,doc,ref):
+    e=doc.GetElement(ref.ElementId)
+    if isinstance(e,db.ModelCurve): return _line_endpoints(db,e.GeometryCurve)
+    if isinstance(e,db.FamilyInstance) and e.Category is not None and e.Category.Id.Equals(db.ElementId(db.BuiltInCategory.OST_StructuralFraming)) and isinstance(e.Location,db.LocationCurve):
+        return _line_endpoints(db,e.Location.Curve)
+    raise ValueError('Select model lines or straight structural framing centerlines')
+
+def _vertices_text(patch):
+    return '\n'.join(','.join('%.9f'%v for v in p.xyz()) for p in patch.points)
+
+def _fillets(patches,text):
+    commands={}
+    for line in text.splitlines():
+        if not line.strip(): continue
+        row=line.split(',')
+        if len(row)!=4: raise ValueError('Fillet rows require patch,corner,radius,segments')
+        i,j=int(row[0])-1,int(row[1])-1
+        if not 0<=i<len(patches) or not 0<=j<len(patches[i].points): raise ValueError('Fillet patch or corner outside range')
+        if (i,j) in commands: raise ValueError('Duplicate fillet corner')
+        commands[i,j]=(float(row[2]),int(row[3]))
+    out=list(patches)
+    for i,j in sorted(commands,reverse=True):
+        radius,segments=commands[i,j]; out[i]=fillet(out[i],j,radius,segments)
+    return validate_patches(out)
+
+def _element_label(db,e):
+    try:
+        p=e.get_Parameter(db.BuiltInParameter.SYMBOL_NAME_PARAM); name=p.AsString() if p else None
+        if not name: name=db.Element.Name.GetValue(e)
+    except Exception: name=str(e.Id)
+    family=getattr(e,'FamilyName',None)
+    return ('%s : '%family if family else '')+str(name)+' [#'+str(e.Id)+']'
+
+def _fit(points,width,height):
+    minx=min(p[0] for p in points); maxx=max(p[0] for p in points)
+    miny=min(p[1] for p in points); maxy=max(p[1] for p in points)
+    scale=min((width-36)/max(maxx-minx,1e-6),(height-36)/max(maxy-miny,1e-6))
+    def project(p):
+        return ((p[0]-(minx+maxx)/2.)*scale+width/2.,height/2.-(p[1]-(miny+maxy)/2.)*scale)
+    return project
+
+def _preview(plan,canvas,section):
+    from System.Windows.Shapes import Line
+    from System.Windows.Media import Brushes
+    canvas.Children.Clear(); section.Children.Clear()
+    def draw(target,projection,a,b,brush,width):
+        x1,y1=projection(a); x2,y2=projection(b)
+        l=Line(); l.X1=x1; l.Y1=y1; l.X2=x2; l.Y2=y2; l.Stroke=brush; l.StrokeThickness=width
+        target.Children.Add(l)
+    xy=lambda p:(p.x,p.y)
+    proj=_fit([p for patch in plan.patches for p in patch.plan],canvas.Width,canvas.Height)
+    for patch in plan.patches:
+        for a,b in zip(patch.plan,patch.plan[1:]+patch.plan[:1]): draw(canvas,proj,a,b,Brushes.DarkSlateGray,2)
+    for support in plan.supports:
+        for a,b in support: draw(canvas,proj,xy(a),xy(b),Brushes.SeaGreen,3)
+    all_frames=[f for fs in plan.frames_by_patch for f in fs]
+    for f in all_frames: draw(canvas,proj,xy(f.top[0]),xy(f.top[-1]),Brushes.SteelBlue,2)
+    if all_frames:
+        f=all_frames[0]; a=f.bottom[0]; b=f.bottom[-1]; d=math.hypot(b.x-a.x,b.y-a.y)
+        def xz(p): return ((p.x-a.x)*(b.x-a.x)/d+(p.y-a.y)*(b.y-a.y)/d,p.z)
+        project=_fit([xz(p) for p in f.top+f.bottom],section.Width,section.Height)
+        for m in f.members: draw(section,project,xz(m.start),xz(m.end),Brushes.SteelBlue if m.role in ('top','bottom') else Brushes.DarkSlateGray,2)
+    return all_frames
+
+def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,support_text=''):
+    import clr
+    clr.AddReference('PresentationFramework'); clr.AddReference('PresentationCore'); clr.AddReference('WindowsBase')
+    from System.Windows.Markup import XamlReader
+    from System.Windows.Interop import WindowInteropHelper
+    w=XamlReader.Parse(XAML); WindowInteropHelper(w).Owner=uiapp.MainWindowHandle
+    c=lambda n:w.FindName(n)
+    def choices(name,values,labels=None):
+        box=c(name)
+        for label in labels if labels is not None else values: box.Items.Add(label)
+        box.SelectedIndex=0 if values else -1
+        return values
+    def selected(name,values,required=True):
+        i=c(name).SelectedIndex
+        if 0<=i<len(values): return values[i]
+        if required: raise ValueError('Select '+name+' from the active document')
+        return None
+    modes=choices('Mode',['frames_existing'] if existing else ['roof','roof_and_frames'],['Frame selected existing roof'] if existing else ['Architectural roof only','Roof and primary trusses'])
+    reps=choices('Representation',['native_footprint','geometric_solid'],['Native flat / single-slope footprint','Geometric solid (DirectShape fallback)'])
+    patterns=choices('Pattern',['Pratt','Howe','Warren with verticals'])
+    levels=sorted(list(db.FilteredElementCollector(doc).OfClass(db.Level)),key=lambda e:e.ProjectElevation)
+    choices('Level',levels,[_element_label(db,e) for e in levels])
+    roofs=sorted(list(db.FilteredElementCollector(doc).OfClass(db.RoofType)),key=lambda e:_element_label(db,e))
+    choices('RoofType',roofs,[_element_label(db,e) for e in roofs])
+    if not roofs: c('Representation').SelectedIndex=1
+    materials=[None]+sorted(list(db.FilteredElementCollector(doc).OfClass(db.Material)),key=lambda e:_element_label(db,e))
+    choices('Material',materials,['By category']+[_element_label(db,e) for e in materials[1:]])
+    types=sorted(list(db.FilteredElementCollector(doc).OfClass(db.FamilySymbol).OfCategory(db.BuiltInCategory.OST_StructuralFraming)),key=lambda e:_element_label(db,e))
+    roles={'top':'TopType','bottom':'BottomType','vertical':'VerticalType','diagonal':'DiagonalType'}
+    for control in roles.values(): choices(control,types,[_element_label(db,e) for e in types])
+    c('Supports').Text=support_text
+    if patch is not None: c('Vertices').Text=_vertices_text(patch)
+    if existing:
+        c('Vertices').IsReadOnly=True; c('Fillets').IsEnabled=False; c('Representation').IsEnabled=False
+        c('RoofType').IsEnabled=False; c('Material').IsEnabled=False
+        c('ThicknessValue').Text='%.9f'%existing_thickness; c('ThicknessValue').IsReadOnly=True
+        c('TypeHint').Text='Thickness measured from selected existing roof top and underside planes.'
+    else:
+        def type_hint(sender,event):
+            try:
+                typ=selected('RoofType',roofs); cs=typ.GetCompoundStructure()
+                if cs is None: raise ValueError()
+                from tectra_roof.contracts.geometry import feet_to_metres
+                c('TypeHint').Text='Type normal width %.4f m; vertical width = normal width / cos(slope).'%feet_to_metres(cs.GetWidth())
+            except Exception: c('TypeHint').Text='Roof type thickness unavailable; native geometry is verified on generation.'
+        c('RoofType').SelectionChanged+=type_hint; type_hint(None,None)
+    state={'preview_key':None,'result':None}
+    def read():
+        mode=selected('Mode',modes); rep=selected('Representation',reps)
+        patches=(patch,) if existing else _fillets(parse_patches(c('Vertices').Text),c('Fillets').Text)
+        supports=() if mode=='roof' else parse_supports(c('Supports').Text,len(patches))
+        plan=DesignPlan(patches,mode,rep,float(c('ThicknessValue').Text),float(c('Clearance').Text),
+            supports,bool(c('SupportConfirm').IsChecked),float(c('Angle').Text),float(c('Spacing').Text),
+            int(c('Panels').Text),float(c('BottomMin').Text),float(c('DepthMin').Text),selected('Pattern',patterns))
+        symbols={} if not plan.member_count else dict((role,selected(control,types)) for role,control in roles.items())
+        level=selected('Level',levels); roof_type=selected('RoofType',roofs) if mode!='frames_existing' and rep=='native_footprint' else None
+        mat=selected('Material',materials,False); mat_id=mat.Id if mat is not None else db.ElementId.InvalidElementId
+        key=json.dumps(plan.to_dict(),sort_keys=True)+str(level.UniqueId)+str(roof_type.UniqueId if roof_type is not None else '')+str(mat_id)+str(sorted((role,sym.UniqueId) for role,sym in symbols.items()))
+        return plan,level,symbols,roof_type,mat_id,key
+    def preview(sender,event):
+        state['preview_key']=None; c('GenerateButton').IsEnabled=False
+        try:
+            plan,level,symbols,roof_type,mat,key=read()
+            # Native preflight before write: every requested centerline and surface
+            # edge must exceed Revit's actual short-curve tolerance.
+            tol=doc.Application.ShortCurveTolerance*0.3048
+            for p in plan.patches:
+                if any(s.length()<=tol for s in p.surface.boundary.segments): raise ValueError('Boundary edge below Revit short-curve tolerance')
+            all_frames=_preview(plan,c('PlanCanvas'),c('SectionCanvas'))
+            if any(difference(m.start,m.end).magnitude()<=tol for f in all_frames for m in f.members):
+                raise ValueError('Framing member below Revit short-curve tolerance')
+            span=[f.support_span[1]-f.support_span[0] for f in all_frames]
+            msg='%d patch(es), %.2f m2 plan area; %d frame(s), %d native framing members.'%(len(plan.patches),sum(p.area for p in plan.patches),len(all_frames),plan.member_count)
+            if span: msg+=' Supported spans %.2f to %.2f m.'%(min(span),max(span))
+            msg+='\nRoof modes: '+', '.join('planar' if p.is_planar else 'segmented' for p in plan.patches)
+            msg+='\nNo structural calculation or certified support adequacy. No source elements modified.'
+            c('Summary').Text=msg; c('Status').Text='Validated geometry. Review both previews before creation.'
+            state['preview_key']=key; c('GenerateButton').IsEnabled=True
+        except ValueError as e: c('Status').Text=str(e); c('PlanCanvas').Children.Clear(); c('SectionCanvas').Children.Clear()
+        except Exception: c('Status').Text='Preview failed safely; no model changes.'; c('PlanCanvas').Children.Clear(); c('SectionCanvas').Children.Clear()
+    def generate(sender,event):
+        try:
+            plan,level,symbols,roof_type,mat,key=read()
+            if key!=state['preview_key']: raise ValueError('Inputs changed; validate and preview again')
+            state['result']=(plan,level,symbols,roof_type,mat); w.DialogResult=True
+        except ValueError as e: c('Status').Text=str(e); c('GenerateButton').IsEnabled=False
+        except Exception: c('Status').Text='Creation inputs could not be verified.'; c('GenerateButton').IsEnabled=False
+    c('PreviewButton').Click+=preview; c('GenerateButton').Click+=generate
+    w.ShowDialog()
+    return state['result']
+
+def launch(uiapp,local):
+    from Autodesk.Revit import DB
+    from Autodesk.Revit.UI.Selection import ObjectType
+    from Autodesk.Revit.Exceptions import OperationCanceledException
+    from pyrevit import forms
+    uidoc=uiapp.ActiveUIDocument
+    if uidoc is None: raise ValueError('Open a project document first')
+    doc=uidoc.Document
+    if not doc.IsValidObject or doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable: raise ValueError('Writable Revit project required')
+    guard=OperationGuard(local); guard.check()
+    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face']
+    method=forms.SelectFromList.show(inputs,title='TECTRA | Roof input',button_name='Continue',multiselect=False)
+    if not method: return None
+    patch=None; existing=False; thickness=None; source_ref=None; source_id=None
+    try:
+        if method==inputs[1]:
+            points=[]
+            while len(points)<256:
+                try: points.append(from_xyz(uidoc.Selection.PickPoint('Pick corner; Esc finishes the boundary')))
+                except OperationCanceledException: break
+            if len(points)<3: return None
+            from tectra_roof.modules.roof_design import RoofPatch
+            patch=RoofPatch(points)
+        elif method==inputs[2]:
+            patch=_read_model_edges(DB,doc,uidoc.Selection.PickObjects(ObjectType.Element,'Select straight model lines of one closed loop'))
+        elif method in (inputs[3],inputs[4]):
+            source_ref=uidoc.Selection.PickObject(ObjectType.Face,'Select one upward planar face')
+            source=doc.GetElement(source_ref.ElementId); existing=method==inputs[4]
+            if not isinstance(source,DB.RoofBase if existing else DB.Floor): raise ValueError('Incorrect source element type')
+            patch=patch_from_face(DB,source.GetGeometryObjectFromReference(source_ref)); source_id=source.UniqueId
+            if existing: thickness=roof_vertical_thickness(DB,source,patch)
+        support_text=''
+        if forms.alert('Optionally select two existing straight model lines or framing centerlines for intended supports of patch 1?',title='TECTRA | Supports',yes=True,no=True):
+            refs=uidoc.Selection.PickObjects(ObjectType.Element,'Select exactly two straight support lines')
+            if len(refs)!=2: raise ValueError('Exactly two support lines required')
+            support_text='\n'.join('1; '+'; '.join(','.join('%.9f'%v for v in p.xyz()) for p in _picked_support(DB,doc,ref)) for ref in refs)
+    except OperationCanceledException: return None
+    result=show_dialog(uiapp,DB,doc,patch,existing,thickness,support_text)
+    if result is None: return None
+    plan,level,symbols,roof_type,material=result
+    if not forms.alert('Create %d roof element(s) and %d structural framing instance(s)? Existing source elements will not be edited. This is not a structural adequacy assessment.'%(0 if existing else len(plan.patches),plan.member_count),title='Confirm TECTRA generation',yes=True,no=True): return None
+    tid=threading.current_thread().ident
+    def context():
+        current=uiapp.ActiveUIDocument
+        return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
+    if context() is not True: raise RuntimeError('Active project changed during preview')
+    if existing:
+        source=doc.GetElement(source_ref.ElementId)
+        if source is None or source.UniqueId!=source_id: raise RuntimeError('Existing roof changed during preview')
+        actual=patch_from_face(DB,source.GetGeometryObjectFromReference(source_ref))
+        if not _same_points(actual.points,patch.points) or abs(roof_vertical_thickness(DB,source,actual)-thickness)>.0001:
+            raise RuntimeError('Existing roof geometry changed during preview')
+    writer=RevitWriter(doc,DB,context); guard.begin()
+    try: ids=writer.generate(plan,level,symbols,roof_type,material,source_id)
+    except BaseException:
+        guard.finish(safe_rollback_observed(writer.adapter))
+        raise
+    guard.finish(True)
+    return 'Created and verified %d model elements. Roof representation and truss centerlines only; structural adequacy requires engineer verification.'%len(ids)
