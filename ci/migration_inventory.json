@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "c8c67154ba84f1777c2c32c344317a1f26105ded",
+  "inventory_as_of_parent": "9842fa6b425be2f8a8340ad90488476465744688",
   "public_migration_complete": false,
   "imported": [
     {
@@ -247,6 +247,10 @@
       "git_blob_sha1": "f9b948bf00cc6abbf1bdb051af178e0645e58130"
     },
     {
+      "path": "tests/test_deploy.ps1",
+      "git_blob_sha1": "706c59863948e1a16e00959f3bf6617137f5fc62"
+    },
+    {
       "path": "tests/test_powershell_installer.py",
       "git_blob_sha1": "b6fbcc9635759d293f37433dc6c8d9de2d203578"
     },
@@ -440,5 +444,5 @@
     }
   ],
   "external_location": "Preserved original C02 archive supplied in project conversation; members located under TECTRA_RoofStudio/<path>. Not a public GitHub asset.",
-  "unclassified_or_pending": 98
+  "unclassified_or_pending": 97
 }
