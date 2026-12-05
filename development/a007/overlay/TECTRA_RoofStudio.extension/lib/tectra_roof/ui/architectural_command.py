@@ -51,11 +51,21 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBlock Margin="8,0" Text="Loaded family type: bottom chord"/><ComboBox x:Name="BottomType" Margin="8"/>
      <TextBlock Margin="8,0" Text="Loaded family type: verticals"/><ComboBox x:Name="VerticalType" Margin="8"/>
      <TextBlock Margin="8,0" Text="Loaded family type: diagonals"/><ComboBox x:Name="DiagonalType" Margin="8"/>
+     <TextBlock Text="03  SECONDARY &amp; CLERESTORY" FontWeight="Bold" Margin="8,16,8,8"/>
+     <CheckBox x:Name="PurlinEnabled" Margin="8" Content="Create secondary purlins between supported frames"/>
+     <TextBlock Margin="8,0" Text="Maximum purlin plan spacing (m)"/><TextBox x:Name="PurlinSpacing" Margin="8" Text="1.50"/>
+     <TextBlock Margin="8,0" Text="Purlin centerline rise above top chord (m)"/><TextBox x:Name="PurlinRise" Margin="8" Text="0.05"/>
+     <TextBlock Margin="8,0" Text="Loaded purlin family type"/><ComboBox x:Name="PurlinType" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Optional vertical clerestory: patch,edge,patch,edge (1-based, coincident plan edges after fillets)." TextWrapping="Wrap"/>
+     <TextBox x:Name="ClerestoryEdges" Margin="8" Height="56" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+     <TextBlock Margin="8,0" Text="Geometric clerestory panel thickness (m)"/><TextBox x:Name="PanelThickness" Margin="8" Text="0.024"/>
+     <TextBlock Margin="8,0" Text="Panel top/bottom gap clearance (m)"/><TextBox x:Name="PanelClearance" Margin="8" Text="0.05"/>
+     <TextBlock Margin="8,0" Text="Clerestory panel material (concept only)"/><ComboBox x:Name="PanelMaterial" Margin="8"/>
     </StackPanel>
    </ScrollViewer>
    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
     <StackPanel Background="White" Margin="4,0,0,0">
-     <TextBlock Text="03  VALIDATION &amp; PREVIEW" FontWeight="Bold" Margin="12"/>
+     <TextBlock Text="04  VALIDATION &amp; PREVIEW" FontWeight="Bold" Margin="12"/>
      <TextBlock Text="Plan: roof outline / green supports / blue frames" Margin="12,0"/>
      <Canvas x:Name="PlanCanvas" Width="480" Height="270" Background="#EAF0F5" Margin="12"/>
      <TextBlock Text="First frame section: member centerlines" Margin="12,0"/>
@@ -145,6 +155,9 @@ def _preview(plan,canvas,section):
         for a,b in support: draw(canvas,proj,xy(a),xy(b),Brushes.SeaGreen,3)
     all_frames=[f for fs in plan.frames_by_patch for f in fs]
     for f in all_frames: draw(canvas,proj,xy(f.top[0]),xy(f.top[-1]),Brushes.SteelBlue,2)
+    for members in plan.secondary_by_patch:
+        for entry in members: draw(canvas,proj,xy(entry.member.start),xy(entry.member.end),Brushes.Teal,1.4)
+    for panel in plan.panels: draw(canvas,proj,xy(panel.points[0]),xy(panel.points[1]),Brushes.DarkOrange,3)
     if all_frames:
         f=all_frames[0]; a=f.bottom[0]; b=f.bottom[-1]; d=math.hypot(b.x-a.x,b.y-a.y)
         def xz(p): return ((p.x-a.x)*(b.x-a.x)/d+(p.y-a.y)*(b.y-a.y)/d,p.z)
@@ -179,14 +192,15 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     if not roofs: c('Representation').SelectedIndex=1
     materials=[None]+sorted(list(db.FilteredElementCollector(doc).OfClass(db.Material)),key=lambda e:_element_label(db,e))
     choices('Material',materials,['By category']+[_element_label(db,e) for e in materials[1:]])
+    choices('PanelMaterial',materials,['By category']+[_element_label(db,e) for e in materials[1:]])
     types=sorted(list(db.FilteredElementCollector(doc).OfClass(db.FamilySymbol).OfCategory(db.BuiltInCategory.OST_StructuralFraming)),key=lambda e:_element_label(db,e))
     roles={'top':'TopType','bottom':'BottomType','vertical':'VerticalType','diagonal':'DiagonalType'}
-    for control in roles.values(): choices(control,types,[_element_label(db,e) for e in types])
+    for control in list(roles.values())+['PurlinType']: choices(control,types,[_element_label(db,e) for e in types])
     c('Supports').Text=support_text
     if patch is not None: c('Vertices').Text=_vertices_text(patch)
     if existing:
         c('Vertices').IsReadOnly=True; c('Fillets').IsEnabled=False; c('Representation').IsEnabled=False
-        c('RoofType').IsEnabled=False; c('Material').IsEnabled=False
+        c('RoofType').IsEnabled=False; c('Material').IsEnabled=False; c('ClerestoryEdges').IsEnabled=False
         c('ThicknessValue').Text='%.9f'%existing_thickness; c('ThicknessValue').IsReadOnly=True
         c('TypeHint').Text='Thickness measured from selected existing roof top and underside planes.'
     else:
@@ -205,16 +219,22 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
         supports=() if mode=='roof' else parse_supports(c('Supports').Text,len(patches))
         plan=DesignPlan(patches,mode,rep,float(c('ThicknessValue').Text),float(c('Clearance').Text),
             supports,bool(c('SupportConfirm').IsChecked),float(c('Angle').Text),float(c('Spacing').Text),
-            int(c('Panels').Text),float(c('BottomMin').Text),float(c('DepthMin').Text),selected('Pattern',patterns))
+            int(c('Panels').Text),float(c('BottomMin').Text),float(c('DepthMin').Text),selected('Pattern',patterns),
+            purlin_spacing=float(c('PurlinSpacing').Text) if c('PurlinEnabled').IsChecked else None,
+            purlin_rise=float(c('PurlinRise').Text),
+            clerestory_pairs=[tuple(int(v)-1 for v in row.split(',')) for row in c('ClerestoryEdges').Text.splitlines() if row.strip()],
+            panel_thickness=float(c('PanelThickness').Text),panel_clearance=float(c('PanelClearance').Text))
         symbols={} if not plan.member_count else dict((role,selected(control,types)) for role,control in roles.items())
+        if plan.secondary_by_patch: symbols['purlin']=selected('PurlinType',types)
         level=selected('Level',levels); roof_type=selected('RoofType',roofs) if mode!='frames_existing' and rep=='native_footprint' else None
         mat=selected('Material',materials,False); mat_id=mat.Id if mat is not None else db.ElementId.InvalidElementId
-        key=json.dumps(plan.to_dict(),sort_keys=True)+str(level.UniqueId)+str(roof_type.UniqueId if roof_type is not None else '')+str(mat_id)+str(sorted((role,sym.UniqueId) for role,sym in symbols.items()))
-        return plan,level,symbols,roof_type,mat_id,key
+        panel_mat=selected('PanelMaterial',materials,False); panel_mat_id=panel_mat.Id if panel_mat is not None else db.ElementId.InvalidElementId
+        key=json.dumps(plan.to_dict(),sort_keys=True)+str(level.UniqueId)+str(roof_type.UniqueId if roof_type is not None else '')+str(mat_id)+str(panel_mat_id)+str(sorted((role,sym.UniqueId) for role,sym in symbols.items()))
+        return plan,level,symbols,roof_type,mat_id,panel_mat_id,key
     def preview(sender,event):
         state['preview_key']=None; c('GenerateButton').IsEnabled=False
         try:
-            plan,level,symbols,roof_type,mat,key=read()
+            plan,level,symbols,roof_type,mat,panel_mat,key=read()
             # Native preflight before write: every requested centerline and surface
             # edge must exceed Revit's actual short-curve tolerance.
             tol=doc.Application.ShortCurveTolerance*0.3048
@@ -223,9 +243,14 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             all_frames=_preview(plan,c('PlanCanvas'),c('SectionCanvas'))
             if any(difference(m.start,m.end).magnitude()<=tol for f in all_frames for m in f.members):
                 raise ValueError('Framing member below Revit short-curve tolerance')
+            if any(difference(e.member.start,e.member.end).magnitude()<=tol for ms in plan.secondary_by_patch for e in ms):
+                raise ValueError('Purlin below Revit short-curve tolerance')
+            if any(panel.thickness<=tol or any(difference(a,b).magnitude()<=tol for a,b in zip(panel.points,panel.points[1:]+panel.points[:1])) for panel in plan.panels):
+                raise ValueError('Clerestory geometry below Revit short-curve tolerance')
             span=[f.support_span[1]-f.support_span[0] for f in all_frames]
             msg='%d patch(es), %.2f m2 plan area; %d frame(s), %d native framing members.'%(len(plan.patches),sum(p.area for p in plan.patches),len(all_frames),plan.member_count)
             if span: msg+=' Supported spans %.2f to %.2f m.'%(min(span),max(span))
+            msg+=' %d purlins; %d conceptual clerestory panels.'%(sum(len(ms) for ms in plan.secondary_by_patch),len(plan.panels))
             msg+='\nRoof modes: '+', '.join('planar' if p.is_planar else 'segmented' for p in plan.patches)
             msg+='\nNo structural calculation or certified support adequacy. No source elements modified.'
             c('Summary').Text=msg; c('Status').Text='Validated geometry. Review both previews before creation.'
@@ -234,9 +259,9 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
         except Exception: c('Status').Text='Preview failed safely; no model changes.'; c('PlanCanvas').Children.Clear(); c('SectionCanvas').Children.Clear()
     def generate(sender,event):
         try:
-            plan,level,symbols,roof_type,mat,key=read()
+            plan,level,symbols,roof_type,mat,panel_mat,key=read()
             if key!=state['preview_key']: raise ValueError('Inputs changed; validate and preview again')
-            state['result']=(plan,level,symbols,roof_type,mat); w.DialogResult=True
+            state['result']=(plan,level,symbols,roof_type,mat,panel_mat); w.DialogResult=True
         except ValueError as e: c('Status').Text=str(e); c('GenerateButton').IsEnabled=False
         except Exception: c('Status').Text='Creation inputs could not be verified.'; c('GenerateButton').IsEnabled=False
     c('PreviewButton').Click+=preview; c('GenerateButton').Click+=generate
@@ -282,8 +307,8 @@ def launch(uiapp,local):
     except OperationCanceledException: return None
     result=show_dialog(uiapp,DB,doc,patch,existing,thickness,support_text)
     if result is None: return None
-    plan,level,symbols,roof_type,material=result
-    if not forms.alert('Create %d roof element(s) and %d structural framing instance(s)? Existing source elements will not be edited. This is not a structural adequacy assessment.'%(0 if existing else len(plan.patches),plan.member_count),title='Confirm TECTRA generation',yes=True,no=True): return None
+    plan,level,symbols,roof_type,material,panel_material=result
+    if not forms.alert('Create %d roof element(s), %d structural framing instance(s) and %d conceptual clerestory panels? Existing source elements will not be edited. This is not a structural adequacy assessment.'%(0 if existing else len(plan.patches),plan.member_count,len(plan.panels)),title='Confirm TECTRA generation',yes=True,no=True): return None
     tid=threading.current_thread().ident
     def context():
         current=uiapp.ActiveUIDocument
@@ -296,7 +321,7 @@ def launch(uiapp,local):
         if not _same_points(actual.points,patch.points) or abs(roof_vertical_thickness(DB,source,actual)-thickness)>.0001:
             raise RuntimeError('Existing roof geometry changed during preview')
     writer=RevitWriter(doc,DB,context); guard.begin()
-    try: ids=writer.generate(plan,level,symbols,roof_type,material,source_id)
+    try: ids=writer.generate(plan,level,symbols,roof_type,material,source_id,panel_material)
     except BaseException:
         guard.finish(safe_rollback_observed(writer.adapter))
         raise

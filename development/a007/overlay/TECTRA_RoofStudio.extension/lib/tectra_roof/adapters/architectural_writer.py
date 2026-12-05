@@ -144,6 +144,23 @@ class RevitWriter(object):
         actual=sum(g.Volume for g in shape.get_Geometry(db.Options()) if isinstance(g,db.Solid))
         if abs(actual-volume)>max(1e-5,volume*1e-6): raise RuntimeError('Stored DirectShape roof geometry mismatch')
         return shape
+    def _clerestory(self,panel,material_id,component_id):
+        db=self.db; nx,ny,nz=panel.normal
+        poly=tuple(Point(p.x-nx*panel.thickness/2.,p.y-ny*panel.thickness/2.,p.z) for p in panel.points)
+        loop=db.CurveLoop()
+        for a,b in zip(poly,poly[1:]+poly[:1]): loop.Append(self._curve(a,b))
+        loops=self.List[db.CurveLoop](); loops.Add(loop)
+        options=db.SolidOptions(material_id,db.ElementId.InvalidElementId)
+        solid=db.GeometryCreationUtilities.CreateExtrusionGeometry(loops,db.XYZ(nx,ny,nz),metres_to_feet(panel.thickness),options)
+        expected=panel.area*panel.thickness/(0.3048**3)
+        if solid is None or abs(solid.Volume-expected)>max(1e-5,expected*1e-6): raise RuntimeError('Clerestory solid volume mismatch')
+        shape=db.DirectShape.CreateElement(self.doc,db.ElementId(db.BuiltInCategory.OST_GenericModel))
+        shape.ApplicationId=APP_ID; shape.ApplicationDataId=component_id
+        solids=self.List[db.GeometryObject](); solids.Add(solid)
+        shape.SetShape(solids); self.doc.Regenerate()
+        actual=sum(g.Volume for g in shape.get_Geometry(db.Options()) if isinstance(g,db.Solid))
+        if abs(actual-expected)>max(1e-5,expected*1e-6): raise RuntimeError('Stored clerestory geometry mismatch')
+        return shape
     def _native_top(self,roof):
         refs=list(self.db.HostObjectUtils.GetTopFaces(roof))
         if len(refs)!=1: raise RuntimeError('Native roof does not have one supported top face')
@@ -191,13 +208,15 @@ class RevitWriter(object):
             raise RuntimeError('Created framing instance lacks the requested straight location curve')
         points=[from_xyz(loc.Curve.GetEndPoint(i)) for i in (0,1)]
         if not _same_points(points,[member.start,member.end]): raise RuntimeError('Native framing endpoints deviate from requested centerline')
-    def generate(self,plan,level,symbols,roof_type=None,material_id=None,source_id=None):
+    def generate(self,plan,level,symbols,roof_type=None,material_id=None,source_id=None,panel_material_id=None):
         self._authorize(); self._check_duplicate(plan.duplicate_keys)
         db=self.db
         if level is None or not isinstance(level,db.Level) or not level.IsValidObject or not level.Document.Equals(self.doc):
             raise ValueError('Select a valid level from the active document')
         if plan.member_count:
-            if set(symbols)!=set(('top','bottom','vertical','diagonal')): raise ValueError('Select a family type for each framing role')
+            expected=set(('top','bottom','vertical','diagonal'))
+            if plan.secondary_by_patch: expected.add('purlin')
+            if set(symbols)!=expected: raise ValueError('Select a family type for each framing role')
             for sym in symbols.values():
                 if not isinstance(sym,db.FamilySymbol) or not sym.IsValidObject or not sym.Document.Equals(self.doc) or sym.Category is None or not sym.Category.Id.Equals(db.ElementId(db.BuiltInCategory.OST_StructuralFraming)):
                     raise ValueError('Framing type must be a loaded Structural Framing family symbol')
@@ -205,8 +224,9 @@ class RevitWriter(object):
             if not isinstance(roof_type,db.RoofType) or not roof_type.IsValidObject or not roof_type.Document.Equals(self.doc):
                 raise ValueError('Select a native roof type')
         if material_id is None: material_id=db.ElementId.InvalidElementId
+        if panel_material_id is None: panel_material_id=db.ElementId.InvalidElementId
         system='roof-'+uuid.uuid4().hex; operation=uuid.uuid4().hex; registry=ProjectRegistry(system)
-        output=[]; beam_checks=[]
+        output=[]; beam_checks=[]; roof_keys={}
         def write():
             self.schema=self._schema(True)
             for sym in symbols.values():
@@ -221,9 +241,11 @@ class RevitWriter(object):
                     cfg={'patch':patch.to_dict(),'representation':plan.representation,'vertical_thickness_m':plan.thickness}
                     comp=Component(system,key,'M02',VERSION,operation,[],False,cfg); registry.add(comp)
                     self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
-                    output.append(element.Id); dependency=[key]
+                    output.append(element.Id); dependency=[key]; roof_keys[i]=key
                 if plan.mode=='roof': continue
+                top_keys={}
                 for frame_index,frame in enumerate(plan.frames_by_patch[i]):
+                    top_keys[frame_index]=[]
                     for member in frame.members:
                         key='tr-'+uuid.uuid4().hex
                         element=self._beam(member,symbols[member.role],level)
@@ -232,9 +254,25 @@ class RevitWriter(object):
                         comp=Component(system,key,'M05',VERSION,operation,dependency,False,cfg); registry.add(comp)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                         output.append(element.Id); beam_checks.append((element,member))
+                        if member.role=='top': top_keys[frame_index].append(key)
+                if plan.secondary_by_patch:
+                    for entry in plan.secondary_by_patch[i]:
+                        member=entry.member; key='pu-'+uuid.uuid4().hex
+                        element=self._beam(member,symbols['purlin'],level)
+                        cfg=entry.to_dict(); cfg.update(patch=i,symbol_unique_id=symbols['purlin'].UniqueId)
+                        deps=top_keys[entry.left_frame]+top_keys[entry.right_frame]
+                        comp=Component(system,key,'M07',VERSION,operation,deps,False,cfg); registry.add(comp)
+                        self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+                        output.append(element.Id); beam_checks.append((element,member))
+            for panel in plan.panels:
+                key='env-'+uuid.uuid4().hex
+                element=self._clerestory(panel,panel_material_id,key)
+                comp=Component(system,key,'M13',VERSION,operation,[roof_keys[panel.lower_patch],roof_keys[panel.upper_patch]],False,panel.to_dict())
+                registry.add(comp); self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+                output.append(element.Id)
             self.doc.Regenerate()
             for e,m in beam_checks: self._verify_beam(e,m)
-            if len(output)!=plan.member_count+(0 if plan.mode=='frames_existing' else len(plan.patches)):
+            if len(output)!=plan.member_count+len(plan.panels)+(0 if plan.mode=='frames_existing' else len(plan.patches)):
                 raise RuntimeError('Created element count mismatch')
             if any(self.doc.GetElement(i) is None for i in output): raise RuntimeError('Created element missing before commit')
             storage=db.DataStorage.Create(self.doc)

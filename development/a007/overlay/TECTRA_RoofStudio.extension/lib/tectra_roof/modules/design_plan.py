@@ -6,6 +6,7 @@ import math
 from tectra_roof.contracts.geometry import finite, Point, ImmutableContract, difference
 from tectra_roof.modules.roof_design import RoofPatch, validate_patches, EPS, _point
 from tectra_roof.modules.frame_layout import frames
+from tectra_roof.modules.secondary_system import purlins, clerestory_panel
 
 MAX_OPERATION_MEMBERS=4000
 
@@ -69,9 +70,10 @@ def _canonical(patch):
                [rev[i:]+rev[:i] for i in range(len(rev))])
 
 class DesignPlan(ImmutableContract):
-    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count')
+    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings')
     def __init__(self,patches,mode,representation,thickness,clearance=0.15,supports=(),
-                 confirmed=False,angle=0.,spacing=5.,panels=6,minimum_bottom=0.,minimum_depth=.3,kind='Pratt'):
+                 confirmed=False,angle=0.,spacing=5.,panels=6,minimum_bottom=0.,minimum_depth=.3,kind='Pratt',
+                 purlin_spacing=None,purlin_rise=0.,clerestory_pairs=(),panel_thickness=.024,panel_clearance=.05):
         patches=validate_patches(patches)
         if mode not in ('roof','roof_and_frames','frames_existing'): raise ValueError('Unsupported generation mode')
         if representation not in ('geometric_solid','native_footprint'): raise ValueError('Unsupported roof representation')
@@ -88,7 +90,19 @@ class DesignPlan(ImmutableContract):
             frame_sets=tuple(frames(p,s,angle,spacing,panels,thickness,clearance,minimum_bottom,minimum_depth,kind)
                              for p,s in zip(patches,supports))
         else: supports=()
-        count=sum(len(f.members) for fs in frame_sets for f in fs)
+        secondary=()
+        if purlin_spacing is not None:
+            if mode=='roof': raise ValueError('Purlins require primary framing')
+            secondary=tuple(purlins(p,fs,purlin_spacing,purlin_rise,thickness,clearance) for p,fs in zip(patches,frame_sets))
+        if mode=='frames_existing' and clerestory_pairs: raise ValueError('Clerestory generation requires new roof patches')
+        closures=[]; seen_edges=set()
+        for pair in clerestory_pairs:
+            if len(pair)!=4: raise ValueError('Invalid clerestory edge pair')
+            edges={(pair[0],pair[1]),(pair[2],pair[3])}
+            if len(edges)!=2 or seen_edges.intersection(edges): raise ValueError('Duplicate clerestory edge')
+            closures.append(clerestory_panel(patches,pair,thickness,panel_thickness,panel_clearance))
+            seen_edges.update(edges)
+        count=sum(len(f.members) for fs in frame_sets for f in fs)+sum(len(ms) for ms in secondary)
         if count>MAX_OPERATION_MEMBERS: raise ValueError('Operation exceeds 4000 framing members; subdivide the work')
         keys=[]
         for p in patches:
@@ -100,8 +114,13 @@ class DesignPlan(ImmutableContract):
         self.thickness=thickness; self.clearance=clearance; self.frames_by_patch=frame_sets
         self.supports=supports; self.settings=(finite(angle),finite(spacing),panels,finite(minimum_bottom),finite(minimum_depth),kind)
         self.duplicate_keys=tuple(sorted(keys)); self.member_count=count
+        self.secondary_by_patch=secondary; self.panels=tuple(closures)
+        self.secondary_settings=(None if purlin_spacing is None else finite(purlin_spacing),finite(purlin_rise),finite(panel_thickness),finite(panel_clearance))
     def to_dict(self):
         return {'patches':[p.to_dict() for p in self.patches],'mode':self.mode,'representation':self.representation,
                 'vertical_thickness_m':self.thickness,'top_centerline_clearance_m':self.clearance,
                 'support_lines':[[[list(p.xyz()) for p in l] for l in s] for s in self.supports],
-                'layout':list(self.settings),'duplicate_keys':list(self.duplicate_keys)}
+                'layout':list(self.settings),'duplicate_keys':list(self.duplicate_keys),
+                'secondary_settings':list(self.secondary_settings),
+                'purlins':[[m.to_dict() for m in ms] for ms in self.secondary_by_patch],
+                'clerestory_panels':[p.to_dict() for p in self.panels]}
