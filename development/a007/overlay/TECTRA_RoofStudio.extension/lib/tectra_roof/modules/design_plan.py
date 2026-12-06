@@ -12,6 +12,7 @@ from tectra_roof.modules.supplemental import supplemental
 from tectra_roof.modules.roof_assembly import layers
 from tectra_roof.modules.column_layout import columns_at_bearings
 from tectra_roof.modules.connection_library import template_members
+from tectra_roof.modules.independent_beams import verify_distinct
 
 MAX_OPERATION_MEMBERS=4000
 
@@ -132,6 +133,7 @@ class DesignPlan(ImmutableContract):
         self.bracing_bays=tuple(tuple((k,tuple(b[k])) for k in sorted(b)) for b in bracing_bays)
         count=sum(len(ms) for ms in extra)+sum(len(f.members) for fs in frame_sets for f in fs)+sum(len(ms) for ms in secondary)
         if count>MAX_OPERATION_MEMBERS: raise ValueError('Operation exceeds 4000 framing members; subdivide the work')
+        verify_distinct([m for fs in frame_sets for f in fs for m in f.members]+[e.member for groups in (secondary,extra,self.columns_by_patch) for ms in groups for e in ms])
         keys=[]
         for p in patches:
             digest=hashlib.sha256(json.dumps(_canonical(p),separators=(',',':')).encode('ascii')).hexdigest()

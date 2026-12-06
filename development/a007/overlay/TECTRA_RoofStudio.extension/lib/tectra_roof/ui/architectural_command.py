@@ -16,6 +16,7 @@ from tectra_roof.modules.connection_library import TEMPLATES, template_members
 from tectra_roof.modules.supplemental import parse_bays
 from tectra_roof.modules.roof_assembly import parse_layer_rows, FUNCTIONS
 from tectra_roof.modules.system_lifecycle import schedule_csv
+from tectra_roof.modules.independent_beams import parse_beams, ROLES
 
 XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Roof and truss designer"
@@ -360,7 +361,7 @@ def launch(uiapp,local):
     doc=uidoc.Document
     if not doc.IsValidObject or doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable: raise ValueError('Writable Revit project required')
     guard=OperationGuard(local); guard.check()
-    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system']
+    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams']
     method=forms.SelectFromList.show(inputs,title='TECTRA | Roof input',button_name='Continue',multiselect=False)
     if not method: return None
     patch=None; existing=False; thickness=None; source_ref=None; source_id=None; owned=False
@@ -370,7 +371,53 @@ def launch(uiapp,local):
         return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
     writer=RevitWriter(doc,DB,context)
     try:
-        if method in inputs[6:]:
+        if method in inputs[9:]:
+            symbols=sorted(list(DB.FilteredElementCollector(doc).OfClass(DB.FamilySymbol).OfCategory(DB.BuiltInCategory.OST_StructuralFraming)),key=lambda e:_element_label(DB,e))
+            if not symbols: raise ValueError('Load a structural framing family type first')
+            labels=[('%d | '%(i+1))+_element_label(DB,e) for i,e in enumerate(symbols)]
+            label='Rows: role; start X,Y,Z; end X,Y,Z; type number; rotation degrees. Coordinates in metres.\\nRoles: '+', '.join(ROLES)+'\\nTypes:\\n'+'\\n'.join(labels)
+            prior=None; level=None; initial=''
+            if method==inputs[10]:
+                ref=uidoc.Selection.PickObject(ObjectType.Element,'Select an independent TECTRA beam')
+                prior=doc.GetElement(ref.ElementId)
+                storage,record,elements,observations,rows,refs=writer._system_audit(prior)
+                if record.get('plan',{}).get('mode')!='independent_beams': raise ValueError('Select an independent beam system')
+                if refs or any(x['status']!='verified' for x in rows): raise ValueError('Editing blocked by manual changes or dependent owned systems')
+                indices=dict((e.UniqueId,i+1) for i,e in enumerate(symbols))
+                initial='\\n'.join('%s; %s; %s; %d; %s'%(row['role'],','.join(str(v) for v in row['start']),','.join(str(v) for v in row['end']),indices[row['symbol_unique_id']],row['rotation_deg']) for row in record['plan']['beams'])
+            else:
+                levels=sorted(list(DB.FilteredElementCollector(doc).OfClass(DB.Level)),key=lambda e:e.ProjectElevation)
+                level_labels=[_element_label(DB,e) for e in levels]
+                choice=forms.SelectFromList.show(level_labels,title='Reference level',multiselect=False)
+                if not choice: return None
+                level=levels[level_labels.index(choice)]
+            # WPF multiline text input; type choices use actual project IDs.
+            from System.Windows.Markup import XamlReader
+            import clr
+            clr.AddReference('PresentationFramework'); clr.AddReference('PresentationCore')
+            window=XamlReader.Parse(r'<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Independent steel framing" Width="760" Height="610" WindowStartupLocation="CenterScreen"><DockPanel Margin="16"><TextBox x:Name="Hint" DockPanel.Dock="Top" IsReadOnly="True" Height="180" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/><Button x:Name="Accept" DockPanel.Dock="Bottom" Margin="4" Content="Validate framing inputs"/><TextBox x:Name="Rows" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/></DockPanel></Window>')
+            window.FindName('Hint').Text=label; window.FindName('Rows').Text=initial
+            state={'entries':None}
+            def validate(sender,event):
+                try:
+                    state['entries']=parse_beams(window.FindName('Rows').Text,[s.UniqueId for s in symbols])
+                    window.DialogResult=True
+                except ValueError as ex: forms.alert(str(ex),title='Invalid beam input')
+            window.FindName('Accept').Click+=validate; window.ShowDialog()
+            entries=state['entries']
+            if entries is None: return None
+            if not forms.alert('Apply %d explicitly defined native beams? No bearing, load or connection capacity is certified. Existing unrelated members are preserved.'%len(entries),title='Confirm independent framing',yes=True,no=True): return None
+            if not context(): raise RuntimeError('Active project changed')
+            guard.begin()
+            try:
+                result=writer.edit_independent_beams(prior,entries) if prior is not None else writer.generate_independent_beams(entries,level)
+            except BaseException:
+                try: guard.finish(safe_rollback_observed(writer.adapter))
+                except Exception: pass
+                raise
+            guard.finish(True)
+            return 'Updated %d owned beams in place.'%result if prior is not None else 'Created %d independent native framing elements.'%len(result)
+        if method in inputs[6:9]:
             ref=uidoc.Selection.PickObject(ObjectType.Element,'Select one TECTRA-owned generated component')
             element=doc.GetElement(ref.ElementId)
             rows,refs=writer.audit_schedule(element)

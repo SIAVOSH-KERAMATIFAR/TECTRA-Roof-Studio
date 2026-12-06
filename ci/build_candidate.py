@@ -129,6 +129,7 @@ def build(dest):
           {'id':'M03','status':'partial','depends':['M01'],'source':['modules/roof_design.py']},
           {'id':'M04','status':'partial','depends':['M02'],'source':['modules/frame_layout.py','modules/input_controls.py']},
           {'id':'M05','status':'partial','depends':['M04'],'source':['modules/frame_layout.py','modules/profile_rules.py','adapters/architectural_writer.py']},
+          {'id':'M06','status':'partial','source':['modules/independent_beams.py','adapters/architectural_writer.py']},
           {'id':'M07','status':'partial','depends':['M02','M05'],'source':['modules/secondary_system.py']},
           {'id':'M08','status':'partial','depends':['M05'],'source':['modules/supplemental.py','adapters/architectural_writer.py']},
           {'id':'M09','status':'partial','depends':['M05'],'source':['modules/supplemental.py']},

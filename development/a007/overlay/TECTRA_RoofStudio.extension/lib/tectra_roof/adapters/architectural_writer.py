@@ -15,6 +15,7 @@ from tectra_roof.modules.input_controls import require_overhang_ack
 from tectra_roof.modules.roof_assembly import layer_patch
 from tectra_roof.modules.system_lifecycle import fingerprint, validate_members, deletion_ids, section_box
 from tectra_roof.modules.connection_library import template_members
+from tectra_roof.modules.independent_beams import verify_distinct, collinear_overlap
 from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile
 from tectra_roof.modules.connection_joint import select_joint, verify_connected_ids, TEMPLATE_ID, TEMPLATE_VERSION
 from tectra_roof.core.transactions import execute
@@ -283,6 +284,81 @@ class RevitWriter(object):
             self._tag(view,{'schema':1,'kind':'documentation','source_system_id':sid,'documentation_key':key,
                             'scale':scale,'engineering_verified':False})
             return view.Id
+        return create_with_transaction(self.adapter,write)
+    def _check_existing_beams(self,entries,exclude=()):
+        db=self.db; exclude=set(exclude)
+        for e in db.FilteredElementCollector(self.doc).OfCategory(db.BuiltInCategory.OST_StructuralFraming).WhereElementIsNotElementType():
+            if e.UniqueId in exclude: continue
+            loc=e.Location
+            if not isinstance(loc,db.LocationCurve) or not isinstance(loc.Curve,db.Line): continue
+            from tectra_roof.modules.frame_layout import Member
+            m=Member('existing',from_xyz(loc.Curve.GetEndPoint(0)),from_xyz(loc.Curve.GetEndPoint(1)))
+            if any(collinear_overlap(m,b.member,VERIFY_M) for b in entries): raise ValueError('Requested beam overlaps an existing structural framing centerline')
+    def generate_independent_beams(self,entries,level):
+        self._authorize(); db=self.db
+        if not isinstance(level,db.Level) or not level.IsValidObject or not level.Document.Equals(self.doc): raise ValueError('Select an active project level')
+        verify_distinct([b.member for b in entries]); self._check_existing_beams(entries)
+        symbols={}
+        for entry in entries:
+            sym=self.doc.GetElement(entry.symbol_uid)
+            if not isinstance(sym,db.FamilySymbol) or not sym.IsValidObject or sym.Category is None or not sym.Category.Id.Equals(db.ElementId(db.BuiltInCategory.OST_StructuralFraming)):
+                raise ValueError('Independent beam family unavailable')
+            symbols[entry.symbol_uid]=sym
+        sid='beams-'+uuid.uuid4().hex; operation=uuid.uuid4().hex
+        registry=ProjectRegistry(sid); output=[]
+        def write():
+            self.schema=self._schema(True)
+            for sym in symbols.values():
+                if not sym.IsActive: sym.Activate()
+            self.doc.Regenerate()
+            for entry in entries:
+                e=self._beam(entry.member,symbols[entry.symbol_uid],level,entry.rotation)
+                key='beam-'+uuid.uuid4().hex
+                comp=Component(sid,key,'M06',VERSION,operation,[],False,entry.to_dict()); registry.add(comp)
+                self._tag(e,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+                output.append(e)
+            self.doc.Regenerate()
+            for e,entry in zip(output,entries):
+                self._verify_beam(e,entry.member,entry.rotation); self._physical_solids(e)
+            storage=self.DataStorage.Create(self.doc)
+            meta={'schema':1,'kind':'system','duplicate_keys':[],'plan':{'mode':'independent_beams','layout':[0.],'beams':[b.to_dict() for b in entries]},
+                  'source_unique_id':None,'source_ownership':None,'registry':json.loads(json.dumps(registry.to_dict())),
+                  'elements':[e.UniqueId for e in output],'element_fingerprints':dict((e.UniqueId,self._fingerprint(e)) for e in output)}
+            self._tag(storage,meta)
+            return tuple(e.Id for e in output)
+        return create_with_transaction(self.adapter,write)
+    def edit_independent_beams(self,element,entries):
+        # Keep actual native IDs and component IDs. Refuse any manual change,
+        # external owned dependency or count/type change; never delete/recreate.
+        storage,record,elements,observations,rows,refs=self._system_audit(element)
+        if record.get('plan',{}).get('mode')!='independent_beams': raise ValueError('This edit command requires an independent beam system')
+        ids=deletion_ids(record,observations,refs)
+        if len(ids)!=len(entries): raise ValueError('In-place editing requires the original member count')
+        verify_distinct([b.member for b in entries]); self._check_existing_beams(entries,ids)
+        db=self.db; registry=ProjectRegistry(record['registry']['system_id']); operation=uuid.uuid4().hex
+        for uid,entry in zip(ids,entries):
+            prior=Component.from_dict(observations[uid]['tag']['component'])
+            if prior.configuration.get('role')!=entry.member.role or prior.configuration.get('symbol_unique_id')!=entry.symbol_uid:
+                raise ValueError('In-place edit preserves existing member roles and family types')
+            if elements[uid].Pinned: raise ValueError('Pinned beam cannot be edited')
+            if not isinstance(elements[uid].Location,db.LocationCurve): raise ValueError('Native beam location unavailable')
+        def write():
+            self.schema=self._schema()
+            for uid,entry in zip(ids,entries):
+                e=elements[uid]; old=Component.from_dict(observations[uid]['tag']['component'])
+                e.Location.Curve=self._curve(entry.member.start,entry.member.end)
+                p=e.get_Parameter(db.BuiltInParameter.STRUCTURAL_BEND_DIR_ANGLE)
+                if p is None or (not same_rotation(p.AsDouble(),entry.rotation) and (p.IsReadOnly or not p.Set(math.radians(entry.rotation)))): raise ValueError('Beam rotation cannot be updated')
+                comp=Component(old.system_id,old.component_id,old.module_id,VERSION,operation,list(old.dependencies),False,entry.to_dict()); registry.add(comp)
+                self._tag(e,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+            self.doc.Regenerate()
+            for uid,entry in zip(ids,entries):
+                self._verify_beam(elements[uid],entry.member,entry.rotation); self._physical_solids(elements[uid])
+            record['registry']=json.loads(json.dumps(registry.to_dict()))
+            record['plan']['beams']=[entry.to_dict() for entry in entries]
+            record['element_fingerprints']=dict((uid,self._fingerprint(elements[uid])) for uid in ids)
+            self._tag(storage,record)
+            return len(ids)
         return create_with_transaction(self.adapter,write)
     def _check_duplicate(self,keys):
         schema=self._schema()
