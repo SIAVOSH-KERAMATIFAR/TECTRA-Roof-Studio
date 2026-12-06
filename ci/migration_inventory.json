@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "e6bdedaef2c477286030a99392c1f85c1f6cbe63",
+  "inventory_as_of_parent": "f13f6b066356ceec36bee08d73bb2f853585f1e1",
   "public_migration_complete": false,
   "imported": [
     {
@@ -369,6 +369,10 @@
     {
       "path": "tests/test_workflow.ps1",
       "git_blob_sha1": "85eeb332c1de44f7396f9936b09be0809e59038b"
+    },
+    {
+      "path": "tests/verify_release.py",
+      "git_blob_sha1": "edd6cd9038baca9ad3ac526a9ebacb8765504e5b"
     },
     {
       "path": "UPDATE.bat",
@@ -965,15 +969,9 @@
       "sha256": "927fdecf8a25019415bdfb719a0869c9047e51ed230062761108505ab6e7506e",
       "size": 6265,
       "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "tests/verify_release.py",
-      "sha256": "a293aa1fd384876f533b3c2419e6e5513b8726b63d904e471d4786227b5ed14c",
-      "size": 21337,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     }
   ],
   "external_location": "Original TECTRA_RoofStudio_01_RC04_C02.zip preserved in ChatGPT Library; verified archive SHA-256 above. Each member is TECTRA_RoofStudio/<path>. Private original archive not published to GitHub.",
   "unclassified_or_pending": 0,
-  "external_source_pending": 71
+  "external_source_pending": 70
 }
