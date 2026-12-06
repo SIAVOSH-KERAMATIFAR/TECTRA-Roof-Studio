@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "acb1e0419a0ce1aab235a76d01069d14dd31cccc",
+  "inventory_as_of_parent": "aee7e75c88ebaaea89f859335eaac2965c2e71a4",
   "public_migration_complete": false,
   "imported": [
     {
@@ -33,6 +33,10 @@
     {
       "path": "architecture/OWNERSHIP_MODEL.md",
       "git_blob_sha1": "0eecdc4ec7de3d1afae97ec1bb305c52c6d7db00"
+    },
+    {
+      "path": "documentation/CONNECTION_LIBRARY.md",
+      "git_blob_sha1": "9f957eb3551efaee221cd2f78b76bc01bdefe5b5"
     },
     {
       "path": "fixtures/rectangle_metres.json",
@@ -81,6 +85,10 @@
     {
       "path": "project/RC04_C02_CONTINUATION.md",
       "git_blob_sha1": "8add623900b40f11f634aae3b75adb104f11f032"
+    },
+    {
+      "path": "project/REQUIREMENTS_MATRIX.csv",
+      "git_blob_sha1": "b9ea7ffb55d619ae1e376289e013ff58c58af81f"
     },
     {
       "path": "project/ROADMAP.md",
@@ -447,12 +455,6 @@
       "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "documentation/CONNECTION_LIBRARY.md",
-      "sha256": "fb7e7376e4c48b767678e509a77779725154f93609496076752bbca247dc9864",
-      "size": 261,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
       "path": "documentation/DEVELOPER_GUIDE.md",
       "sha256": "14ae42c0d2e24f1cc0f752a70440694afc170027f166b23ded1b766f186969e2",
       "size": 3056,
@@ -582,12 +584,6 @@
       "path": "project/RC04_C01_CONTINUATION.md",
       "sha256": "40bcba5431bc78c899c851647d5df8464ca0054f00092ebe1f2521629f273e0f",
       "size": 4768,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "project/REQUIREMENTS_MATRIX.csv",
-      "sha256": "eb45b03724b8eb704c7d757a10c65e76d1201e9820bd824ca7e415a0c9f8cec4",
-      "size": 35300,
       "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
@@ -991,5 +987,5 @@
   ],
   "external_location": "Original TECTRA_RoofStudio_01_RC04_C02.zip preserved in ChatGPT Library; verified archive SHA-256 above. Each member is TECTRA_RoofStudio/<path>. Private original archive not published to GitHub.",
   "unclassified_or_pending": 0,
-  "external_source_pending": 79
+  "external_source_pending": 77
 }
