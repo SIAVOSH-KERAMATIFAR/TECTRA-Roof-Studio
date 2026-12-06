@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "authority": "A-008 development only",
+  "original_register": "TECTRA_RoofStudio/quality/ISSUE_REGISTER.json",
+  "issues": [
+    {
+      "id": "V1-00",
+      "title": "Original source and foundation continuity",
+      "status": "OPEN",
+      "remaining": "Master specification and 73 remaining reviewable original source/docs/tests are external; original foundation defects must be reconciled"
+    },
+    {
+      "id": "V1-01",
+      "title": "Installer and native host",
+      "status": "OPEN",
+      "remaining": "Positive actual production launcher and installed compatibility evidence; separate explicit approval; native Revit not available; ISS-028–037 and retention/recovery open"
+    },
+    {
+      "id": "V1-02",
+      "title": "Roof inputs and geometry",
+      "status": "OPEN",
+      "remaining": "Arbitrary supported boundaries, true selected curves, native roof-first acceptance"
+    },
+    {
+      "id": "V1-03",
+      "title": "Surface and true fillet engine",
+      "status": "OPEN",
+      "remaining": "True native curved/filleted and additional multi-plane geometry"
+    },
+    {
+      "id": "V1-04",
+      "title": "Structural layout",
+      "status": "OPEN",
+      "remaining": "Verified supports, actual bearing, explicit cantilevers, irregular spans"
+    },
+    {
+      "id": "V1-05",
+      "title": "Primary members and columns",
+      "status": "OPEN",
+      "remaining": "Independent primary/transfer beams, profiles, inclined and layered columns, shared support interfaces"
+    },
+    {
+      "id": "V1-06",
+      "title": "Secondary and perimeter",
+      "status": "OPEN",
+      "remaining": "Full perimeter, bracing profiles, support/interface checks, anti-sag"
+    },
+    {
+      "id": "V1-07",
+      "title": "Connection library",
+      "status": "OPEN",
+      "remaining": "Eight native subset paths, nine explicit unsupported, no fabrication/capacity; detailed plates/bolts/welds and verified references"
+    },
+    {
+      "id": "V1-08",
+      "title": "Envelope",
+      "status": "OPEN",
+      "remaining": "Continuous multilayer geometry only; standing seam details, gutters/drainage, movement joints, clips and full glazing"
+    },
+    {
+      "id": "V1-09",
+      "title": "Documentation",
+      "status": "OPEN",
+      "remaining": "Native section and CSV initial; plans, dimensions, tags, native schedules, detailed construction sheets"
+    },
+    {
+      "id": "V1-10",
+      "title": "Editing and regeneration",
+      "status": "OPEN",
+      "remaining": "Audit/fingerprint/deletion initial; safe editing, dependency regeneration, schema migration and recovery"
+    },
+    {
+      "id": "V1-11",
+      "title": "Final V1 integration",
+      "status": "OPEN",
+      "remaining": "Complete traceability, all tests and native Revit acceptance, independent release approval"
+    }
+  ]
+}

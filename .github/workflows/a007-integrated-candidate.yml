@@ -21,6 +21,8 @@ jobs:
         run: |
           $p=Join-Path $env:RUNNER_TEMP 'tectra-integrated-candidate'
           $z=Join-Path $env:RUNNER_TEMP 'TECTRA_RoofStudio_0.3.0_REVIEW_ONLY.zip'
+          python -B ci/verify_v1_traceability.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B ci/build_candidate.py $p --zip $z
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B ci/test_integrated_candidate.py $p

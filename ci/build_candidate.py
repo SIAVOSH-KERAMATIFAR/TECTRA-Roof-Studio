@@ -69,6 +69,8 @@ def build(dest):
     copy(ROOT/'ci/migration_inventory.json',dest/'project/ORIGINAL_MIGRATION_INVENTORY.json')
     copy(DEV/'authorization.json',dest/'project/A007_DEVELOPMENT_AUTHORIZATION.json')
     copy(ROOT/'development/a008/authorization.json',dest/'project/A008_DEVELOPMENT_AUTHORIZATION.json')
+    copy(ROOT/'development/a008/V1_ACCEPTANCE_MATRIX.json',dest/'project/V1_ACCEPTANCE_MATRIX.json')
+    copy(ROOT/'development/a008/V1_ISSUES.json',dest/'quality/V1_ISSUES.json')
     lib=ext/'lib/tectra_roof'
     patch(lib/'ui/application.py',"PRODUCT_VERSION='0.2.6'","PRODUCT_VERSION='0.3.0'")
     patch(lib/'ui/application.py',"Planned feature. No design generation is available in Phase 01.","Use Roof and Trusses on the ribbon for the limited architectural candidate. Remaining workspace functions are planned.")
