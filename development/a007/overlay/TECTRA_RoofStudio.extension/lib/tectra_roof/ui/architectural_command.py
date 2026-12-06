@@ -392,9 +392,9 @@ def launch(uiapp,local):
                 if not choice: return None
                 level=levels[level_labels.index(choice)]
             # WPF multiline text input; type choices use actual project IDs.
-            from System.Windows.Markup import XamlReader
             import clr
-            clr.AddReference('PresentationFramework'); clr.AddReference('PresentationCore')
+            clr.AddReference('PresentationFramework'); clr.AddReference('PresentationCore'); clr.AddReference('WindowsBase')
+            from System.Windows.Markup import XamlReader
             window=XamlReader.Parse(r'<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Independent steel framing" Width="760" Height="610" WindowStartupLocation="CenterScreen"><DockPanel Margin="16"><TextBox x:Name="Hint" DockPanel.Dock="Top" IsReadOnly="True" Height="180" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/><Button x:Name="Accept" DockPanel.Dock="Bottom" Margin="4" Content="Validate framing inputs"/><TextBox x:Name="Rows" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/></DockPanel></Window>')
             window.FindName('Hint').Text=label; window.FindName('Rows').Text=initial
             state={'entries':None}

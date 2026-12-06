@@ -18,7 +18,7 @@ def collinear_overlap(a,b,tolerance=EPS):
     unit=u.normalized()
     def projection(point):
         d=difference(point,a.start); along=_dot(d,unit)
-        off=math.sqrt(max(0.,_dot(d,d)-along*along))
+        off=math.sqrt((d.x-along*unit.x)**2+(d.y-along*unit.y)**2+(d.z-along*unit.z)**2)
         return along,off
     x,dx=projection(b.start); y,dy=projection(b.end)
     if max(dx,dy)>tolerance: return False

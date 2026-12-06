@@ -16,7 +16,7 @@ from tectra_roof.modules.roof_assembly import layer_patch
 from tectra_roof.modules.system_lifecycle import fingerprint, validate_members, deletion_ids, section_box
 from tectra_roof.modules.connection_library import template_members
 from tectra_roof.modules.independent_beams import verify_distinct, collinear_overlap
-from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile
+from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile, verify_face_contact, verify_no_interpenetration
 from tectra_roof.modules.connection_joint import select_joint, verify_connected_ids, TEMPLATE_ID, TEMPLATE_VERSION
 from tectra_roof.core.transactions import execute
 from tectra_roof.adapters.revit import RevitAdapter
@@ -538,6 +538,14 @@ class RevitWriter(object):
         walk(element.get_Geometry(options),0)
         if not result: raise ValueError('No positive-volume native solids in selected roof or framing family')
         return result
+    def _verify_contact(self,a,b):
+        db=self.db
+        def metrics(s): return s.Volume*(0.3048**3),s.SurfaceArea*(0.3048**2)
+        def union(a,b):
+            s=db.BooleanOperationsUtils.ExecuteBooleanOperation(a,b,db.BooleanOperationsType.Union)
+            if s is None: raise RuntimeError('Native contact union unavailable')
+            return metrics(s)
+        return verify_face_contact(self._physical_solids(a),self._physical_solids(b),self._intersection_volume,union,metrics)
     def _intersection_volume(self,a,b):
         db=self.db
         result=db.BooleanOperationsUtils.ExecuteBooleanOperation(a,b,db.BooleanOperationsType.Intersect)
@@ -655,10 +663,21 @@ class RevitWriter(object):
                 output.append(element.Id)
             self.doc.Regenerate()
             connection_evidence=None
+            # X bracing may have crossing centerlines. Native solids must not
+            # interpenetrate away from intentionally shared joint endpoints.
+            braces=[(e,m) for e,m,i in beam_checks if m.role in ('roof_brace','vertical_brace','bottom_brace')]
+            brace_solids=dict((str(e.Id),self._physical_solids(e)) for e,m in braces)
+            for i,(e,m) in enumerate(braces):
+                for f,n in braces[:i]:
+                    if any(difference(a,b).magnitude()<=VERIFY_M for a in (m.start,m.end) for b in (n.start,n.end)): continue
+                    verify_no_interpenetration(brace_solids[str(e.Id)],brace_solids[str(f.Id)],self._intersection_volume)
             if plan.connection_joint is not None:
                 pi,fi,ni=plan.connection_joint
                 joint=template_members(plan,plan.connection_joint,plan.connection_template)
                 connected=[primary_members[pi,fi,m] if group=='primary' else auxiliary_members[pi,group,m] for group,m in joint['members']]
+                contact=None
+                if joint['requires_native_contact']:
+                    contact=self._verify_contact(connected[0][0],connected[1][0])
                 native_ids=self.List[db.ElementId]()
                 for element,key in connected: native_ids.Add(element.Id)
                 handler=db.Structure.StructuralConnectionHandler.Create(self.doc,native_ids,connection_type.Id)
@@ -670,7 +689,7 @@ class RevitWriter(object):
                 connection_evidence={'template':joint['template'],'template_version':joint['version'],'selection':list(plan.connection_joint),
                                      'point_m':joint['point'],'connected_element_unique_ids':[e.UniqueId for e,k in connected],
                                      'type_unique_id':connection_type.UniqueId,'native_detailed':True,
-                                     'subelements':len(list(handler.GetSubelements())),'engineering_verified':False}
+                                     'subelements':len(list(handler.GetSubelements())),'pre_connection_contact':contact,'purlin_rise_m':joint['purlin_rise_m'],'engineering_verified':False}
                 comp=Component(system,key,'M11',VERSION,operation,[k for e,k in connected],False,connection_evidence); registry.add(comp)
                 self._tag(handler,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                 output.append(handler.Id)
