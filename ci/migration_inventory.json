@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "2441e80aac281c4a2af30aee7d23ad1f4863bb5d",
+  "inventory_as_of_parent": "e6bdedaef2c477286030a99392c1f85c1f6cbe63",
   "public_migration_complete": false,
   "imported": [
     {
@@ -317,6 +317,14 @@
     {
       "path": "TECTRA_RoofStudio.extension/tectra-install.json",
       "git_blob_sha1": "a8ea276d08c0d8897bc6b8e9c9cec8cd09888e7a"
+    },
+    {
+      "path": "tests/test_checkpoint02.py",
+      "git_blob_sha1": "e973d51599b0d542532e9797e09b5d43ba612994"
+    },
+    {
+      "path": "tests/test_checkpoint03.py",
+      "git_blob_sha1": "a414bd676fa96ce073e6ff90e1c69f56a66d55ca"
     },
     {
       "path": "tests/test_core.py",
@@ -935,18 +943,6 @@
       "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "tests/test_checkpoint02.py",
-      "sha256": "eb8767b8cc0c5840f546cdf4004d14b00dce8f4ca3b902b71d37df29961bea1a",
-      "size": 14589,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "tests/test_checkpoint03.py",
-      "sha256": "f61591097a08b7bfd7d57540db011ee04b21e2f16bb13996a658f327abb25911",
-      "size": 18812,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
       "path": "tests/test_phase01_c02.py",
       "sha256": "6a53fa42341ee35946d23839d2208aa5e9d5c19ee5ce6ba7695230108a6f3d62",
       "size": 7758,
@@ -979,5 +975,5 @@
   ],
   "external_location": "Original TECTRA_RoofStudio_01_RC04_C02.zip preserved in ChatGPT Library; verified archive SHA-256 above. Each member is TECTRA_RoofStudio/<path>. Private original archive not published to GitHub.",
   "unclassified_or_pending": 0,
-  "external_source_pending": 73
+  "external_source_pending": 71
 }
