@@ -50,6 +50,8 @@ jobs:
           $null=Test-PackageIntegrity $test
           Assert-LiveReleaseReadiness $test
           Write-Host 'PASS synthetic approved package through actual production readiness gate'
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ci/test_authorized_workflow.ps1 -Package $test -ReviewPackage (Join-Path $env:RUNNER_TEMP 'tectra-integrated-candidate')
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
           Remove-Item -LiteralPath $test -Recurse -Force
       - name: Native fixture and isolated deployment verification on exact candidate bytes
         shell: powershell

@@ -1,9 +1,12 @@
-# RC04 C02 migration status — 2026-12-05
+# Original migration status — A-008, 2026-12-06
 
-**Development authorized by A-007; no installation or merge approval.** Original archive SHA-256 verified, 195/195 original manifest entries verified; full archived offline regression 213 passed, 4 skipped, 0 failed.
+Development for all phases 00–11 is authorized. Installation, final release and main merge are not authorized.
 
-83/196 original files imported exactly. All remaining 113 individually classified with archive member paths and SHA-256 digests in ci/migration_inventory.json: 34 historical records and 79 original source/document records pending import. Zero unclassified. Complete public migration is not claimed.
-
-Integrated 0.3.0 review-only distribution combines the original payload, installer corrections and architectural overlay. First integrated run [47574871037](https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/actions/runs/47574871037) passed 78 offline tests, 45 original Windows fixtures and four additional identity checks. Artifact 15956406297: 109 listed package hashes verified again after download; inner ZIP SHA-256 f2d3e1349853bd30ac2d3f243630b988a52932a4532a4cf4488131d53119d0bd. First run used PR merge commit aa9e5f052902a11cd712099962667fcb4113df00 with exactly the same tree as acb1e0419a0ce1aab235a76d01069d14dd31cccc; later builds explicitly pin source head.
-
-61 architectural tests passed at 79d7ca65f47b46876f8f52470ab27c95f9d60236, run 47575989802. Full historical runtime cross-regression on first integrated artifact found two diagnostic/bootstrap contract mismatches and one intentional fifth ribbon command mismatch. Corrections and updated candidate-specific contract tests follow in this checkpoint; latest CI evidence must be verified independently. Native Revit execution, independent controlled-install approval, full original migration, structural design and remaining roadmap features are open.
+- Verified original archive SHA-256 `9e45fbd5fd112a2e6d7228d628183527c9f5bc87b663df3cea46d5df33fbb29e`; 195/195 original manifest entries verified; full archived offline regression 213 passed, 4 skipped, 0 failed.
+- 89/196 original files imported byte-for-byte, 107 classified external records: 34 historical/private evidence and 73 remaining reviewable original source/document/test records. Zero unclassified. Complete public migration is not claimed.
+- Restored original 119-requirement matrix and connection library documentation plus four historical regression files. Master specification was read from verified archive but its exact repository restoration remains open.
+- New traceability gate covers all 119 identities; status remains 76 partial/historical, 43 open, none approved for V1.
+- [Run 47666935005](https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/actions/runs/47666935005) at aee7e75c88ebaaea89f859335eaac2965c2e71a4: 98 integrated offline tests, 6 synthetic authorization cases, 45 original Windows fixtures, 4 identity checks passed. Artifact 15994788864, review-only ZIP SHA-256 `9b10e3302558374790aae9d7163592f84ccee52c042ba99bff9ccd64113c9f70`. Not the latest feature head.
+- [Run 47669245036](https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/actions/runs/47669245036): 81 architectural offline tests passed at 99f4c6040bee71b453357c4a80376eaa0f65a14e.
+- The current exact-head workflow includes three restored historical runtime/source test modules and a private-root production workflow test requiring synthetic authorization, complete native preflight and real installed compatibility evidence. Test success must be established from the exact-head CI result; no synthetic approved artifact is published.
+- See `development/a008/V1_ACCEPTANCE_MATRIX.json` and `development/a008/V1_ISSUES.json`. Native Revit acceptance, all remaining original requirements, independent structural verification and release approval are open.

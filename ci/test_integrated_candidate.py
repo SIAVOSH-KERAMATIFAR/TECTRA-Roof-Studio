@@ -10,8 +10,22 @@ sys.path.insert(0,str(root/'TECTRA_RoofStudio.extension/lib'))
 # Historical core and UI contracts are unchanged except explicitly disclosed version.
 # The separate native fixture job executes PowerShell tests without skipping.
 suite=unittest.TestSuite()
-for pattern in ('test_core.py','test_phase01.py'):
-    suite.addTests(unittest.defaultTestLoader.discover(str(root/'tests'),pattern=pattern))
+# Restored historical behavioral/source contracts run against integrated bytes.
+# Two native wrappers are executed explicitly by the Windows fixture workflow,
+# not counted as offline tests; no other historical test is omitted here.
+sys.path.insert(0,str(root/'tests'))
+native_wrappers={
+    'test_phase01_rc04.RC04Contracts.test_native_process_runner',
+    'test_phase01_rc04_c02.NativeIntegrationContracts.test_actual_native_gate'}
+def flatten(tests):
+    for test in tests:
+        if isinstance(test,unittest.TestSuite):
+            for child in flatten(test): yield child
+        else: yield test
+for module in ('test_core','test_phase01','test_phase01_rc01','test_phase01_rc04','test_phase01_rc04_c02'):
+    for test in flatten(unittest.defaultTestLoader.loadTestsFromModule(__import__(module))):
+        if test.id() not in native_wrappers: suite.addTest(test)
+        else: print('Native wrapper executed by separate Windows suite:',test.id())
 suite.addTests(unittest.defaultTestLoader.discover(str(root/'tests/a007'),pattern='test_*.py'))
 class IntegratedContracts(unittest.TestCase):
     def test_five_ribbon_commands_and_bootstrap(self):
