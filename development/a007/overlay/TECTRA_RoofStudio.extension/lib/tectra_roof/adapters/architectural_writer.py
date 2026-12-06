@@ -13,6 +13,7 @@ from tectra_roof.modules.roof_design import RoofPatch
 from tectra_roof.modules.owned_roof import geometry_digest, validate_owned_roof
 from tectra_roof.modules.input_controls import require_overhang_ack
 from tectra_roof.modules.roof_assembly import layer_patch
+from tectra_roof.modules.system_lifecycle import fingerprint, validate_members, deletion_ids, section_box
 from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile
 from tectra_roof.modules.connection_joint import select_joint, verify_connected_ids, TEMPLATE_ID, TEMPLATE_VERSION
 from tectra_roof.core.transactions import execute
@@ -144,6 +145,144 @@ class RevitWriter(object):
             if row is not None: systems.append(row)
         return validate_owned_roof(element.UniqueId,element.ApplicationId,element.ApplicationDataId,
                                    self._read(element,schema),systems,self._geometry_digest(element))
+    def _fingerprint(self,element):
+        # Actual instance geometry and readable parameters, not just stored centerlines.
+        # Tessellation/parameter instability may cause conservative refusal; never
+        # substitute a metadata-only pass. No raw parameter values exported.
+        db=self.db; options=db.Options(); options.DetailLevel=db.ViewDetailLevel.Fine
+        faces=[]
+        def walk(geometry,depth):
+            if geometry is None or depth>8: raise ValueError('Geometry unavailable')
+            for g in geometry:
+                if isinstance(g,db.GeometryInstance): walk(g.GetInstanceGeometry(),depth+1)
+                elif isinstance(g,db.Solid) and g.Volume>1e-12:
+                    for face in g.Faces:
+                        mesh=face.Triangulate()
+                        if mesh is None or mesh.NumTriangles<1: raise ValueError('Face triangulation unavailable')
+                        triangles=[]
+                        for i in range(mesh.NumTriangles):
+                            tri=mesh.get_Triangle(i)
+                            triangles.append(sorted(tuple(int(round(v*1000000.)) for v in from_xyz(tri.get_Vertex(j)).xyz()) for j in range(3)))
+                        faces.append((str(face.MaterialElementId),sorted(triangles)))
+                elif isinstance(g,db.Mesh): raise ValueError('Mesh-only geometry cannot be verified')
+        walk(element.get_Geometry(options),0)
+        if not faces: raise ValueError('No verified physical geometry')
+        parameters=[]
+        for parameter in element.GetOrderedParameters():
+            if parameter.IsReadOnly or not parameter.HasValue: continue
+            storage=parameter.StorageType
+            if storage==db.StorageType.Double: value=round(parameter.AsDouble(),9)
+            elif storage==db.StorageType.Integer: value=parameter.AsInteger()
+            elif storage==db.StorageType.String: value=parameter.AsString()
+            elif storage==db.StorageType.ElementId: value=str(parameter.AsElementId())
+            else: continue
+            parameters.append((str(parameter.Id),str(storage),value))
+        return fingerprint({'type':str(element.GetTypeId()),'pinned':bool(element.Pinned),'faces':sorted(faces),'parameters':sorted(parameters,key=lambda x:(x[0],x[1]))})
+    def _try_fingerprint(self,element):
+        try: return self._fingerprint(element)
+        except Exception: return None
+    def _system_audit(self,element):
+        self._authorize()
+        schema=self._schema()
+        if schema is None: raise ValueError('No TECTRA ownership records')
+        tag=self._read(element,schema)
+        if not tag or tag.get('kind')!='component': raise ValueError('Select an owned generated component')
+        comp=Component.from_dict(tag['component']); sid=comp.system_id
+        records=[]
+        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.db.DataStorage):
+            row=self._read(e,schema)
+            if row is not None: records.append((e,row))
+        matches=[(e,row) for e,row in records if row.get('kind')=='system' and row.get('registry',{}).get('system_id')==sid]
+        if len(matches)!=1: raise ValueError('Missing or ambiguous system registry')
+        storage,record=matches[0]
+        if element.UniqueId not in record['elements']: raise ValueError('Selected element is a copied or foreign tag')
+        elements={}; observations={}
+        for uid in record['elements']:
+            e=self.doc.GetElement(uid)
+            if e is None or not e.IsValidObject: raise ValueError('Owned element missing')
+            data=self._read(e,schema)
+            if not isinstance(data,dict): raise ValueError('Ownership tag missing')
+            observations[uid]={'tag':data,'fingerprint':self._try_fingerprint(e)}
+            elements[uid]=e
+        # Detect copied/extra tagged components without treating them as ours.
+        tagged=self.db.FilteredElementCollector(self.doc).WherePasses(self.db.ExtensibleStorageFilter(self.guid)).WhereElementIsNotElementType()
+        refs=[]
+        for e in tagged:
+            data=self._read(e,schema)
+            if not data: continue
+            if data.get('kind')=='component' and data.get('component',{}).get('system_id')==sid and e.UniqueId not in elements:
+                raise ValueError('Extra or copied ownership tag detected')
+            if data.get('kind')=='documentation' and data.get('source_system_id')==sid: refs.append(e.UniqueId)
+        for e,row in records:
+            if e.Id.Equals(storage.Id): continue
+            if row.get('source_unique_id') in elements or (row.get('source_ownership') or {}).get('system_id')==sid: refs.append(e.UniqueId)
+        rows=validate_members(record,observations)
+        return storage,record,elements,observations,rows,refs
+    def audit_schedule(self,element):
+        storage,record,elements,observations,rows,refs=self._system_audit(element)
+        result=[]
+        for row in rows:
+            e=elements[row['uid']]
+            c=Component.from_dict(observations[row['uid']]['tag']['component'])
+            typ=self.doc.GetElement(e.GetTypeId())
+            length=''
+            if isinstance(e.Location,self.db.LocationCurve):
+                length='%.6f'%feet_to_metres(e.Location.Curve.Length)
+            result.append({'system':c.system_id,'component':c.component_id,'module':c.module_id,
+                           'role':c.configuration.get('role',''),'actual_type':typ.Name if typ is not None else '',
+                           'location_length_m':length,'audit_status':row['status']})
+        return result,len(refs)
+    def delete_system(self,element):
+        storage,record,elements,observations,rows,refs=self._system_audit(element)
+        ids=deletion_ids(record,observations,refs)
+        expected=set(str(elements[uid].Id) for uid in ids); expected.add(str(storage.Id))
+        native=self.List[self.db.ElementId]()
+        for uid in ids: native.Add(elements[uid].Id)
+        native.Add(storage.Id)
+        def write():
+            deleted=set(str(i) for i in self.doc.Delete(native))
+            # Revit may delete hosting, sketches, tags or external dependents.
+            # Refuse the entire transaction if anything unexpected is included.
+            if deleted!=expected: raise ValueError('Deletion would affect other or unexpected elements; rolled back')
+            if any(self.doc.GetElement(uid) is not None for uid in ids): raise RuntimeError('Owned element deletion incomplete')
+            return len(ids)
+        return create_with_transaction(self.adapter,write)
+    def create_system_section(self,element,scale):
+        if scale not in (50,20,10,5): raise ValueError('Supported drawing scales are 1:50, 1:20, 1:10 and 1:5')
+        storage,record,elements,observations,rows,refs=self._system_audit(element)
+        if any(row['status']!='verified' for row in rows): raise ValueError('Section requires verified current system geometry')
+        db=self.db; points=[]
+        for e in elements.values():
+            box=e.get_BoundingBox(None)
+            if box is None: raise ValueError('Actual component bounds unavailable')
+            points.extend(from_xyz(box.Transform.OfPoint(db.XYZ(x,y,z))).xyz()
+                          for x in (box.Min.X,box.Max.X) for y in (box.Min.Y,box.Max.Y) for z in (box.Min.Z,box.Max.Z))
+        angle=record['plan']['layout'][0]
+        origin,basis,lo,hi=section_box(points,angle)
+        sid=record['registry']['system_id']; key='section:'+sid+':'+str(scale)
+        schema=self._schema()
+        for v in db.FilteredElementCollector(self.doc).OfClass(db.ViewSection):
+            tag=self._read(v,schema)
+            if tag and tag.get('documentation_key')==key: raise ValueError('This system section already exists at the requested scale')
+        types=[t for t in db.FilteredElementCollector(self.doc).OfClass(db.ViewFamilyType) if t.ViewFamily==db.ViewFamily.Section]
+        if not types: raise ValueError('No loaded Section view family type')
+        transform=db.Transform.Identity
+        transform.Origin=self.xyz(Point(*origin))
+        transform.BasisX=db.XYZ(*basis[0]); transform.BasisY=db.XYZ(*basis[1]); transform.BasisZ=db.XYZ(*basis[2])
+        box=db.BoundingBoxXYZ(); box.Transform=transform
+        box.Min=self.xyz(Point(*lo)); box.Max=self.xyz(Point(*hi))
+        box.Enabled=True
+        def write():
+            self.schema=schema
+            view=db.ViewSection.CreateSection(self.doc,types[0].Id,box)
+            if view is None: raise RuntimeError('Native section creation failed')
+            view.Scale=scale
+            view.Name='TECTRA '+sid[-8:]+' SECTION 1-'+str(scale)+' (UNVERIFIED DESIGN)'
+            if view.Scale!=scale: raise RuntimeError('Native view scale readback failed')
+            self._tag(view,{'schema':1,'kind':'documentation','source_system_id':sid,'documentation_key':key,
+                            'scale':scale,'engineering_verified':False})
+            return view.Id
+        return create_with_transaction(self.adapter,write)
     def _check_duplicate(self,keys):
         schema=self._schema()
         if schema is None: return
@@ -426,7 +565,8 @@ class RevitWriter(object):
             storage=db.DataStorage.Create(self.doc)
             meta={'schema':1,'kind':'system','duplicate_keys':list(plan.duplicate_keys),'plan':plan.to_dict(),
                   'source_unique_id':source_id,'source_ownership':source_ownership,'physical_profile_verification':physical,'native_connection_evidence':connection_evidence,'registry':json.loads(json.dumps(registry.to_dict())),
-                  'elements':[self.doc.GetElement(i).UniqueId for i in output]}
+                  'elements':[self.doc.GetElement(i).UniqueId for i in output],
+                  'element_fingerprints':dict((self.doc.GetElement(i).UniqueId,self._try_fingerprint(self.doc.GetElement(i))) for i in output)}
             self._tag(storage,meta)
             return tuple(output)
         ids=create_with_transaction(self.adapter,write)

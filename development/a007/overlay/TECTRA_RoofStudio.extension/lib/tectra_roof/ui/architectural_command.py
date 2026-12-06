@@ -14,6 +14,7 @@ from tectra_roof.modules.input_controls import apply_elevations, layout_metrics,
 from tectra_roof.modules.connection_joint import joint_catalog, select_joint
 from tectra_roof.modules.supplemental import parse_bays
 from tectra_roof.modules.roof_assembly import parse_layer_rows, FUNCTIONS
+from tectra_roof.modules.system_lifecycle import schedule_csv
 
 XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Roof and truss designer"
@@ -347,7 +348,7 @@ def launch(uiapp,local):
     doc=uidoc.Document
     if not doc.IsValidObject or doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable: raise ValueError('Writable Revit project required')
     guard=OperationGuard(local); guard.check()
-    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof']
+    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system']
     method=forms.SelectFromList.show(inputs,title='TECTRA | Roof input',button_name='Continue',multiselect=False)
     if not method: return None
     patch=None; existing=False; thickness=None; source_ref=None; source_id=None; owned=False
@@ -357,6 +358,42 @@ def launch(uiapp,local):
         return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
     writer=RevitWriter(doc,DB,context)
     try:
+        if method in inputs[6:]:
+            ref=uidoc.Selection.PickObject(ObjectType.Element,'Select one TECTRA-owned generated component')
+            element=doc.GetElement(ref.ElementId)
+            rows,refs=writer.audit_schedule(element)
+            msg='%d owned elements; %d verified, %d changed or unverified; %d external owned dependencies.'%(len(rows),sum(r['audit_status']=='verified' for r in rows),sum(r['audit_status']!='verified' for r in rows),refs)
+            if method==inputs[6]:
+                if not forms.alert(msg+' Export actual element type and location-length schedule as CSV?',title='TECTRA | System audit',yes=True,no=True): return msg
+                path=forms.save_file(file_ext='csv',default_name='TECTRA-owned-system.csv')
+                if not path: return None
+                if os.path.exists(path): raise ValueError('Choose a new CSV filename; existing files are not overwritten')
+                import io
+                # Exclusive creation; no implicit overwrite or model changes.
+                fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL)
+                try:
+                    with io.open(fd,'w',encoding='utf-8-sig',closefd=True) as f: f.write(schedule_csv(rows))
+                except BaseException:
+                    try: os.remove(path)
+                    except OSError: pass
+                    raise
+                return msg+' Actual schedule exported.'
+            if method==inputs[7]:
+                choice=forms.SelectFromList.show(['1:50','1:20','1:10','1:5'],title='TECTRA | Overall native section',multiselect=False)
+                if not choice: return None
+                if not forms.alert(msg+' Create an overall native section? Not a construction-approved drawing.',title='Confirm section',yes=True,no=True): return None
+                operation=lambda:writer.create_system_section(element,int(choice.split(':')[1]))
+            else:
+                if not forms.alert(msg+' Delete this exact verified system only? Any unexpected dependent deletion rolls back.',title='Confirm owned system deletion',yes=True,no=True): return None
+                operation=lambda:writer.delete_system(element)
+            guard.begin()
+            try: result=operation()
+            except BaseException:
+                try: guard.finish(safe_rollback_observed(writer.adapter))
+                except Exception: pass
+                raise
+            guard.finish(True)
+            return 'Native section created (scale and ownership checked).' if method==inputs[7] else 'Deleted %d verified owned elements.'%result
         if method==inputs[1]:
             points=[]
             while len(points)<256:
