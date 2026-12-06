@@ -1,0 +1,209 @@
+[
+  {
+    "id": "M01",
+    "name": "Roof Boundary Geometry",
+    "phase": "02",
+    "version": "0.0.0",
+    "dependencies": [],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M02",
+    "name": "Roof Surface Designer",
+    "phase": "03",
+    "version": "0.0.0",
+    "dependencies": [
+      "M01",
+      "M03"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M03",
+    "name": "Fillet and Curved Boundary Engine",
+    "phase": "03",
+    "version": "0.0.0",
+    "dependencies": [
+      "M01"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M04",
+    "name": "Structural Layout",
+    "phase": "04",
+    "version": "0.0.0",
+    "dependencies": [
+      "M02"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M05",
+    "name": "Truss Designer",
+    "phase": "05",
+    "version": "0.0.0",
+    "dependencies": [
+      "M04"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M06",
+    "name": "Primary Beam Designer",
+    "phase": "05",
+    "version": "0.0.0",
+    "dependencies": [
+      "M04"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M07",
+    "name": "Secondary Beam and Purlin Designer",
+    "phase": "06",
+    "version": "0.0.0",
+    "dependencies": [
+      "M02",
+      "M05",
+      "M06"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M08",
+    "name": "Bracing and Stability Layout",
+    "phase": "06",
+    "version": "0.0.0",
+    "dependencies": [
+      "M05",
+      "M06",
+      "M10"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M09",
+    "name": "Perimeter Beam Designer",
+    "phase": "06",
+    "version": "0.0.0",
+    "dependencies": [
+      "M02",
+      "M04"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M10",
+    "name": "Column Designer",
+    "phase": "05",
+    "version": "0.0.0",
+    "dependencies": [
+      "M04"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M11",
+    "name": "Connection Designer",
+    "phase": "07",
+    "version": "0.0.0",
+    "dependencies": [
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M12",
+    "name": "Roof Assembly Designer",
+    "phase": "08",
+    "version": "0.0.0",
+    "dependencies": [
+      "M02",
+      "M07"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M13",
+    "name": "Clerestory Designer",
+    "phase": "08",
+    "version": "0.0.0",
+    "dependencies": [
+      "M02",
+      "M12"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M14",
+    "name": "Construction Detail Library",
+    "phase": "09",
+    "version": "0.0.0",
+    "dependencies": [
+      "M11",
+      "M12",
+      "M13"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M15",
+    "name": "Documentation and Schedules",
+    "phase": "09",
+    "version": "0.0.0",
+    "dependencies": [
+      "M14"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M16",
+    "name": "Editing and Regeneration",
+    "phase": "10",
+    "version": "0.0.0",
+    "dependencies": [
+      "M15"
+    ],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M17",
+    "name": "Project Diagnostics",
+    "phase": "01",
+    "version": "0.0.0",
+    "dependencies": [],
+    "min_core": "0.1.0",
+    "status": "planned"
+  },
+  {
+    "id": "M18",
+    "name": "Future Extension Modules",
+    "phase": "12",
+    "version": "0.0.0",
+    "dependencies": [],
+    "min_core": "0.1.0",
+    "status": "planned"
+  }
+]

@@ -1,0 +1,6 @@
+title: Open Roof Studio
+tooltip: Open read-only TECTRA dashboard
+
+engine:
+  clean: true
+  persistent: false

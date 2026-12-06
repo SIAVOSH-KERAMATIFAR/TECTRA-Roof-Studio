@@ -1,0 +1,6 @@
+title: Roof and Trusses
+tooltip: Validate, preview and create architectural roof surfaces and native framing
+
+engine:
+  clean: true
+  persistent: false

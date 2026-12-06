@@ -1,0 +1,17 @@
+name: A007 architectural development tests
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry-and-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -B ci/verify_migration.py --allow-incomplete
+      - run: python -B ci/test_architectural_slice.py

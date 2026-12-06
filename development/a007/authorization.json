@@ -1,0 +1,22 @@
+{
+  "amendment": "A-007",
+  "authority": "independent_management",
+  "source": "https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/pull/1#issuecomment-7439728222",
+  "baseline": "a31524f24a3570b306928b756a839072b0ba2d2b",
+  "development_phases": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "release_approved": false,
+  "installation_authorized": false,
+  "main_merge_authorized": false,
+  "scope": "Continuous isolated development, no phase-entry approval required; original technical requirements and independent release QA retained."
+}

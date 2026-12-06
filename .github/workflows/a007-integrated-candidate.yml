@@ -1,0 +1,83 @@
+name: A007 integrated 0.3.0 review candidate
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Build exact review package and execute offline regressions
+        env:
+          EXPECTED_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: powershell
+        run: |
+          $p=Join-Path $env:RUNNER_TEMP 'tectra-integrated-candidate'
+          $z=Join-Path $env:RUNNER_TEMP 'TECTRA_RoofStudio_0.3.0_REVIEW_ONLY.zip'
+          python -B ci/verify_v1_traceability.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B ci/build_candidate.py $p --zip $z
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B ci/test_integrated_candidate.py $p
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Production integrity gate and unauthorized live deployment refusal
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) {throw 'Windows PowerShell 5.1 required'}
+          $p=Join-Path $env:RUNNER_TEMP 'tectra-integrated-candidate'
+          . (Join-Path $p 'installer/Deploy.ps1') -LibraryOnly
+          $verified=Test-PackageIntegrity $p
+          if ($verified.version -cne '0.3.0') {throw 'Wrong candidate version'}
+          $blocked=$false
+          try { Assert-LiveReleaseReadiness $p } catch { $blocked=$true; Write-Host $_.Exception.Message }
+          if (!$blocked) {throw 'Unapproved candidate passed readiness'}
+          Write-Host 'PASS actual full candidate production inventory and release refusal'
+      - name: Test controlled packaging with synthetic authorization only
+        shell: powershell
+        run: |
+          $review=Join-Path $env:RUNNER_TEMP 'TECTRA_RoofStudio_0.3.0_REVIEW_ONLY.zip'
+          $test=Join-Path $env:RUNNER_TEMP 'tectra-synthetic-controlled'
+          python -B ci/test_controlled_candidate.py $review $test
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          . (Join-Path $test 'installer/Deploy.ps1') -LibraryOnly
+          $null=Test-PackageIntegrity $test
+          Assert-LiveReleaseReadiness $test
+          Write-Host 'PASS synthetic approved package through actual production readiness gate'
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ci/test_authorized_workflow.ps1 -Package $test -ReviewPackage (Join-Path $env:RUNNER_TEMP 'tectra-integrated-candidate')
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          Remove-Item -LiteralPath $test -Recurse -Force
+      - name: Native fixture and isolated deployment verification on exact candidate bytes
+        shell: powershell
+        run: |
+          $p=Join-Path $env:RUNNER_TEMP 'tectra-integrated-candidate'
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $p 'tests/test_installer_identity.ps1') -Fixture $p
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          $failed=$false
+          foreach ($case in @(@{file='test_deploy.ps1';count=36},@{file='test_rc04_c02.ps1';count=6},@{file='test_workflow.ps1';count=3})) {
+            $nonce=[guid]::NewGuid().ToString('N')
+            $result=Join-Path $env:RUNNER_TEMP ('tectra-integrated-'+$nonce+'.json')
+            & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $p ('tests/'+$case.file)) -ResultPath $result -RunId $nonce
+            $code=$LASTEXITCODE
+            if (!(Test-Path -LiteralPath $result)) { $failed=$true; Write-Warning ('Missing '+$case.file); continue }
+            $data=Get-Content -LiteralPath $result -Raw -Encoding UTF8|ConvertFrom-Json
+            $pass=@($data.results|Where-Object status -ceq 'PASS').Count
+            Write-Host ('SUITE '+$case.file+': '+$pass+'/'+$case.count+' passed; exit='+$code)
+            foreach ($entry in @($data.results|Where-Object status -cne 'PASS')) { Write-Host ('NONPASS '+$entry.name+' '+$entry.status); if ($entry.failure) {Write-Host ('Failure: '+$entry.failure.reason+' '+$entry.failure.error_id)}; if ($entry.probe_context) {Write-Host ('Probe: '+$entry.probe_context.failure.reason)} }
+            if ($code -ne 0 -or $data.schema -ne 1 -or $data.run_id -cne $nonce -or @($data.results).Count -ne $case.count -or $pass -ne $case.count -or @($data.results.name|Sort-Object -Unique).Count -ne $case.count) {$failed=$true}
+          }
+          if ($failed) {throw 'Integrated candidate mandatory test failure'}
+          Write-Host 'PASS 45/45 actual candidate isolated cases. No Revit host certification.'
+      - name: Preserve independently reviewable blocked package
+        uses: actions/upload-artifact@v4
+        with:
+          name: TECTRA-RoofStudio-0.3.0-REVIEW-ONLY
+          path: ${{ runner.temp }}/TECTRA_RoofStudio_0.3.0_REVIEW_ONLY.zip
+          if-no-files-found: error
+          retention-days: 30

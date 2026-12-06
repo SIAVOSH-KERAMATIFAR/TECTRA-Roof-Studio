@@ -1,0 +1,31 @@
+name: RC04 original runner integration (partial migration)
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-runner:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify migrated source inventory (partial only)
+        shell: powershell
+        run: |
+          python ci/verify_migration.py --allow-incomplete
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run original C02 native process runner test through Deploy.ps1
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1 -or $PSVersionTable.PSEdition -ne 'Desktop') { throw 'Windows PowerShell 5.1 Desktop required' }
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File TECTRA_RoofStudio/tests/test_process_runner.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run original core tests
+        shell: powershell
+        run: |
+          python -B -m unittest discover -s TECTRA_RoofStudio/tests -p test_core.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

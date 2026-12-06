@@ -1,0 +1,37 @@
+{
+  "amendments": [
+    {
+      "authority": "MGMT-00-C01-CONTINUE",
+      "effective_release": "0.1.1",
+      "id": "A-001",
+      "scope": "Development report format only"
+    },
+    {
+      "id": "A-002",
+      "authority": "MGMT-01-C02-CONTINUE",
+      "effective_release": "0.2.2",
+      "scope": "Consolidated development, pre-submission verification and risk-based independent review; Phase 01 conditional runtime gate"
+    },
+    {
+      "id": "A-003",
+      "authority": "MGMT-01-RC01-REVISE",
+      "effective_release": "0.2.3",
+      "scope": "Full independent review and cumulative issue register; reaffirmed by current instruction, earlier standalone record absent from RC01"
+    },
+    {
+      "id": "A-004",
+      "authority": "MGMT-01-RC01-REVISE",
+      "effective_release": "0.2.3",
+      "scope": "Hot install/update/reload, safe recovery and runtime evidence"
+    },
+    {
+      "id": "A-005",
+      "authority": "MGMT-01-RC03-REVISE",
+      "effective_release": "0.2.5",
+      "scope": "Necessary Complexity, Comprehensive Reliability and Evidence-Based Deployment"
+    }
+  ],
+  "original_bytes": 76748,
+  "original_sha256": "81c39c6a12bde05e6a954d56a1af9fd9a3837c931c5da888cdbd7176549c0273",
+  "original_version": "2.0"
+}
