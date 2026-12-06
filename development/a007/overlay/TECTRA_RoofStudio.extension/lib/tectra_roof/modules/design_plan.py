@@ -11,6 +11,7 @@ from tectra_roof.modules.connection_joint import select_joint
 from tectra_roof.modules.supplemental import supplemental
 from tectra_roof.modules.roof_assembly import layers
 from tectra_roof.modules.column_layout import columns_at_bearings
+from tectra_roof.modules.connection_library import template_members
 
 MAX_OPERATION_MEMBERS=4000
 
@@ -74,11 +75,11 @@ def _canonical(patch):
                [rev[i:]+rev[:i] for i in range(len(rev))])
 
 class DesignPlan(ImmutableContract):
-    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z','connection_joint','supplemental_by_patch','edge_ties','bracing_bays','assembly_layers','columns_by_patch','column_count','column_base_z')
+    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z','connection_joint','supplemental_by_patch','edge_ties','bracing_bays','assembly_layers','columns_by_patch','column_count','column_base_z','connection_template')
     def __init__(self,patches,mode,representation,thickness,clearance=0.15,supports=(),
                  confirmed=False,angle=0.,spacing=5.,panels=6,minimum_bottom=0.,minimum_depth=.3,kind='Pratt',
                  purlin_spacing=None,purlin_rise=0.,clerestory_pairs=(),panel_thickness=.024,panel_clearance=.05,
-                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None,connection_joint=None,edge_ties=False,bracing_bays=(),assembly_layers=(),column_base_z=None,columns_confirmed=False):
+                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None,connection_joint=None,edge_ties=False,bracing_bays=(),assembly_layers=(),column_base_z=None,columns_confirmed=False,connection_template='C01'):
         patches=validate_patches(patches)
         if mode not in ('roof','roof_and_frames','frames_existing'): raise ValueError('Unsupported generation mode')
         if representation not in ('geometric_solid','native_footprint'): raise ValueError('Unsupported roof representation')
@@ -150,13 +151,15 @@ class DesignPlan(ImmutableContract):
         self.duplicate_keys=tuple(sorted(keys)); self.member_count=count
         self.secondary_by_patch=secondary; self.panels=tuple(closures)
         self.secondary_settings=(None if purlin_spacing is None else finite(purlin_spacing),finite(purlin_rise),finite(panel_thickness),finite(panel_clearance))
+        self.connection_template=connection_template if self.connection_joint is not None else None
+        if self.connection_joint is not None: template_members(self,self.connection_joint,self.connection_template)
     def to_dict(self):
         return {'patches':[p.to_dict() for p in self.patches],'mode':self.mode,'representation':self.representation,
                 'vertical_thickness_m':self.thickness,'top_centerline_clearance_m':self.clearance,
                 'support_lines':[[[list(p.xyz()) for p in l] for l in s] for s in self.supports],
                 'layout':list(self.settings),'duplicate_keys':list(self.duplicate_keys),
                 'secondary_settings':list(self.secondary_settings),
-                'overhang_confirmed':self.overhang_confirmed,'section_rotation_deg':self.section_rotation_deg,'physical_min_z':self.physical_min_z,'connection_joint':self.connection_joint,
+                'overhang_confirmed':self.overhang_confirmed,'section_rotation_deg':self.section_rotation_deg,'physical_min_z':self.physical_min_z,'connection_joint':self.connection_joint,'connection_template':self.connection_template,
                 'assembly_layers':[l.to_dict() for l in self.assembly_layers],
                 'column_base_z':self.column_base_z,'columns':[[c.to_dict() for c in cs] for cs in self.columns_by_patch],
                 'edge_ties':self.edge_ties,'bracing_bays':self.bracing_bays,'supplemental':[[m.to_dict() for m in ms] for ms in self.supplemental_by_patch],

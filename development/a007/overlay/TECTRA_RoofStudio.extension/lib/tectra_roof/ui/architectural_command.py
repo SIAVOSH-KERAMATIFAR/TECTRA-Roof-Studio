@@ -12,6 +12,7 @@ from tectra_roof.core.model_operation import OperationGuard, safe_rollback_obser
 from tectra_roof.modules.quantity_preview import quantities
 from tectra_roof.modules.input_controls import apply_elevations, layout_metrics, require_overhang_ack
 from tectra_roof.modules.connection_joint import joint_catalog, select_joint
+from tectra_roof.modules.connection_library import TEMPLATES, template_members
 from tectra_roof.modules.supplemental import parse_bays
 from tectra_roof.modules.roof_assembly import parse_layer_rows, FUNCTIONS
 from tectra_roof.modules.system_lifecycle import schedule_csv
@@ -87,8 +88,10 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBox x:Name="BracingBays" Margin="8" Height="56" AcceptsReturn="True"/>
      <TextBlock Margin="8,0" Text="Loaded framing type for supplemental ties/braces"/><ComboBox x:Name="SupplementalType" Margin="8"/>
      <TextBlock Text="04  OPTIONAL NATIVE JOINT" FontWeight="Bold" Margin="8,16,8,8"/>
-     <TextBlock Margin="8,0" Text="One C01 detailed connection: patch, frame, joint number (1-based); blank = no connection." TextWrapping="Wrap"/>
+     <TextBlock Margin="8,0" Text="One native detailed connection: patch, frame, joint number (1-based); blank = no connection." TextWrapping="Wrap"/>
      <TextBox x:Name="ConnectionJoint" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Connection template (unsupported templates are explicitly refused)" TextWrapping="Wrap"/>
+     <ComboBox x:Name="ConnectionTemplate" Margin="8"/>
      <TextBlock Margin="8,0" Text="Loaded detailed Revit connection type (must match the selected actual joint)" TextWrapping="Wrap"/>
      <ComboBox x:Name="ConnectionType" Margin="8"/>
     </StackPanel>
@@ -240,6 +243,8 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     choices('ColumnType',column_types,[_element_label(db,e) for e in column_types])
     roles={'top':'TopType','bottom':'BottomType','vertical':'VerticalType','diagonal':'DiagonalType'}
     for control in list(roles.values())+['PurlinType','SupplementalType']: choices(control,types,[_element_label(db,e) for e in types])
+    template_ids=sorted(TEMPLATES)
+    choices('ConnectionTemplate',template_ids,[k+' | '+TEMPLATES[k][0]+' | '+TEMPLATES[k][1] for k in template_ids])
     connections=[None]
     try:
         connections+=sorted([e for e in db.FilteredElementCollector(doc).OfClass(db.Structure.StructuralConnectionHandlerType) if e.IsDetailed()],key=lambda e:_element_label(db,e))
@@ -282,7 +287,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             physical_min_z=float(c('PhysicalMinZ').Text) if c('PhysicalMinZ').Text.strip() else None,connection_joint=connection_joint,
             edge_ties=bool(c('EdgeTies').IsChecked),bracing_bays=parse_bays(c('BracingBays').Text,len(patches)) if c('BracingBays').Text.strip() else (),
             assembly_layers=parse_layer_rows(c('AssemblyRows').Text,[e.UniqueId for e in materials[1:]]),
-            column_base_z=float(c('ColumnBase').Text) if c('ColumnsEnabled').IsChecked else None,columns_confirmed=bool(c('ColumnsEnabled').IsChecked))
+            column_base_z=float(c('ColumnBase').Text) if c('ColumnsEnabled').IsChecked else None,columns_confirmed=bool(c('ColumnsEnabled').IsChecked),connection_template=selected('ConnectionTemplate',template_ids))
         symbols={} if not plan.member_count else dict((role,selected(control,types)) for role,control in roles.items())
         if plan.secondary_by_patch: symbols['purlin']=selected('PurlinType',types)
         if plan.column_count: symbols['column']=selected('ColumnType',column_types)
@@ -318,8 +323,8 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
                 msg+='\nPatch %d: target %.2f m; achieved maximum %s; first/last support setbacks %.2f/%.2f m. Unframed along-span overhang %.2f m; outside support range %.2f m.'%(row['patch'],row['target_m'],actual,row['first_support_setback_m'],row['last_support_setback_m'],row['unframed_overhang_along_frame_m'],row['outside_common_support_range_m'])
             msg+='\nEdge labels = patch:edge after fillets. Elevation overrides use the pre-fillet edge indices.'
             if plan.connection_joint is not None:
-                joint=select_joint(plan.frames_by_patch,plan.connection_joint)
-                msg+='\nSelected detailed joint: '+', '.join(joint['roles'])+'; actual type compatibility checked on native generation.'
+                joint=template_members(plan,plan.connection_joint,plan.connection_template)
+                msg+='\nSelected detailed joint '+joint['template']+': '+', '.join(joint['roles'])+'; actual type compatibility checked on native generation.'
             takeoff=quantities(plan)
             msg+='\nRoof surface %.2f m2; clerestory face %.2f m2; framing centerline %.2f m.'%(takeoff['roof_surface_m2'],takeoff['clerestory_face_m2'],takeoff['total_centerline_m'])
             for role,row in sorted(takeoff['roles'].items()):

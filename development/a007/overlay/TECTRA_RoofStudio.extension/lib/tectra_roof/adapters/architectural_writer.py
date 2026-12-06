@@ -14,6 +14,7 @@ from tectra_roof.modules.owned_roof import geometry_digest, validate_owned_roof
 from tectra_roof.modules.input_controls import require_overhang_ack
 from tectra_roof.modules.roof_assembly import layer_patch
 from tectra_roof.modules.system_lifecycle import fingerprint, validate_members, deletion_ids, section_box
+from tectra_roof.modules.connection_library import template_members
 from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile
 from tectra_roof.modules.connection_joint import select_joint, verify_connected_ids, TEMPLATE_ID, TEMPLATE_VERSION
 from tectra_roof.core.transactions import execute
@@ -502,7 +503,7 @@ class RevitWriter(object):
         if material_id is None: material_id=db.ElementId.InvalidElementId
         if panel_material_id is None: panel_material_id=db.ElementId.InvalidElementId
         system='roof-'+uuid.uuid4().hex; operation=uuid.uuid4().hex; registry=ProjectRegistry(system)
-        output=[]; beam_checks=[]; column_checks=[]; roof_keys={}; roof_elements={}; primary_members={}
+        output=[]; beam_checks=[]; column_checks=[]; roof_keys={}; roof_elements={}; primary_members={}; auxiliary_members={}
         if plan.mode=='frames_existing': roof_elements[0]=source
         def write():
             self.schema=self._schema(True)
@@ -537,16 +538,17 @@ class RevitWriter(object):
                         primary_members[i,frame_index,member_index]=(element,key)
                         if member.role=='top': top_keys[frame_index].append(key)
                 if plan.secondary_by_patch:
-                    for entry in plan.secondary_by_patch[i]:
+                    for aux_index,entry in enumerate(plan.secondary_by_patch[i]):
                         member=entry.member; key='pu-'+uuid.uuid4().hex
                         element=self._beam(member,symbols['purlin'],level,plan.section_rotation_deg)
                         cfg=entry.to_dict(); cfg.update(patch=i,symbol_unique_id=symbols['purlin'].UniqueId)
                         deps=top_keys[entry.left_frame]+top_keys[entry.right_frame]
                         comp=Component(system,key,'M07',VERSION,operation,deps,False,cfg); registry.add(comp)
+                        auxiliary_members[i,'secondary',aux_index]=(element,key)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                         output.append(element.Id); beam_checks.append((element,member,i))
                 if plan.supplemental_by_patch:
-                    for entry in plan.supplemental_by_patch[i]:
+                    for aux_index,entry in enumerate(plan.supplemental_by_patch[i]):
                         member=entry.member; key='supp-'+uuid.uuid4().hex
                         element=self._beam(member,symbols[member.role],level,plan.section_rotation_deg)
                         deps=set()
@@ -556,15 +558,17 @@ class RevitWriter(object):
                         if not deps: raise ValueError('Supplemental member has no actual primary dependencies')
                         cfg=entry.to_dict(); cfg.update(patch=i,symbol_unique_id=symbols[member.role].UniqueId)
                         comp=Component(system,key,'M09' if member.role=='edge_tie' else 'M08',VERSION,operation,sorted(deps),False,cfg); registry.add(comp)
+                        auxiliary_members[i,'supplemental',aux_index]=(element,key)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                         output.append(element.Id); beam_checks.append((element,member,i))
                 if plan.columns_by_patch:
-                    for entry in plan.columns_by_patch[i]:
+                    for aux_index,entry in enumerate(plan.columns_by_patch[i]):
                         member=entry.member; key='column-'+uuid.uuid4().hex
                         element=self._column(member,symbols['column'],level,plan.section_rotation_deg)
                         # Column is explicitly generated at a bearing node; no inferred load transfer.
                         cfg=entry.to_dict(); cfg.update(patch=i,symbol_unique_id=symbols['column'].UniqueId,bearing_verified=False)
                         comp=Component(system,key,'M10',VERSION,operation,dependency,False,cfg); registry.add(comp)
+                        auxiliary_members[i,'column',aux_index]=(element,key)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                         output.append(element.Id); column_checks.append((element,member,i))
             for panel in plan.panels:
@@ -577,8 +581,8 @@ class RevitWriter(object):
             connection_evidence=None
             if plan.connection_joint is not None:
                 pi,fi,ni=plan.connection_joint
-                joint=select_joint(plan.frames_by_patch,plan.connection_joint)
-                connected=[primary_members[pi,fi,m] for m in joint['members']]
+                joint=template_members(plan,plan.connection_joint,plan.connection_template)
+                connected=[primary_members[pi,fi,m] if group=='primary' else auxiliary_members[pi,group,m] for group,m in joint['members']]
                 native_ids=self.List[db.ElementId]()
                 for element,key in connected: native_ids.Add(element.Id)
                 handler=db.Structure.StructuralConnectionHandler.Create(self.doc,native_ids,connection_type.Id)
@@ -587,7 +591,7 @@ class RevitWriter(object):
                 if not handler.GetTypeId().Equals(connection_type.Id): raise ValueError('Native connection type was changed')
                 verify_connected_ids([str(e.Id) for e,k in connected],[str(i) for i in handler.GetConnectedElementIds()],bool(handler.IsDetailed()),len(list(handler.GetSubelements())))
                 key='joint-'+uuid.uuid4().hex
-                connection_evidence={'template':TEMPLATE_ID,'template_version':TEMPLATE_VERSION,'selection':list(plan.connection_joint),
+                connection_evidence={'template':joint['template'],'template_version':joint['version'],'selection':list(plan.connection_joint),
                                      'point_m':joint['point'],'connected_element_unique_ids':[e.UniqueId for e,k in connected],
                                      'type_unique_id':connection_type.UniqueId,'native_detailed':True,
                                      'subelements':len(list(handler.GetSubelements())),'engineering_verified':False}
