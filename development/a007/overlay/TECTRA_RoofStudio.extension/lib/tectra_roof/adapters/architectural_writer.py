@@ -292,6 +292,7 @@ class RevitWriter(object):
         if plan.member_count:
             expected=set(('top','bottom','vertical','diagonal'))
             if plan.secondary_by_patch: expected.add('purlin')
+            expected.update(m.member.role for ms in plan.supplemental_by_patch for m in ms)
             if set(symbols)!=expected: raise ValueError('Select a family type for each framing role')
             for sym in symbols.values():
                 if not isinstance(sym,db.FamilySymbol) or not sym.IsValidObject or not sym.Document.Equals(self.doc) or sym.Category is None or not sym.Category.Id.Equals(db.ElementId(db.BuiltInCategory.OST_StructuralFraming)):
@@ -345,6 +346,19 @@ class RevitWriter(object):
                         cfg=entry.to_dict(); cfg.update(patch=i,symbol_unique_id=symbols['purlin'].UniqueId)
                         deps=top_keys[entry.left_frame]+top_keys[entry.right_frame]
                         comp=Component(system,key,'M07',VERSION,operation,deps,False,cfg); registry.add(comp)
+                        self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+                        output.append(element.Id); beam_checks.append((element,member,i))
+                if plan.supplemental_by_patch:
+                    for entry in plan.supplemental_by_patch[i]:
+                        member=entry.member; key='supp-'+uuid.uuid4().hex
+                        element=self._beam(member,symbols[member.role],level,plan.section_rotation_deg)
+                        deps=set()
+                        for fi,side,ni in entry.nodes:
+                            frame=plan.frames_by_patch[i][fi]; point=getattr(frame,side)[ni]
+                            deps.update(primary_members[i,fi,mi][1] for mi,m in enumerate(frame.members) if any(difference(v,point).magnitude()<=VERIFY_M for v in (m.start,m.end)))
+                        if not deps: raise ValueError('Supplemental member has no actual primary dependencies')
+                        cfg=entry.to_dict(); cfg.update(patch=i,symbol_unique_id=symbols[member.role].UniqueId)
+                        comp=Component(system,key,'M09' if member.role=='edge_tie' else 'M08',VERSION,operation,sorted(deps),False,cfg); registry.add(comp)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                         output.append(element.Id); beam_checks.append((element,member,i))
             for panel in plan.panels:

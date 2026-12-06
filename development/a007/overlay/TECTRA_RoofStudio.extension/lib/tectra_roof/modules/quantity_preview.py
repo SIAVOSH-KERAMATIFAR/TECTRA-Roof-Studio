@@ -13,6 +13,7 @@ def quantities(plan):
     roles={}
     members=[m for fs in plan.frames_by_patch for f in fs for m in f.members]
     members.extend(e.member for ms in plan.secondary_by_patch for e in ms)
+    members.extend(e.member for ms in plan.supplemental_by_patch for e in ms)
     for m in members:
         row=roles.setdefault(m.role,{'count':0,'centerline_m':0.})
         row['count']+=1

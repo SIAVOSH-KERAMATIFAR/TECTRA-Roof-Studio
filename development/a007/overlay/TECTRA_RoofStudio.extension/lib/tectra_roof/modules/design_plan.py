@@ -8,6 +8,7 @@ from tectra_roof.modules.roof_design import RoofPatch, validate_patches, EPS, _p
 from tectra_roof.modules.frame_layout import frames
 from tectra_roof.modules.secondary_system import purlins, clerestory_panel
 from tectra_roof.modules.connection_joint import select_joint
+from tectra_roof.modules.supplemental import supplemental
 
 MAX_OPERATION_MEMBERS=4000
 
@@ -71,11 +72,11 @@ def _canonical(patch):
                [rev[i:]+rev[:i] for i in range(len(rev))])
 
 class DesignPlan(ImmutableContract):
-    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z','connection_joint')
+    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z','connection_joint','supplemental_by_patch','edge_ties','bracing_bays')
     def __init__(self,patches,mode,representation,thickness,clearance=0.15,supports=(),
                  confirmed=False,angle=0.,spacing=5.,panels=6,minimum_bottom=0.,minimum_depth=.3,kind='Pratt',
                  purlin_spacing=None,purlin_rise=0.,clerestory_pairs=(),panel_thickness=.024,panel_clearance=.05,
-                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None,connection_joint=None):
+                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None,connection_joint=None,edge_ties=False,bracing_bays=()):
         patches=validate_patches(patches)
         if mode not in ('roof','roof_and_frames','frames_existing'): raise ValueError('Unsupported generation mode')
         if representation not in ('geometric_solid','native_footprint'): raise ValueError('Unsupported roof representation')
@@ -104,7 +105,20 @@ class DesignPlan(ImmutableContract):
             if len(edges)!=2 or seen_edges.intersection(edges): raise ValueError('Duplicate clerestory edge')
             closures.append(clerestory_panel(patches,pair,thickness,panel_thickness,panel_clearance))
             seen_edges.update(edges)
-        count=sum(len(f.members) for fs in frame_sets for f in fs)+sum(len(ms) for ms in secondary)
+        extra=()
+        if edge_ties or bracing_bays:
+            if mode=='roof': raise ValueError('Supplemental members require primary frames')
+            if not bracing_bays: bracing_bays=tuple({'roof':(), 'vertical':(), 'bottom':()} for p in patches)
+            if len(bracing_bays)!=len(patches): raise ValueError('Bracing rows required for each patch')
+            extra=tuple(supplemental(p,fs,thickness,edge_ties,b['roof'],b['vertical'],b['bottom']) for p,fs,b in zip(patches,frame_sets,bracing_bays))
+        # End purlins and edge ties share centerlines when rise is zero. Refuse duplicates.
+        for i,ms in enumerate(extra):
+            if secondary:
+                existing=set(tuple(sorted((m.member.start.xyz(),m.member.end.xyz()))) for m in secondary[i])
+                if any(tuple(sorted((m.member.start.xyz(),m.member.end.xyz()))) in existing for m in ms): raise ValueError('Supplemental member duplicates a purlin')
+        self.supplemental_by_patch=extra; self.edge_ties=edge_ties
+        self.bracing_bays=tuple(tuple((k,tuple(b[k])) for k in sorted(b)) for b in bracing_bays)
+        count=sum(len(ms) for ms in extra)+sum(len(f.members) for fs in frame_sets for f in fs)+sum(len(ms) for ms in secondary)
         if count>MAX_OPERATION_MEMBERS: raise ValueError('Operation exceeds 4000 framing members; subdivide the work')
         keys=[]
         for p in patches:
@@ -132,5 +146,6 @@ class DesignPlan(ImmutableContract):
                 'layout':list(self.settings),'duplicate_keys':list(self.duplicate_keys),
                 'secondary_settings':list(self.secondary_settings),
                 'overhang_confirmed':self.overhang_confirmed,'section_rotation_deg':self.section_rotation_deg,'physical_min_z':self.physical_min_z,'connection_joint':self.connection_joint,
+                'edge_ties':self.edge_ties,'bracing_bays':self.bracing_bays,'supplemental':[[m.to_dict() for m in ms] for ms in self.supplemental_by_patch],
                 'purlins':[[m.to_dict() for m in ms] for ms in self.secondary_by_patch],
                 'clerestory_panels':[p.to_dict() for p in self.panels]}

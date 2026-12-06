@@ -12,6 +12,7 @@ from tectra_roof.core.model_operation import OperationGuard, safe_rollback_obser
 from tectra_roof.modules.quantity_preview import quantities
 from tectra_roof.modules.input_controls import apply_elevations, layout_metrics, require_overhang_ack
 from tectra_roof.modules.connection_joint import joint_catalog, select_joint
+from tectra_roof.modules.supplemental import parse_bays
 
 XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Roof and truss designer"
@@ -71,6 +72,10 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBlock Margin="8,0" Text="Geometric clerestory panel thickness (m)"/><TextBox x:Name="PanelThickness" Margin="8" Text="0.024"/>
      <TextBlock Margin="8,0" Text="Panel top/bottom gap clearance (m)"/><TextBox x:Name="PanelClearance" Margin="8" Text="0.05"/>
      <TextBlock Margin="8,0" Text="Clerestory panel material (concept only)"/><ComboBox x:Name="PanelMaterial" Margin="8"/>
+     <CheckBox x:Name="EdgeTies" Margin="8" Content="Add longitudinal edge ties between actual truss end nodes"/>
+     <TextBlock Margin="8,0" Text="Bracing rows: patch; roof/vertical/bottom; bay numbers (1-based, comma-separated)" TextWrapping="Wrap"/>
+     <TextBox x:Name="BracingBays" Margin="8" Height="56" AcceptsReturn="True"/>
+     <TextBlock Margin="8,0" Text="Loaded framing type for supplemental ties/braces"/><ComboBox x:Name="SupplementalType" Margin="8"/>
      <TextBlock Text="04  OPTIONAL NATIVE JOINT" FontWeight="Bold" Margin="8,16,8,8"/>
      <TextBlock Margin="8,0" Text="One C01 detailed connection: patch, frame, joint number (1-based); blank = no connection." TextWrapping="Wrap"/>
      <TextBox x:Name="ConnectionJoint" Margin="8"/>
@@ -221,7 +226,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     choices('PanelMaterial',materials,['By category']+[_element_label(db,e) for e in materials[1:]])
     types=sorted(list(db.FilteredElementCollector(doc).OfClass(db.FamilySymbol).OfCategory(db.BuiltInCategory.OST_StructuralFraming)),key=lambda e:_element_label(db,e))
     roles={'top':'TopType','bottom':'BottomType','vertical':'VerticalType','diagonal':'DiagonalType'}
-    for control in list(roles.values())+['PurlinType']: choices(control,types,[_element_label(db,e) for e in types])
+    for control in list(roles.values())+['PurlinType','SupplementalType']: choices(control,types,[_element_label(db,e) for e in types])
     connections=[None]
     try:
         connections+=sorted([e for e in db.FilteredElementCollector(doc).OfClass(db.Structure.StructuralConnectionHandlerType) if e.IsDetailed()],key=lambda e:_element_label(db,e))
@@ -260,9 +265,11 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             clerestory_pairs=[tuple(int(v)-1 for v in row.split(',')) for row in c('ClerestoryEdges').Text.splitlines() if row.strip()],
             panel_thickness=float(c('PanelThickness').Text),panel_clearance=float(c('PanelClearance').Text),
             overhang_confirmed=bool(c('OverhangConfirm').IsChecked),section_rotation_deg=float(c('SectionRotation').Text),
-            physical_min_z=float(c('PhysicalMinZ').Text) if c('PhysicalMinZ').Text.strip() else None,connection_joint=connection_joint)
+            physical_min_z=float(c('PhysicalMinZ').Text) if c('PhysicalMinZ').Text.strip() else None,connection_joint=connection_joint,
+            edge_ties=bool(c('EdgeTies').IsChecked),bracing_bays=parse_bays(c('BracingBays').Text,len(patches)) if c('BracingBays').Text.strip() else ())
         symbols={} if not plan.member_count else dict((role,selected(control,types)) for role,control in roles.items())
         if plan.secondary_by_patch: symbols['purlin']=selected('PurlinType',types)
+        for role in set(e.member.role for ms in plan.supplemental_by_patch for e in ms): symbols[role]=selected('SupplementalType',types)
         level=selected('Level',levels); roof_type=selected('RoofType',roofs) if mode!='frames_existing' and rep=='native_footprint' else None
         mat=selected('Material',materials,False); mat_id=mat.Id if mat is not None else db.ElementId.InvalidElementId
         panel_mat=selected('PanelMaterial',materials,False); panel_mat_id=panel_mat.Id if panel_mat is not None else db.ElementId.InvalidElementId
