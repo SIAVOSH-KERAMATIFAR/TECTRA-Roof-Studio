@@ -75,11 +75,11 @@ class RevitWriter(object):
         import clr
         from System import Guid, String
         from System.Collections.Generic import List
-        from Autodesk.Revit.DB.ExtensibleStorage import Schema, SchemaBuilder, Entity, AccessLevel
+        from Autodesk.Revit.DB.ExtensibleStorage import Schema, SchemaBuilder, Entity, AccessLevel, DataStorage, ExtensibleStorageFilter
         self.doc=doc; self.db=db; self.context_check=context_check; self.adapter=RevitAdapter(doc,db,context_check)
         self.clr=clr; self.String=String; self.List=List
         self.guid=Guid(SCHEMA_GUID); self.Schema=Schema; self.SchemaBuilder=SchemaBuilder
-        self.Entity=Entity; self.AccessLevel=AccessLevel
+        self.Entity=Entity; self.AccessLevel=AccessLevel; self.DataStorage=DataStorage; self.ExtensibleStorageFilter=ExtensibleStorageFilter
         self.schema=None
     def _authorize(self):
         self.adapter._authorize()
@@ -140,7 +140,7 @@ class RevitWriter(object):
         schema=self._schema()
         if schema is None: raise ValueError('No TECTRA ownership schema in this project')
         systems=[]
-        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.db.DataStorage):
+        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.DataStorage):
             row=self._read(e,schema)
             if row is not None: systems.append(row)
         return validate_owned_roof(element.UniqueId,element.ApplicationId,element.ApplicationDataId,
@@ -189,7 +189,7 @@ class RevitWriter(object):
         if not tag or tag.get('kind')!='component': raise ValueError('Select an owned generated component')
         comp=Component.from_dict(tag['component']); sid=comp.system_id
         records=[]
-        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.db.DataStorage):
+        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.DataStorage):
             row=self._read(e,schema)
             if row is not None: records.append((e,row))
         matches=[(e,row) for e,row in records if row.get('kind')=='system' and row.get('registry',{}).get('system_id')==sid]
@@ -205,7 +205,7 @@ class RevitWriter(object):
             observations[uid]={'tag':data,'fingerprint':self._try_fingerprint(e)}
             elements[uid]=e
         # Detect copied/extra tagged components without treating them as ours.
-        tagged=self.db.FilteredElementCollector(self.doc).WherePasses(self.db.ExtensibleStorageFilter(self.guid)).WhereElementIsNotElementType()
+        tagged=self.db.FilteredElementCollector(self.doc).WherePasses(self.ExtensibleStorageFilter(self.guid)).WhereElementIsNotElementType()
         refs=[]
         for e in tagged:
             data=self._read(e,schema)
@@ -286,7 +286,7 @@ class RevitWriter(object):
     def _check_duplicate(self,keys):
         schema=self._schema()
         if schema is None: return
-        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.db.DataStorage):
+        for e in self.db.FilteredElementCollector(self.doc).OfClass(self.DataStorage):
             record=self._read(e,schema)
             if record is None: continue
             if record.get('schema')!=1 or record.get('kind')!='system' or not isinstance(record.get('duplicate_keys'),list):
@@ -380,6 +380,46 @@ class RevitWriter(object):
         if abs(roof_vertical_thickness(db,roof,actual)-thickness)>VERIFY_M:
             raise ValueError('Selected native roof type does not match the requested vertical thickness')
         return roof
+    def _column(self,member,symbol,level,rotation_deg):
+        db=self.db; start=member.start; end=member.end
+        e=self.doc.Create.NewFamilyInstance(self.xyz(start),symbol,level,db.Structure.StructuralType.Column)
+        if e is None: raise RuntimeError('Native column creation failed')
+        top_levels=sorted(list(db.FilteredElementCollector(self.doc).OfClass(db.Level)),key=lambda l:abs(feet_to_metres(l.ProjectElevation)-end.z))
+        if not top_levels: raise ValueError('Column requires levels')
+        top=top_levels[0]
+        values=((db.BuiltInParameter.FAMILY_BASE_LEVEL_PARAM,level.Id),
+                (db.BuiltInParameter.FAMILY_TOP_LEVEL_PARAM,top.Id),
+                (db.BuiltInParameter.FAMILY_BASE_LEVEL_OFFSET_PARAM,metres_to_feet(start.z)-level.ProjectElevation),
+                (db.BuiltInParameter.FAMILY_TOP_LEVEL_OFFSET_PARAM,metres_to_feet(end.z)-top.ProjectElevation))
+        for key,value in values:
+            parameter=e.get_Parameter(key)
+            if parameter is None: raise ValueError('Selected column family lacks required level/offset parameter')
+            current=parameter.AsElementId() if isinstance(value,db.ElementId) else parameter.AsDouble()
+            same=current.Equals(value) if isinstance(value,db.ElementId) else abs(current-value)<1e-8
+            if not same and (parameter.IsReadOnly or not parameter.Set(value)): raise ValueError('Column level/offset cannot be set')
+        self.doc.Regenerate()
+        loc=e.Location
+        if not isinstance(loc,db.LocationPoint): raise ValueError('This increment requires a vertical point-based structural column family')
+        if not same_rotation(loc.Rotation,rotation_deg):
+            axis=self._curve(start,end)
+            db.ElementTransformUtils.RotateElement(self.doc,e.Id,axis,math.radians(rotation_deg)-loc.Rotation)
+        self.doc.Regenerate()
+        self._verify_column(e,member,rotation_deg)
+        return e
+    def _verify_column(self,e,member,rotation_deg):
+        db=self.db; loc=e.Location
+        if not isinstance(loc,db.LocationPoint) or not same_rotation(loc.Rotation,rotation_deg): raise ValueError('Column rotation or placement mismatch')
+        p=from_xyz(loc.Point)
+        if math.hypot(p.x-member.start.x,p.y-member.start.y)>VERIFY_M: raise ValueError('Column XY readback mismatch')
+        for level_param,offset_param,goal in ((db.BuiltInParameter.FAMILY_BASE_LEVEL_PARAM,db.BuiltInParameter.FAMILY_BASE_LEVEL_OFFSET_PARAM,member.start.z),
+                (db.BuiltInParameter.FAMILY_TOP_LEVEL_PARAM,db.BuiltInParameter.FAMILY_TOP_LEVEL_OFFSET_PARAM,member.end.z)):
+            level=self.doc.GetElement(e.get_Parameter(level_param).AsElementId())
+            if level is None: raise ValueError('Column level readback missing')
+            z=feet_to_metres(level.ProjectElevation+e.get_Parameter(offset_param).AsDouble())
+            if abs(z-goal)>VERIFY_M: raise ValueError('Column elevation readback mismatch')
+        # Check actual solids exist and requested elevations are within actual profile bounds.
+        solids=self._physical_solids(e); lo=min(x[1][0][2] for x in solids); hi=max(x[1][1][2] for x in solids)
+        if abs(lo-member.start.z)>.01 or abs(hi-member.end.z)>.01: raise ValueError('Column actual profile height differs by more than 10 mm')
     def _beam(self,member,symbol,level,rotation_deg):
         db=self.db
         instance=self.doc.Create.NewFamilyInstance(self._curve(member.start,member.end),symbol,level,db.Structure.StructuralType.Beam)
@@ -446,10 +486,12 @@ class RevitWriter(object):
             expected=set(('top','bottom','vertical','diagonal'))
             if plan.secondary_by_patch: expected.add('purlin')
             expected.update(m.member.role for ms in plan.supplemental_by_patch for m in ms)
+            if plan.column_count: expected.add('column')
             if set(symbols)!=expected: raise ValueError('Select a family type for each framing role')
-            for sym in symbols.values():
-                if not isinstance(sym,db.FamilySymbol) or not sym.IsValidObject or not sym.Document.Equals(self.doc) or sym.Category is None or not sym.Category.Id.Equals(db.ElementId(db.BuiltInCategory.OST_StructuralFraming)):
-                    raise ValueError('Framing type must be a loaded Structural Framing family symbol')
+            for role,sym in symbols.items():
+                category=db.BuiltInCategory.OST_StructuralColumns if role=='column' else db.BuiltInCategory.OST_StructuralFraming
+                if not isinstance(sym,db.FamilySymbol) or not sym.IsValidObject or not sym.Document.Equals(self.doc) or sym.Category is None or not sym.Category.Id.Equals(db.ElementId(category)):
+                    raise ValueError('Select a loaded family symbol matching the structural role')
         if plan.mode!='frames_existing' and plan.representation=='native_footprint':
             if not isinstance(roof_type,db.RoofType) or not roof_type.IsValidObject or not roof_type.Document.Equals(self.doc):
                 raise ValueError('Select a native roof type')
@@ -460,7 +502,7 @@ class RevitWriter(object):
         if material_id is None: material_id=db.ElementId.InvalidElementId
         if panel_material_id is None: panel_material_id=db.ElementId.InvalidElementId
         system='roof-'+uuid.uuid4().hex; operation=uuid.uuid4().hex; registry=ProjectRegistry(system)
-        output=[]; beam_checks=[]; roof_keys={}; roof_elements={}; primary_members={}
+        output=[]; beam_checks=[]; column_checks=[]; roof_keys={}; roof_elements={}; primary_members={}
         if plan.mode=='frames_existing': roof_elements[0]=source
         def write():
             self.schema=self._schema(True)
@@ -516,6 +558,15 @@ class RevitWriter(object):
                         comp=Component(system,key,'M09' if member.role=='edge_tie' else 'M08',VERSION,operation,sorted(deps),False,cfg); registry.add(comp)
                         self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                         output.append(element.Id); beam_checks.append((element,member,i))
+                if plan.columns_by_patch:
+                    for entry in plan.columns_by_patch[i]:
+                        member=entry.member; key='column-'+uuid.uuid4().hex
+                        element=self._column(member,symbols['column'],level,plan.section_rotation_deg)
+                        # Column is explicitly generated at a bearing node; no inferred load transfer.
+                        cfg=entry.to_dict(); cfg.update(patch=i,symbol_unique_id=symbols['column'].UniqueId,bearing_verified=False)
+                        comp=Component(system,key,'M10',VERSION,operation,dependency,False,cfg); registry.add(comp)
+                        self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+                        output.append(element.Id); column_checks.append((element,member,i))
             for panel in plan.panels:
                 key='env-'+uuid.uuid4().hex
                 element=self._clerestory(panel,panel_material_id,key)
@@ -559,10 +610,14 @@ class RevitWriter(object):
                     low=physical['minimum_profile_z_m']
                     physical['minimum_profile_z_m']=result['min_z_m'] if low is None else min(low,result['min_z_m'])
                 if physical['checked_member_count']!=plan.member_count: raise RuntimeError('Physical verification member count mismatch')
-            if len(output)!=plan.member_count+len(plan.panels)+(0 if plan.mode=='frames_existing' else len(plan.patches))+(1 if connection_evidence else 0):
+            for e,m,i in column_checks:
+                self._verify_column(e,m,plan.section_rotation_deg)
+                check_profile(self._physical_solids(e),self._physical_solids(roof_elements[i]),None,self._intersection_volume)
+            if len(column_checks)!=plan.column_count: raise RuntimeError('Column verification count mismatch')
+            if len(output)!=plan.member_count+plan.column_count+len(plan.panels)+(0 if plan.mode=='frames_existing' else len(plan.patches))+(1 if connection_evidence else 0):
                 raise RuntimeError('Created element count mismatch')
             if any(self.doc.GetElement(i) is None for i in output): raise RuntimeError('Created element missing before commit')
-            storage=db.DataStorage.Create(self.doc)
+            storage=self.DataStorage.Create(self.doc)
             meta={'schema':1,'kind':'system','duplicate_keys':list(plan.duplicate_keys),'plan':plan.to_dict(),
                   'source_unique_id':source_id,'source_ownership':source_ownership,'physical_profile_verification':physical,'native_connection_evidence':connection_evidence,'registry':json.loads(json.dumps(registry.to_dict())),
                   'elements':[self.doc.GetElement(i).UniqueId for i in output],

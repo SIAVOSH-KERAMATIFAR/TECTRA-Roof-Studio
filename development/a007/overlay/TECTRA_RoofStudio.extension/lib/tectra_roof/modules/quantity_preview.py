@@ -21,5 +21,6 @@ def quantities(plan):
     if len(members)!=plan.member_count: raise ValueError('Quantity member count mismatch')
     return {'plan_area_m2':sum(p.area for p in plan.patches),'roof_surface_m2':area,
             'clerestory_face_m2':sum(panel.area for panel in plan.panels),
+            'column_count':plan.column_count,'column_centerline_m':sum(difference(c.member.end,c.member.start).magnitude() for cs in plan.columns_by_patch for c in cs),
             'assembly_layers':[dict(l.to_dict(),volume_m3=sum(p.area for p in plan.patches)*l.thickness) for l in plan.assembly_layers],
             'roles':roles,'total_centerline_m':sum(r['centerline_m'] for r in roles.values())}

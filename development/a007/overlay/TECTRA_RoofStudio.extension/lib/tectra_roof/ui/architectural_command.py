@@ -69,6 +69,9 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBlock Margin="8,0" Text="Loaded family type: bottom chord"/><ComboBox x:Name="BottomType" Margin="8"/>
      <TextBlock Margin="8,0" Text="Loaded family type: verticals"/><ComboBox x:Name="VerticalType" Margin="8"/>
      <TextBlock Margin="8,0" Text="Loaded family type: diagonals"/><ComboBox x:Name="DiagonalType" Margin="8"/>
+     <CheckBox x:Name="ColumnsEnabled" Margin="8" Content="Explicitly generate vertical columns at every intended bearing node"/>
+     <TextBlock Margin="8,0" Text="Column base Z (m)"/><TextBox x:Name="ColumnBase" Margin="8" Text="0"/>
+     <TextBlock Margin="8,0" Text="Loaded structural column family type"/><ComboBox x:Name="ColumnType" Margin="8"/>
      <TextBlock Text="03  SECONDARY &amp; CLERESTORY" FontWeight="Bold" Margin="8,16,8,8"/>
      <CheckBox x:Name="PurlinEnabled" Margin="8" Content="Create secondary purlins between supported frames"/>
      <TextBlock Margin="8,0" Text="Maximum purlin plan spacing (m)"/><TextBox x:Name="PurlinSpacing" Margin="8" Text="1.50"/>
@@ -98,7 +101,7 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBlock Text="First frame section: member centerlines" Margin="12,0"/>
      <Canvas x:Name="SectionCanvas" Width="480" Height="220" Background="#EAF0F5" Margin="12"/>
      <TextBlock x:Name="Summary" Margin="12" TextWrapping="Wrap" Text="Enter inputs, then validate. No model changes occur during preview."/>
-     <TextBlock Margin="12" TextWrapping="Wrap" Foreground="#7C4321" Text="Native footprint mode supports one planar low edge or flat roof. Geometric solid mode is a Generic Model DirectShape, not a native roof: limited hosting, scheduling and editing. Segmented surfaces may have triangle seams. No automatic columns, bearing or load design. One optional native detailed joint; not the complete connection library."/>
+     <TextBlock Margin="12" TextWrapping="Wrap" Foreground="#7C4321" Text="Native footprint mode supports one planar low edge or flat roof. Geometric solid mode is a Generic Model DirectShape, not a native roof: limited hosting, scheduling and editing. Segmented surfaces may have triangle seams. Optional explicit vertical columns; no verified bearing or load design. One optional native detailed joint; not the complete connection library."/>
     </StackPanel>
    </ScrollViewer>
   </Grid>
@@ -233,6 +236,8 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     choices('PanelMaterial',materials,['By category']+[_element_label(db,e) for e in materials[1:]])
     choices('AssemblyMaterials',materials[1:],['%d | %s'%(i+1,_element_label(db,e)) for i,e in enumerate(materials[1:])])
     types=sorted(list(db.FilteredElementCollector(doc).OfClass(db.FamilySymbol).OfCategory(db.BuiltInCategory.OST_StructuralFraming)),key=lambda e:_element_label(db,e))
+    column_types=sorted(list(db.FilteredElementCollector(doc).OfClass(db.FamilySymbol).OfCategory(db.BuiltInCategory.OST_StructuralColumns)),key=lambda e:_element_label(db,e))
+    choices('ColumnType',column_types,[_element_label(db,e) for e in column_types])
     roles={'top':'TopType','bottom':'BottomType','vertical':'VerticalType','diagonal':'DiagonalType'}
     for control in list(roles.values())+['PurlinType','SupplementalType']: choices(control,types,[_element_label(db,e) for e in types])
     connections=[None]
@@ -276,9 +281,11 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             overhang_confirmed=bool(c('OverhangConfirm').IsChecked),section_rotation_deg=float(c('SectionRotation').Text),
             physical_min_z=float(c('PhysicalMinZ').Text) if c('PhysicalMinZ').Text.strip() else None,connection_joint=connection_joint,
             edge_ties=bool(c('EdgeTies').IsChecked),bracing_bays=parse_bays(c('BracingBays').Text,len(patches)) if c('BracingBays').Text.strip() else (),
-            assembly_layers=parse_layer_rows(c('AssemblyRows').Text,[e.UniqueId for e in materials[1:]]))
+            assembly_layers=parse_layer_rows(c('AssemblyRows').Text,[e.UniqueId for e in materials[1:]]),
+            column_base_z=float(c('ColumnBase').Text) if c('ColumnsEnabled').IsChecked else None,columns_confirmed=bool(c('ColumnsEnabled').IsChecked))
         symbols={} if not plan.member_count else dict((role,selected(control,types)) for role,control in roles.items())
         if plan.secondary_by_patch: symbols['purlin']=selected('PurlinType',types)
+        if plan.column_count: symbols['column']=selected('ColumnType',column_types)
         for role in set(e.member.role for ms in plan.supplemental_by_patch for e in ms): symbols[role]=selected('SupplementalType',types)
         level=selected('Level',levels); roof_type=selected('RoofType',roofs) if mode!='frames_existing' and rep=='native_footprint' else None
         mat=selected('Material',materials,False); mat_id=mat.Id if mat is not None else db.ElementId.InvalidElementId
@@ -305,7 +312,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             span=[f.support_span[1]-f.support_span[0] for f in all_frames]
             msg='%d patch(es), %.2f m2 plan area; %d frame(s), %d native framing members.'%(len(plan.patches),sum(p.area for p in plan.patches),len(all_frames),plan.member_count)
             if span: msg+=' Supported spans %.2f to %.2f m.'%(min(span),max(span))
-            msg+=' %d purlins; %d conceptual clerestory panels.'%(sum(len(ms) for ms in plan.secondary_by_patch),len(plan.panels))
+            msg+=' %d purlins; %d explicit vertical columns; %d conceptual clerestory panels.'%(sum(len(ms) for ms in plan.secondary_by_patch),plan.column_count,len(plan.panels))
             for row in layout_metrics(plan):
                 actual='single frame' if row['max_achieved_m'] is None else ('%.2f m'%row['max_achieved_m'])
                 msg+='\nPatch %d: target %.2f m; achieved maximum %s; first/last support setbacks %.2f/%.2f m. Unframed along-span overhang %.2f m; outside support range %.2f m.'%(row['patch'],row['target_m'],actual,row['first_support_setback_m'],row['last_support_setback_m'],row['unframed_overhang_along_frame_m'],row['outside_common_support_range_m'])
@@ -424,7 +431,7 @@ def launch(uiapp,local):
     result=show_dialog(uiapp,DB,doc,patch,existing,thickness,support_text)
     if result is None: return None
     plan,level,symbols,roof_type,material,panel_material,connection_type=result
-    if not forms.alert('Create %d roof element(s), %d structural framing instance(s) and %d conceptual clerestory panels? Existing source elements will not be edited. This is not a structural adequacy assessment.'%(0 if existing else len(plan.patches),plan.member_count,len(plan.panels)),title='Confirm TECTRA generation',yes=True,no=True): return None
+    if not forms.alert('Create %d roof element(s), %d structural framing instance(s) %d explicit vertical columns and %d conceptual clerestory panels? Existing source elements will not be edited. This is not a structural adequacy assessment.'%(0 if existing else len(plan.patches),plan.member_count,plan.column_count,len(plan.panels)),title='Confirm TECTRA generation',yes=True,no=True): return None
     if context() is not True: raise RuntimeError('Active project changed during preview')
     if existing:
         source=doc.GetElement(source_ref.ElementId)
