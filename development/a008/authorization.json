@@ -1,0 +1,27 @@
+{
+  "amendment": "A-008",
+  "authority": "independent_management",
+  "source": "https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/pull/1#issuecomment-7459757133",
+  "supplements": [
+    "A-007",
+    "https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/pull/1#issuecomment-7459738277"
+  ],
+  "development_phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "installation_authorized": false,
+  "release_approved": false,
+  "main_merge_authorized": false,
+  "objective": "Full original V1, phases 00–11; no phase-entry pauses; maintain independent release gates."
+}

@@ -37,6 +37,18 @@ jobs:
           try { Assert-LiveReleaseReadiness $p } catch { $blocked=$true; Write-Host $_.Exception.Message }
           if (!$blocked) {throw 'Unapproved candidate passed readiness'}
           Write-Host 'PASS actual full candidate production inventory and release refusal'
+      - name: Test controlled packaging with synthetic authorization only
+        shell: powershell
+        run: |
+          $review=Join-Path $env:RUNNER_TEMP 'TECTRA_RoofStudio_0.3.0_REVIEW_ONLY.zip'
+          $test=Join-Path $env:RUNNER_TEMP 'tectra-synthetic-controlled'
+          python -B ci/test_controlled_candidate.py $review $test
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          . (Join-Path $test 'installer/Deploy.ps1') -LibraryOnly
+          $null=Test-PackageIntegrity $test
+          Assert-LiveReleaseReadiness $test
+          Write-Host 'PASS synthetic approved package through actual production readiness gate'
+          Remove-Item -LiteralPath $test -Recurse -Force
       - name: Native fixture and isolated deployment verification on exact candidate bytes
         shell: powershell
         run: |

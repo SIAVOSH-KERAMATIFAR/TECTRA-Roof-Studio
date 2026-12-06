@@ -6,6 +6,7 @@ class AuthorizationTests(unittest.TestCase):
         # Synthetic only; this record is never written to a real candidate.
         self.record={'schema':1,'version':'0.3.0','source_commit':'a'*40,'installation_authorized':True,
                      'authority':'independent_management','decision_id':'fixture','scope':'controlled_disposable_project',
+                     'review_archive_sha256':'c'*64,'review_marker_sha256':'d'*64,
                      'decision_url':'https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/pull/1#issuecomment-1'}
         self.evidence={'status':'installed','version':'0.3.0','installed_marker_sha256':'b'*64}
     def validate(self): validate_authorization(self.record,'0.3.0','b'*64,self.evidence)

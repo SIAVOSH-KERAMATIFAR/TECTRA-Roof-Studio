@@ -12,6 +12,8 @@ def validate_authorization(record,version,marker_sha,evidence):
         raise RuntimeError('Candidate installation has not been independently authorized')
     if not re.match(r'^[a-f0-9]{40}$',record.get('source_commit') or '') or not record.get('decision_id') or not re.match(r'^https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/pull/1#issuecomment-[0-9]+$',record.get('decision_url') or ''):
         raise RuntimeError('Candidate review identity unavailable')
+    if any(not re.match(r'^[a-f0-9]{64}$',record.get(k) or '') for k in ('review_archive_sha256','review_marker_sha256')):
+        raise RuntimeError('Reviewed package digests missing')
     if evidence.get('status')!='installed' or evidence.get('version')!=version or evidence.get('installed_marker_sha256')!=marker_sha:
         raise RuntimeError('Verified installation evidence does not match candidate payload')
 

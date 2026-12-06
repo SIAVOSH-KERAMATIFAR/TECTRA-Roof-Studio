@@ -68,6 +68,7 @@ def build(dest):
     copy(ROOT/'ci/test_installer_identity.ps1',dest/'tests/test_installer_identity.ps1')
     copy(ROOT/'ci/migration_inventory.json',dest/'project/ORIGINAL_MIGRATION_INVENTORY.json')
     copy(DEV/'authorization.json',dest/'project/A007_DEVELOPMENT_AUTHORIZATION.json')
+    copy(ROOT/'development/a008/authorization.json',dest/'project/A008_DEVELOPMENT_AUTHORIZATION.json')
     lib=ext/'lib/tectra_roof'
     patch(lib/'ui/application.py',"PRODUCT_VERSION='0.2.6'","PRODUCT_VERSION='0.3.0'")
     patch(lib/'ui/application.py',"Planned feature. No design generation is available in Phase 01.","Use Roof and Trusses on the ribbon for the limited architectural candidate. Remaining workspace functions are planned.")
@@ -89,7 +90,7 @@ def build(dest):
         Assert-PlainPath $authPath
         if (!(Test-Path -LiteralPath $authPath -PathType Leaf) -or (Get-Item -LiteralPath $authPath).Length -gt 16384) {throw 'Candidate authorization missing'}
         $candidate=Get-Content -LiteralPath $authPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($candidate.schema -ne 1 -or $candidate.version -cne $release.version -or $candidate.source_commit -cne $release.source_commit -or $candidate.source_commit -cnotmatch '^[a-f0-9]{40}$' -or $candidate.installation_authorized -isnot [bool] -or !$candidate.installation_authorized -or $candidate.authority -cne 'independent_management' -or $candidate.decision_id -cne $assignment.id -or $candidate.scope -cne 'controlled_disposable_project' -or $authorized[0].source_commit -cne $candidate.source_commit -or $authorized[0].scope -cne $candidate.scope -or $candidate.decision_url -cnotmatch '^https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/pull/1#issuecomment-[0-9]+$' -or $authorized[0].source -cne $candidate.decision_url) {throw 'Reviewed candidate authorization mismatch'}
+        if ($candidate.schema -ne 1 -or $candidate.version -cne $release.version -or $candidate.source_commit -cne $release.source_commit -or $candidate.source_commit -cnotmatch '^[a-f0-9]{40}$' -or $candidate.installation_authorized -isnot [bool] -or !$candidate.installation_authorized -or $candidate.authority -cne 'independent_management' -or $candidate.decision_id -cne $assignment.id -or $candidate.scope -cne 'controlled_disposable_project' -or $authorized[0].source_commit -cne $candidate.source_commit -or $authorized[0].scope -cne $candidate.scope -or $candidate.decision_url -cnotmatch '^https://github.com/SIAVOSH-KERAMATIFAR/TECTRA-Roof-Studio/pull/1#issuecomment-[0-9]+$' -or $authorized[0].source -cne $candidate.decision_url -or $candidate.review_archive_sha256 -cnotmatch '^[a-f0-9]{64}$' -or $candidate.review_marker_sha256 -cnotmatch '^[a-f0-9]{64}$' -or $candidate.review_archive_sha256 -cne $authorized[0].review_archive_sha256 -or $candidate.review_marker_sha256 -cne $authorized[0].review_marker_sha256 -or $candidate.review_archive_sha256 -cne $release.review_archive_sha256 -or $candidate.review_marker_sha256 -cne $release.review_marker_sha256) {throw 'Reviewed candidate authorization mismatch'}
     }
 """
     patch(deploy,anchor,anchor+extra)
@@ -127,6 +128,8 @@ def build(dest):
           {'id':'M04','status':'partial','depends':['M02'],'source':['modules/frame_layout.py','modules/input_controls.py']},
           {'id':'M05','status':'partial','depends':['M04'],'source':['modules/frame_layout.py','modules/profile_rules.py','adapters/architectural_writer.py']},
           {'id':'M07','status':'partial','depends':['M02','M05'],'source':['modules/secondary_system.py']},
+          {'id':'M08','status':'partial','depends':['M05'],'source':['modules/supplemental.py','adapters/architectural_writer.py']},
+          {'id':'M09','status':'partial','depends':['M05'],'source':['modules/supplemental.py']},
           {'id':'M11','status':'partial','depends':['M05'],'source':['modules/connection_joint.py','adapters/architectural_writer.py']},
           {'id':'M13','status':'partial','depends':['M02'],'source':['modules/secondary_system.py']},
           {'id':'M15','status':'partial','depends':['M02','M05'],'source':['modules/quantity_preview.py']}]}
