@@ -9,6 +9,7 @@ from tectra_roof.modules.frame_layout import frames
 from tectra_roof.modules.secondary_system import purlins, clerestory_panel
 from tectra_roof.modules.connection_joint import select_joint
 from tectra_roof.modules.supplemental import supplemental
+from tectra_roof.modules.roof_assembly import layers
 
 MAX_OPERATION_MEMBERS=4000
 
@@ -72,16 +73,18 @@ def _canonical(patch):
                [rev[i:]+rev[:i] for i in range(len(rev))])
 
 class DesignPlan(ImmutableContract):
-    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z','connection_joint','supplemental_by_patch','edge_ties','bracing_bays')
+    __slots__=('patches','mode','representation','thickness','clearance','frames_by_patch','supports','settings','duplicate_keys','member_count','secondary_by_patch','panels','secondary_settings','overhang_confirmed','section_rotation_deg','physical_min_z','connection_joint','supplemental_by_patch','edge_ties','bracing_bays','assembly_layers')
     def __init__(self,patches,mode,representation,thickness,clearance=0.15,supports=(),
                  confirmed=False,angle=0.,spacing=5.,panels=6,minimum_bottom=0.,minimum_depth=.3,kind='Pratt',
                  purlin_spacing=None,purlin_rise=0.,clerestory_pairs=(),panel_thickness=.024,panel_clearance=.05,
-                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None,connection_joint=None,edge_ties=False,bracing_bays=()):
+                 overhang_confirmed=False,section_rotation_deg=0.,physical_min_z=None,connection_joint=None,edge_ties=False,bracing_bays=(),assembly_layers=()):
         patches=validate_patches(patches)
         if mode not in ('roof','roof_and_frames','frames_existing'): raise ValueError('Unsupported generation mode')
         if representation not in ('geometric_solid','native_footprint'): raise ValueError('Unsupported roof representation')
         thickness=finite(thickness); clearance=finite(clearance)
         if thickness<=EPS or thickness>5 or clearance<0 or clearance>10: raise ValueError('Invalid vertical roof thickness or top-chord clearance')
+        if assembly_layers and (mode=='frames_existing' or representation!='geometric_solid'): raise ValueError('Explicit layers require a new geometric roof; native roof types retain their own compound structure')
+        self.assembly_layers=layers(assembly_layers,thickness)
         if mode!='frames_existing' and representation=='native_footprint':
             for p in patches: native_slope_edge(p)
         if mode=='frames_existing' and len(patches)!=1: raise ValueError('Select one supported existing roof face')
@@ -146,6 +149,7 @@ class DesignPlan(ImmutableContract):
                 'layout':list(self.settings),'duplicate_keys':list(self.duplicate_keys),
                 'secondary_settings':list(self.secondary_settings),
                 'overhang_confirmed':self.overhang_confirmed,'section_rotation_deg':self.section_rotation_deg,'physical_min_z':self.physical_min_z,'connection_joint':self.connection_joint,
+                'assembly_layers':[l.to_dict() for l in self.assembly_layers],
                 'edge_ties':self.edge_ties,'bracing_bays':self.bracing_bays,'supplemental':[[m.to_dict() for m in ms] for ms in self.supplemental_by_patch],
                 'purlins':[[m.to_dict() for m in ms] for ms in self.secondary_by_patch],
                 'clerestory_panels':[p.to_dict() for p in self.panels]}

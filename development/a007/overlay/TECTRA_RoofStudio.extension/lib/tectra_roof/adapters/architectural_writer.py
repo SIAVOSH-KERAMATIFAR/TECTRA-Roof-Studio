@@ -12,6 +12,7 @@ from tectra_roof.modules.design_plan import native_slope_edge, chain_lines
 from tectra_roof.modules.roof_design import RoofPatch
 from tectra_roof.modules.owned_roof import geometry_digest, validate_owned_roof
 from tectra_roof.modules.input_controls import require_overhang_ack
+from tectra_roof.modules.roof_assembly import layer_patch
 from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile
 from tectra_roof.modules.connection_joint import select_joint, verify_connected_ids, TEMPLATE_ID, TEMPLATE_VERSION
 from tectra_roof.core.transactions import execute
@@ -167,14 +168,27 @@ class RevitWriter(object):
         expected=patch.area*thickness/(0.3048**3)
         if abs(sum(x.Volume for x in result)-expected)>max(1e-5,expected*1e-7): raise RuntimeError('Roof solid volume mismatch')
         return result,expected
-    def _geometric_roof(self,patch,thickness,material_id,component_id):
-        db=self.db; solids,volume=self._solids(patch,thickness,material_id)
+    def _geometric_roof(self,patch,thickness,material_id,component_id,assembly=()):
+        db=self.db
+        if assembly:
+            solids=self.List[db.GeometryObject](); volume=0.
+            for layer in assembly:
+                mat=self.doc.GetElement(layer.material_uid)
+                if not isinstance(mat,db.Material) or not mat.IsValidObject: raise ValueError('Selected layer material missing from project')
+                parts,v=self._solids(layer_patch(patch,layer),layer.thickness,mat.Id)
+                for solid in parts: solids.Add(solid)
+                volume+=v
+        else: solids,volume=self._solids(patch,thickness,material_id)
         cat=db.ElementId(db.BuiltInCategory.OST_GenericModel)
         shape=db.DirectShape.CreateElement(self.doc,cat)
         shape.ApplicationId=APP_ID; shape.ApplicationDataId=component_id
         shape.SetShape(solids); self.doc.Regenerate()
         actual=sum(g.Volume for g in shape.get_Geometry(db.Options()) if isinstance(g,db.Solid))
         if abs(actual-volume)>max(1e-5,volume*1e-6): raise RuntimeError('Stored DirectShape roof geometry mismatch')
+        if assembly:
+            expected=set(str(self.doc.GetElement(l.material_uid).Id) for l in assembly)
+            actual_materials=set(str(f.MaterialElementId) for g in shape.get_Geometry(db.Options()) if isinstance(g,db.Solid) for f in g.Faces)
+            if not expected.issubset(actual_materials): raise RuntimeError('Stored assembly material readback mismatch')
         return shape
     def _clerestory(self,panel,material_id,component_id):
         db=self.db; nx,ny,nz=panel.normal
@@ -319,9 +333,11 @@ class RevitWriter(object):
                 if plan.mode!='frames_existing':
                     key='geo-'+uuid.uuid4().hex
                     element=(self._native_roof(patch,plan.thickness,level,roof_type) if plan.representation=='native_footprint'
-                             else self._geometric_roof(patch,plan.thickness,material_id,key))
+                             else self._geometric_roof(patch,plan.thickness,material_id,key,plan.assembly_layers))
                     cfg={'patch':patch.to_dict(),'representation':plan.representation,'vertical_thickness_m':plan.thickness,'element_unique_id':element.UniqueId}
-                    if plan.representation=='geometric_solid': cfg['geometry_sha256']=self._geometry_digest(element)
+                    if plan.representation=='geometric_solid':
+                        cfg['geometry_sha256']=self._geometry_digest(element)
+                        cfg['assembly_layers']=[l.to_dict() for l in plan.assembly_layers]
                     comp=Component(system,key,'M02',VERSION,operation,[],False,cfg); registry.add(comp)
                     self._tag(element,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
                     output.append(element.Id); dependency=[key]; roof_keys[i]=key; roof_elements[i]=element

@@ -13,6 +13,7 @@ from tectra_roof.modules.quantity_preview import quantities
 from tectra_roof.modules.input_controls import apply_elevations, layout_metrics, require_overhang_ack
 from tectra_roof.modules.connection_joint import joint_catalog, select_joint
 from tectra_roof.modules.supplemental import parse_bays
+from tectra_roof.modules.roof_assembly import parse_layer_rows, FUNCTIONS
 
 XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="TECTRA | Roof and truss designer"
@@ -43,6 +44,11 @@ XAML=r'''<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentatio
      <TextBlock Margin="8,0" x:Name="TypeHint" TextWrapping="Wrap" Foreground="#46627B"/>
      <TextBlock Margin="8,0" Text="Vertical roof thickness (m); must match native type"/><TextBox x:Name="ThicknessValue" Margin="8" Text="0.20"/>
      <TextBlock Margin="8,0" Text="Geometric solid material"/><ComboBox x:Name="Material" Margin="8"/>
+     <TextBlock Margin="8,0" Text="Optional geometric assembly, top to bottom: name; function; material number; vertical thickness (m). Total must match roof thickness." TextWrapping="Wrap"/>
+     <TextBlock Margin="8,0" Text="Functions: covering, insulation, air_control, vapour_control, liner, deck, other" TextWrapping="Wrap"/>
+     <TextBox x:Name="AssemblyRows" Margin="8" Height="80" AcceptsReturn="True"/>
+     <TextBlock Margin="8,0" Text="Material numbers (actual loaded project materials)"/>
+     <ComboBox x:Name="AssemblyMaterials" Margin="8"/>
      <TextBlock Margin="8,0" Text="Reference level"/><ComboBox x:Name="Level" Margin="8"/>
      <TextBlock Text="02  PRIMARY STRUCTURE" FontWeight="Bold" Margin="8,16,8,8"/>
      <TextBlock Margin="8,0" Text="Two intended support centerlines per patch: patch; X,Y,Z; X,Y,Z. Z = required bottom-chord bearing centerline." TextWrapping="Wrap"/>
@@ -224,6 +230,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     materials=[None]+sorted(list(db.FilteredElementCollector(doc).OfClass(db.Material)),key=lambda e:_element_label(db,e))
     choices('Material',materials,['By category']+[_element_label(db,e) for e in materials[1:]])
     choices('PanelMaterial',materials,['By category']+[_element_label(db,e) for e in materials[1:]])
+    choices('AssemblyMaterials',materials[1:],['%d | %s'%(i+1,_element_label(db,e)) for i,e in enumerate(materials[1:])])
     types=sorted(list(db.FilteredElementCollector(doc).OfClass(db.FamilySymbol).OfCategory(db.BuiltInCategory.OST_StructuralFraming)),key=lambda e:_element_label(db,e))
     roles={'top':'TopType','bottom':'BottomType','vertical':'VerticalType','diagonal':'DiagonalType'}
     for control in list(roles.values())+['PurlinType','SupplementalType']: choices(control,types,[_element_label(db,e) for e in types])
@@ -237,6 +244,7 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
     if existing:
         c('Vertices').IsReadOnly=True; c('Fillets').IsEnabled=False; c('Representation').IsEnabled=False
         c('SlopeRows').IsEnabled=False; c('EdgeRows').IsEnabled=False
+        c('AssemblyRows').IsEnabled=False; c('AssemblyMaterials').IsEnabled=False
         c('RoofType').IsEnabled=False; c('Material').IsEnabled=False; c('ClerestoryEdges').IsEnabled=False
         c('ThicknessValue').Text='%.9f'%existing_thickness; c('ThicknessValue').IsReadOnly=True
         c('TypeHint').Text='Thickness measured from selected existing roof top and underside planes.'
@@ -266,7 +274,8 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             panel_thickness=float(c('PanelThickness').Text),panel_clearance=float(c('PanelClearance').Text),
             overhang_confirmed=bool(c('OverhangConfirm').IsChecked),section_rotation_deg=float(c('SectionRotation').Text),
             physical_min_z=float(c('PhysicalMinZ').Text) if c('PhysicalMinZ').Text.strip() else None,connection_joint=connection_joint,
-            edge_ties=bool(c('EdgeTies').IsChecked),bracing_bays=parse_bays(c('BracingBays').Text,len(patches)) if c('BracingBays').Text.strip() else ())
+            edge_ties=bool(c('EdgeTies').IsChecked),bracing_bays=parse_bays(c('BracingBays').Text,len(patches)) if c('BracingBays').Text.strip() else (),
+            assembly_layers=parse_layer_rows(c('AssemblyRows').Text,[e.UniqueId for e in materials[1:]]))
         symbols={} if not plan.member_count else dict((role,selected(control,types)) for role,control in roles.items())
         if plan.secondary_by_patch: symbols['purlin']=selected('PurlinType',types)
         for role in set(e.member.role for ms in plan.supplemental_by_patch for e in ms): symbols[role]=selected('SupplementalType',types)
@@ -307,7 +316,9 @@ def show_dialog(uiapp,db,doc,patch=None,existing=False,existing_thickness=None,s
             msg+='\nRoof surface %.2f m2; clerestory face %.2f m2; framing centerline %.2f m.'%(takeoff['roof_surface_m2'],takeoff['clerestory_face_m2'],takeoff['total_centerline_m'])
             for role,row in sorted(takeoff['roles'].items()):
                 msg+='\n%s: %d / %.2f m'%(role,row['count'],row['centerline_m'])
-            msg+='\nGeometric quantities only; no fabrication lengths or structural sizing.'
+            for row in takeoff['assembly_layers']:
+                msg+='\n%s: offset %.3f m; thickness %.3f m; volume %.3f m3'%(row['name'],row['vertical_offset_m'],row['vertical_thickness_m'],row['volume_m3'])
+            msg+='\nGeometric quantities only; no fabrication lengths or structural sizing. Roof layers are continuous solids, not panel/clip manufacturing geometry.'
             msg+='\nRoof modes: '+', '.join('planar' if p.is_planar else 'segmented' for p in plan.patches)
             msg+='\nNative write will check actual section rotation, profile/roof intersections and optional minimum profile elevation. No structural calculation, verified bearing or connections. No source elements modified.'
             c('Summary').Text=msg; c('Status').Text='Validated geometry. Review both previews before creation.'

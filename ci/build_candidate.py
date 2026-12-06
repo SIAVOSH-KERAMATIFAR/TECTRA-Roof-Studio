@@ -131,6 +131,7 @@ def build(dest):
           {'id':'M08','status':'partial','depends':['M05'],'source':['modules/supplemental.py','adapters/architectural_writer.py']},
           {'id':'M09','status':'partial','depends':['M05'],'source':['modules/supplemental.py']},
           {'id':'M11','status':'partial','depends':['M05'],'source':['modules/connection_joint.py','adapters/architectural_writer.py']},
+          {'id':'M12','status':'partial','depends':['M02'],'source':['modules/roof_assembly.py','adapters/architectural_writer.py']},
           {'id':'M13','status':'partial','depends':['M02'],'source':['modules/secondary_system.py']},
           {'id':'M15','status':'partial','depends':['M02','M05'],'source':['modules/quantity_preview.py']}]}
     for module in caps['modules']:
