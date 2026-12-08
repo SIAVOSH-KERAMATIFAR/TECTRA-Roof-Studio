@@ -65,6 +65,7 @@ def build(dest):
     copy(DEV/'installer_overlay/installer/Deploy.ps1',dest/'installer/Deploy.ps1')
     for p in files(DEV/'tests'):
         copy(p,dest/'tests/a007'/p.relative_to(DEV/'tests'))
+    copy(ROOT/'ci/candidate_tests/test_candidate_manifest.py',dest/'tests/a007/test_candidate_manifest.py')
     copy(ROOT/'ci/test_installer_identity.ps1',dest/'tests/test_installer_identity.ps1')
     copy(ROOT/'ci/migration_inventory.json',dest/'project/ORIGINAL_MIGRATION_INVENTORY.json')
     copy(DEV/'authorization.json',dest/'project/A007_DEVELOPMENT_AUTHORIZATION.json')
