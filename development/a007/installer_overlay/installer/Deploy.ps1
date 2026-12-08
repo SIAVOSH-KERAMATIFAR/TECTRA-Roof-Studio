@@ -7,13 +7,22 @@ $Source=Join-Path $Package $Identity
 function Assert-PlainPath([string]$Path) {
     $p=[IO.Path]::GetFullPath($Path)
     if ($p -match '^\\\\') {throw 'Network roots are not supported for atomic deployment.'}
+    # Check every ancestor, root first, without repeated PowerShell provider
+    # resolution. A missing path is allowed; access or other IO errors fail closed.
+    $ancestors=New-Object 'System.Collections.Generic.List[string]'
     while ($p) {
-        if (Test-Path -LiteralPath $p) {
-            $item=Get-Item -LiteralPath $p -Force
-            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Reparse point refused: $p" }
-        }
-        $parent=Split-Path -Parent $p
+        $ancestors.Add($p)
+        $parent=[IO.Path]::GetDirectoryName($p)
         if (!$parent -or $parent -eq $p) {break}; $p=$parent
+    }
+    for ($i=$ancestors.Count-1; $i -ge 0; $i--) {
+        $p=$ancestors[$i]
+        try {$attributes=[IO.File]::GetAttributes($p)} catch {
+            $cause=$_.Exception.GetBaseException()
+            if ($cause -is [IO.FileNotFoundException] -or $cause -is [IO.DirectoryNotFoundException]) {continue}
+            throw
+        }
+        if ($attributes -band [IO.FileAttributes]::ReparsePoint) {throw "Reparse point refused: $p"}
     }
 }
 # Shared, Windows PowerShell 5.1-compatible atomic write. Retain the previous

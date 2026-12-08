@@ -26,7 +26,20 @@ try {
         if ($roots.Count -ne 1 -or $roots[0] -ine $destination) {throw 'Test discovery escaped private destination'}
         $roots
     } {'CONFIRM'} $false
-    if ($rc -ne 0) {throw 'Production workflow did not succeed in private test root'}
+    if ($rc -ne 0) {
+        # Only structured process metadata from this CI-created private root.
+        $evidencePath=Join-Path $localBase 'TECTRA/RoofStudio/compatibility.json'
+        if (Test-Path -LiteralPath $evidencePath -PathType Leaf) {
+            $evidence=Get-Content -LiteralPath $evidencePath -Raw -Encoding UTF8|ConvertFrom-Json
+            foreach ($name in @('fixture_process','native_process','workflow_process')) {
+                $child=$evidence.$name
+                if ($child) {
+                    Write-Host ('FAILED PREFLIGHT '+$name+': '+($child|Select-Object outcome,elapsed_ms,exit_code,timed_out,termination_confirmed,drained,validation,stdout_chars,stderr_chars|ConvertTo-Json -Compress))
+                }
+            }
+        }
+        throw 'Production workflow did not succeed in private test root'
+    }
     $target=Join-Path $destination $Identity
     $null=Test-OwnedTree $target
     if ((Marker-Digest $target) -cne (Marker-Digest $Source)) {throw 'Installed marker differs from synthetic package'}

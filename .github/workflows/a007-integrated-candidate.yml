@@ -15,6 +15,7 @@ jobs:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Build exact review package and execute offline regressions
+        id: build
         env:
           EXPECTED_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: powershell
@@ -28,6 +29,7 @@ jobs:
           python -B ci/test_integrated_candidate.py $p
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Production integrity gate and unauthorized live deployment refusal
+        id: integrity
         shell: powershell
         run: |
           if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) {throw 'Windows PowerShell 5.1 required'}
@@ -54,6 +56,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
           Remove-Item -LiteralPath $test -Recurse -Force
       - name: Native fixture and isolated deployment verification on exact candidate bytes
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.integrity.outcome == 'success' }}
         shell: powershell
         run: |
           $p=Join-Path $env:RUNNER_TEMP 'tectra-integrated-candidate'
