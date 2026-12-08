@@ -81,6 +81,9 @@ def build(dest):
     # Keep exported diagnostics compatible with the installer's fixed safe reasons.
     patch(lib/'ui/errors.py',"_FAILURE_REASONS = (","_FAILURE_REASONS = ('Expected tree identity invalid', 'Verified tree identity changed', 'Recovery move identity changed', 'Backup destination occupied unexpectedly', 'Unresolved TECTRA model operation; independent recovery review required', ")
     patch(lib/'ui/errors.py',"_FAILURE_IDS = (","_FAILURE_IDS = ('TREE_IDENTITY_INVALID', 'TREE_IDENTITY_CHANGED', 'RECOVERY_MOVE_IDENTITY_CHANGED', 'BACKUP_DESTINATION_OCCUPIED', 'MODEL_OPERATION_UNRESOLVED', ")
+    # Candidate-only correction: keep the original migration bytes unchanged.
+    patch(dest/'tests/verify_release.py',"def verify_checksums(root,relative):\n","def verify_checksums(root,relative):\n    root=Path(root).resolve()\n")
+    patch(dest/'tests/verify_release.py',"        p=safe_path(root,path); require(path not in listed,'Duplicate manifest entry: '+path)","        p=safe_path(root,path); require(p!=manifest,'Manifest cannot list itself'); require(path not in listed,'Duplicate manifest entry: '+path)")
     deploy=dest/'installer/Deploy.ps1'
     patch(deploy,"version='0.2.6'","version='0.3.0'",2)
     # Require the runtime authorization record to agree with the existing independent
