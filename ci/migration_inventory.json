@@ -7,7 +7,7 @@
   "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
   "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
   "original_package_files": 196,
-  "inventory_as_of_parent": "73988b5e9884dbc1c06c3746d8d569f479149bfd",
+  "inventory_as_of_parent": "26d9f016273826a2f39e17b908121e64198941dd",
   "public_migration_complete": false,
   "imported": [
     {
@@ -223,6 +223,10 @@
       "git_blob_sha1": "3117cc060812bf795da35bbd6da667bd7d4e2f93"
     },
     {
+      "path": "architecture/ARCHITECTURE.md",
+      "git_blob_sha1": "6b2b3cecd225b1ef13db98f560b3f687d653a0e0"
+    },
+    {
       "path": "architecture/DATA_CONTRACTS.md",
       "git_blob_sha1": "2f638690b6034febb88c2ae97b4462b89e139182"
     },
@@ -247,8 +251,40 @@
       "git_blob_sha1": "0eecdc4ec7de3d1afae97ec1bb305c52c6d7db00"
     },
     {
+      "path": "architecture/decisions/ADR-0001-execution-engine.md",
+      "git_blob_sha1": "732363454d3b0805e4c18da9cd7353246ca9c694"
+    },
+    {
+      "path": "architecture/decisions/ADR-0002-modular-architecture.md",
+      "git_blob_sha1": "fa2e149aaffe5edbec870eb53f2c9916f9078ba6"
+    },
+    {
+      "path": "architecture/decisions/ADR-0003-project-persistence.md",
+      "git_blob_sha1": "c12c306a972b5c43ba77a2f76605d7ba166a783e"
+    },
+    {
+      "path": "architecture/decisions/ADR-0004-geometry-tolerances.md",
+      "git_blob_sha1": "ed9a63732762cf9abdfbeebbc67be2d51c0afa57"
+    },
+    {
+      "path": "architecture/decisions/ADR-0005-ui-framework.md",
+      "git_blob_sha1": "888f0133836f1eccd7330d6ee42741cbc25df38f"
+    },
+    {
+      "path": "architecture/decisions/ADR-0006-connection-representation.md",
+      "git_blob_sha1": "b7ff325b8909eeb06467f815bdb856239f1c6dcf"
+    },
+    {
       "path": "documentation/CONNECTION_LIBRARY.md",
       "git_blob_sha1": "9f957eb3551efaee221cd2f78b76bc01bdefe5b5"
+    },
+    {
+      "path": "documentation/DEVELOPER_GUIDE.md",
+      "git_blob_sha1": "9c7e19b04a1dde38918ccb45122e9bd276aafe86"
+    },
+    {
+      "path": "documentation/USER_GUIDE.md",
+      "git_blob_sha1": "4fb2ff6523d6570997d9cd6f6bd36ee8a01c7d88"
     },
     {
       "path": "fixtures/rectangle_metres.json",
@@ -407,48 +443,6 @@
       "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "architecture/ARCHITECTURE.md",
-      "sha256": "6447344edb39372ce37260a7793ce8d3fec01775d031a9153a89bc9d22992ad3",
-      "size": 2554,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "architecture/decisions/ADR-0001-execution-engine.md",
-      "sha256": "9311dac34f719c5c4d2c4dd95f8b3110f0c153eab96e9bd5f101f40a4e169ce8",
-      "size": 503,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "architecture/decisions/ADR-0002-modular-architecture.md",
-      "sha256": "eb3d208a12003479078b46e2a5d7919e5343c987eebe683ade371d4119a63b32",
-      "size": 465,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "architecture/decisions/ADR-0003-project-persistence.md",
-      "sha256": "b73c7b334eb7c2ad1d9aa7055ad515d16e4b8f385a32d3d88f7f24f12525fb11",
-      "size": 523,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "architecture/decisions/ADR-0004-geometry-tolerances.md",
-      "sha256": "9eea255a0b0fb64b070948b8ffe9994915f7cdb620ca9b5fcc55685546f83c87",
-      "size": 505,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "architecture/decisions/ADR-0005-ui-framework.md",
-      "sha256": "9f18eb2960630b013001d8e0b1c17a1b147397650e8cb0fbf6083aff4e4ab23a",
-      "size": 428,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "architecture/decisions/ADR-0006-connection-representation.md",
-      "sha256": "cb2b42412c83c0554a4f7719cd95ea0eeffdbec30b94552eef0c714da88c2597",
-      "size": 484,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
       "path": "architecture/decisions/ADR-0007-C02-foundation-policies.md",
       "sha256": "00c8c8cfdf2aca7d6a540ec2a2022caa5a79d2ec1d9f4e07fd3f62509edd628b",
       "size": 1628,
@@ -503,12 +497,6 @@
       "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
-      "path": "documentation/DEVELOPER_GUIDE.md",
-      "sha256": "14ae42c0d2e24f1cc0f752a70440694afc170027f166b23ded1b766f186969e2",
-      "size": 3056,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
       "path": "documentation/INSTALLATION_GUIDE.md",
       "sha256": "48ef49e393234035952d933f20672ee94db61673174d95cb99bc29c2ffa23b7e",
       "size": 3480,
@@ -524,12 +512,6 @@
       "path": "documentation/UI_DESIGN_SYSTEM.md",
       "sha256": "3ce045331ab7abb231fc1e7809c1ec7bf4356549c670a778597655107a06c69c",
       "size": 1482,
-      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
-    },
-    {
-      "path": "documentation/USER_GUIDE.md",
-      "sha256": "4d6fce73a9e4c8f5ec54eea1bd4c257cdaab23fde85034571aadf75bf195032c",
-      "size": 2750,
       "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
     },
     {
@@ -963,5 +945,5 @@
   ],
   "external_location": "Original TECTRA_RoofStudio_01_RC04_C02.zip preserved in ChatGPT Library; verified archive SHA-256 above. Each member is TECTRA_RoofStudio/<path>. Private original archive not published to GitHub.",
   "unclassified_or_pending": 0,
-  "external_source_pending": 65
+  "external_source_pending": 56
 }
