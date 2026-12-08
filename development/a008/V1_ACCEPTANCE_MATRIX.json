@@ -3,7 +3,7 @@
   "authority": "A-008",
   "source": "TECTRA_RoofStudio/project/REQUIREMENTS_MATRIX.csv",
   "source_sha256": "eb45b03724b8eb704c7d757a10c65e76d1201e9820bd824ca7e415a0c9f8cec4",
-  "reviewed_baseline": "99f4c6040bee71b453357c4a80376eaa0f65a14e",
+  "reviewed_baseline": "9e5a052a0fa14dadd7230958c4daac3a6a3a2670",
   "requirement_count": 119,
   "final_release_approved": false,
   "records": [
@@ -14,10 +14,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -34,10 +34,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -54,10 +54,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -74,10 +74,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -94,10 +94,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -114,10 +114,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -134,10 +134,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -154,10 +154,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -174,10 +174,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -194,15 +194,15 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
-      "evidence": "Original archive evidence retained; current full requirement verification pending",
-      "status": "OPEN",
+      "evidence": "Original 83,109-byte master specification restored byte-for-byte; original SHA256 6b5b273c27cb0eb0c72565be40bae5b0772673453a60f63f69773e3b3ea6902c. Full V1 reconciliation remains open.",
+      "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-00",
       "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
@@ -214,10 +214,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -234,10 +234,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -254,10 +254,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -274,10 +274,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -294,10 +294,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -314,10 +314,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -334,10 +334,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -354,10 +354,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -374,10 +374,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -394,10 +394,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -414,10 +414,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -434,10 +434,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -454,10 +454,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -474,10 +474,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -494,10 +494,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -514,10 +514,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/roof_design.py",
@@ -541,10 +541,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/roof_design.py",
@@ -565,10 +565,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/roof_design.py"
@@ -587,10 +587,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/owned_roof.py",
@@ -613,10 +613,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/frame_layout.py",
@@ -640,10 +640,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/frame_layout.py",
@@ -666,19 +666,21 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
-        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/supplemental.py"
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/supplemental.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/independent_connections.py"
       ],
       "applicable_test_files": [
-        "development/a007/tests/test_supplemental.py"
+        "development/a007/tests/test_supplemental.py",
+        "development/a007/tests/test_independent_connections.py"
       ],
-      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
-      "status": "PARTIAL_OR_HISTORICAL",
+      "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
+      "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-05",
       "remaining": "Independent primary and transfer beams, existing members and native interfaces"
@@ -690,10 +692,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/secondary_system.py",
@@ -716,10 +718,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/supplemental.py"
@@ -740,10 +742,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/supplemental.py"
@@ -764,10 +766,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/column_layout.py",
@@ -789,22 +791,24 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/connection_library.py",
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/connection_joint.py",
-        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/independent_connections.py"
       ],
       "applicable_test_files": [
         "development/a007/tests/test_connection_library.py",
-        "development/a007/tests/test_connection_joint.py"
+        "development/a007/tests/test_connection_joint.py",
+        "development/a007/tests/test_independent_connections.py"
       ],
-      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
-      "status": "PARTIAL_OR_HISTORICAL",
+      "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
+      "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-07",
       "remaining": "Nine templates explicitly unsupported; native service compatibility and actual detail geometry unverified"
@@ -816,20 +820,22 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/connection_library.py",
-        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/independent_connections.py"
       ],
       "applicable_test_files": [
-        "development/a007/tests/test_connection_library.py"
+        "development/a007/tests/test_connection_library.py",
+        "development/a007/tests/test_independent_connections.py"
       ],
-      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
-      "status": "PARTIAL_OR_HISTORICAL",
+      "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
+      "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-07",
       "remaining": "Independent plates, bolts, welds, fasteners, setbacks, cuts and contact checks"
@@ -841,10 +847,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/connection_library.py"
@@ -865,10 +871,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/roof_assembly.py",
@@ -890,10 +896,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/secondary_system.py",
@@ -915,10 +921,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/system_lifecycle.py",
@@ -940,10 +946,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/quantity_preview.py",
@@ -967,10 +973,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/system_lifecycle.py",
@@ -994,20 +1000,22 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/system_lifecycle.py",
-        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/independent_connections.py"
       ],
       "applicable_test_files": [
-        "development/a007/tests/test_system_lifecycle.py"
+        "development/a007/tests/test_system_lifecycle.py",
+        "development/a007/tests/test_independent_connections.py"
       ],
-      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
-      "status": "PARTIAL_OR_HISTORICAL",
+      "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
+      "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-10",
       "remaining": "Dependency-aware editing/regeneration and recovery; currently audit and conservative deletion"
@@ -1019,10 +1027,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "ci/build_candidate.py",
@@ -1048,10 +1056,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/errors.py",
@@ -1074,10 +1082,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "ci/test_architectural_slice.py",
@@ -1086,10 +1094,15 @@
       ],
       "applicable_test_files": [
         "development/a007/tests/test_system_lifecycle.py",
-        "TECTRA_RoofStudio/tests/test_rc04_c02.ps1"
+        "TECTRA_RoofStudio/tests/test_rc04_c02.ps1",
+        "TECTRA_RoofStudio/tests/test_phase01_payload.py",
+        "TECTRA_RoofStudio/tests/test_phase01_c02.py",
+        "TECTRA_RoofStudio/tests/test_phase01_rc02.py",
+        "TECTRA_RoofStudio/tests/test_phase01_rc03.py",
+        "ci/candidate_tests/test_candidate_manifest.py"
       ],
-      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
-      "status": "PARTIAL_OR_HISTORICAL",
+      "evidence": "Original archived suite: 213 passed, 4 skipped without Windows; restored four regression modules byte-exact. Candidate integrated offline regression step passed at 9e5a052; native installer and Revit checks remain outstanding.",
+      "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-11",
       "remaining": "Restore all original tests and complete native runtime and performance acceptance"
@@ -1101,10 +1114,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1121,10 +1134,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1141,15 +1154,21 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
-      "applicable_test_files": [],
-      "evidence": "Original archive evidence retained; current full requirement verification pending",
-      "status": "OPEN",
+      "applicable_test_files": [
+        "TECTRA_RoofStudio/tests/test_phase01_payload.py",
+        "TECTRA_RoofStudio/tests/test_phase01_c02.py",
+        "TECTRA_RoofStudio/tests/test_phase01_rc02.py",
+        "TECTRA_RoofStudio/tests/test_phase01_rc03.py",
+        "ci/candidate_tests/test_candidate_manifest.py"
+      ],
+      "evidence": "Original archived suite: 213 passed, 4 skipped without Windows; restored four regression modules byte-exact. Candidate integrated offline regression step passed at 9e5a052; native installer and Revit checks remain outstanding.",
+      "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-00",
       "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
@@ -1161,10 +1180,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1181,10 +1200,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1201,10 +1220,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1221,10 +1240,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [
         "ci/build_candidate.py",
@@ -1267,10 +1286,10 @@
       "original_status": "PLANNED",
       "original_verification": "NOT TESTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1287,10 +1306,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1307,10 +1326,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1327,10 +1346,10 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "project/MASTER_SPECIFICATION.md"
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "See detailed core rows",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1739,10 +1758,10 @@
       "original_status": "IMPLEMENTED",
       "original_verification": "AUTOMATED / DOCUMENT CHECK (limited scope)",
       "original_acceptance": "APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "tests/verify_release.py"
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/verify_release.py"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "test_release_counts; test_release_approval_consistency; test_release_checksum_path",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1849,10 +1868,10 @@
       "original_status": "IMPLEMENTED",
       "original_verification": "AUTOMATED TEST PASSED (limited scope)",
       "original_acceptance": "APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "tests/verify_release.py"
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/verify_release.py"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "test_stale_assignment_rehashed; test_contradictory_next_rehashed; test_matrix_tampering_rehashed; test_management_source_tampering_rehashed; test_rc02_authorization",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -1891,9 +1910,10 @@
       "original_status": "IMPLEMENTED",
       "original_verification": "AUTOMATED TEST PASSED (limited scope)",
       "original_acceptance": "APPROVED",
-      "historical_source": [],
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/verify_release.py"
+      ],
       "historical_missing_source": [
-        "tests/verify_release.py",
         "architecture/decisions/ADR-0009-RC02-authorization-precedence.md"
       ],
       "historical_test_references": "test_rc02_authorization",
@@ -2028,10 +2048,10 @@
       "original_status": "IMPLEMENTED",
       "original_verification": "OFFLINE / PARTIAL",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
-      "historical_missing_source": [
-        "tests/test_phase01_payload.py"
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/test_phase01_payload.py"
       ],
+      "historical_missing_source": [],
       "historical_test_references": "test_phase01; test_phase01_payload",
       "implementation_source": [],
       "applicable_test_files": [],
@@ -2698,10 +2718,11 @@
       "original_status": "IN DEVELOPMENT",
       "original_verification": "DOCUMENTED",
       "original_acceptance": "NOT APPROVED",
-      "historical_source": [],
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
       "historical_missing_source": [
-        "project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
-        "project/MASTER_SPECIFICATION.md"
+        "project/MANAGEMENT_DIRECTIVE_01_RC04.txt"
       ],
       "historical_test_references": "tests/verify_release.py",
       "implementation_source": [],

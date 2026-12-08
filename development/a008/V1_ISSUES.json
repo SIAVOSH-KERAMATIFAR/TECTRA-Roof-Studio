@@ -7,7 +7,7 @@
       "id": "V1-00",
       "title": "Original source and foundation continuity",
       "status": "OPEN",
-      "remaining": "Master specification and 73 remaining reviewable original source/docs/tests are external; original foundation defects must be reconciled"
+      "remaining": "Original master specification restored byte-exact; 97/196 archive files migrated, 65 reviewable source/docs remain external and 34 historical/private files retained separately; reconcile original foundation defects."
     },
     {
       "id": "V1-01",
@@ -37,7 +37,7 @@
       "id": "V1-05",
       "title": "Primary members and columns",
       "status": "OPEN",
-      "remaining": "Independent primary/transfer beams, profiles, inclined and layered columns, shared support interfaces"
+      "remaining": "Independent C15/C16 guarded interfaces added; remaining independent primary/transfer design, profiles, inclined/layered columns and shared supports require implementation/native verification."
     },
     {
       "id": "V1-06",
@@ -49,7 +49,7 @@
       "id": "V1-07",
       "title": "Connection library",
       "status": "OPEN",
-      "remaining": "Eight native subset paths, nine explicit unsupported, no fabrication/capacity; detailed plates/bolts/welds and verified references"
+      "remaining": "Eight frame paths and two guarded independent owned-member paths implemented; seven unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified."
     },
     {
       "id": "V1-08",
@@ -67,13 +67,13 @@
       "id": "V1-10",
       "title": "Editing and regeneration",
       "status": "OPEN",
-      "remaining": "Audit/fingerprint/deletion initial; safe editing, dependency regeneration, schema migration and recovery"
+      "remaining": "Cross-system connection dependency protection added; audit/fingerprint/deletion and safe editing remain partial; dependency regeneration, schema migration and recovery outstanding."
     },
     {
       "id": "V1-11",
       "title": "Final V1 integration",
       "status": "OPEN",
-      "remaining": "Complete traceability, all tests and native Revit acceptance, independent release approval"
+      "remaining": "All 119 identities retained; exact candidate offline regression and integrity gates pass at 9e5a052; Windows installer verification running; native Revit acceptance and independent approval outstanding."
     }
   ]
 }
