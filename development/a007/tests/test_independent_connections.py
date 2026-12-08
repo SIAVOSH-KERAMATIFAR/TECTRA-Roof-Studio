@@ -1,5 +1,5 @@
 import unittest
-from tectra_roof.modules.independent_connections import validate_sources, referenced_system, verify_sources_unchanged
+from tectra_roof.modules.independent_connections import validate_sources, referenced_system, verify_sources_unchanged, validate_connection_record
 
 def row(uid,role,system='one',module='M06'):
     return dict(uid=uid,system_id=system,component_id='component-'+uid,module_id=module,role=role,fingerprint='a'*64)
@@ -35,3 +35,13 @@ class IndependentConnectionTests(unittest.TestCase):
         self.assertTrue(verify_sources_unchanged(rows,list(reversed(rows)),'C15'))
         for change in (dict(fingerprint='b'*64),dict(system_id='foreign'),dict(component_id='changed')):
             self.assertRaises(ValueError,verify_sources_unchanged,rows,[self.column,dict(self.beam,**change)],'C15')
+    def test_dependency_inventory_missing_fails_closed(self):
+        for record in ({'plan':{'mode':'independent_connection'}},{'connection_template':'C15'}):
+            self.assertRaises(ValueError,referenced_system,record,'one',[])
+    def test_storage_and_component_agree(self):
+        rows=[self.column,self.beam]
+        record={'plan':{'mode':'independent_connection'},'connection_template':'C15','connection_sources':rows}
+        cfg={'role':'independent_connection','template':'C15','sources':rows}
+        self.assertTrue(validate_connection_record(record,cfg))
+        for changed in (dict(cfg,template='C16'),dict(cfg,sources=[self.column,dict(self.beam,fingerprint='b'*64)]),dict(cfg,role='beam')):
+            self.assertRaises(ValueError,validate_connection_record,record,changed)

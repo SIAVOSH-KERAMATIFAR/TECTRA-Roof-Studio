@@ -30,7 +30,10 @@ def validate_sources(template,rows):
 
 def referenced_system(record,system_id,uids):
     """Malformed cross-system metadata must not permit destructive updates."""
-    if 'connection_sources' not in record: return False
+    if 'connection_sources' not in record:
+        if record.get('connection_template') is not None or (record.get('plan') or {}).get('mode')=='independent_connection':
+            raise ValueError('Independent connection source inventory missing')
+        return False
     rows=validate_sources(record.get('connection_template'),record['connection_sources'])
     return any(r['system_id']==system_id or r['uid'] in uids for r in rows)
 
@@ -38,3 +41,13 @@ def verify_sources_unchanged(expected,actual,template):
     if validate_sources(template,expected)!=validate_sources(template,actual):
         raise ValueError('Native connection changed source geometry, parameters or ownership')
     return True
+
+
+def validate_connection_record(record,configuration):
+    """The storage dependency record must match the owned M11 component."""
+    if configuration.get('role')!='independent_connection' or (record.get('plan') or {}).get('mode')!='independent_connection':
+        raise ValueError('Invalid independent connection role or mode')
+    template=record.get('connection_template')
+    if template!=configuration.get('template'):
+        raise ValueError('Independent connection template mismatch')
+    return verify_sources_unchanged(record.get('connection_sources'),configuration.get('sources'),template)

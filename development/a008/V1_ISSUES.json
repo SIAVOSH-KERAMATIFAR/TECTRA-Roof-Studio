@@ -7,13 +7,13 @@
       "id": "V1-00",
       "title": "Original source and foundation continuity",
       "status": "OPEN",
-      "remaining": "Original master specification restored byte-exact; 97/196 archive files migrated, 65 reviewable source/docs remain external and 34 historical/private files retained separately; reconcile original foundation defects."
+      "remaining": "106/196 original archive files restored byte-exact; 56 reviewable documents remain external and 34 historical/private files retained separately; reconcile original foundation defects."
     },
     {
       "id": "V1-01",
       "title": "Installer and native host",
       "status": "OPEN",
-      "remaining": "Positive actual production launcher and installed compatibility evidence; separate explicit approval; native Revit not available; ISS-028–037 and retention/recovery open"
+      "remaining": "Production inventory/refusal gate passes; integrated synthetic authorized workflow at 7e52d29 failed at 300-second fixture limit. Candidate path-check optimization 9209784 and safe failure diagnostics pending native verification. Real Revit unavailable; ISS-028–037 and retention/recovery remain open."
     },
     {
       "id": "V1-02",
@@ -73,7 +73,7 @@
       "id": "V1-11",
       "title": "Final V1 integration",
       "status": "OPEN",
-      "remaining": "All 119 identities retained; exact candidate offline regression and integrity gates pass at 9e5a052; Windows installer verification running; native Revit acceptance and independent approval outstanding."
+      "remaining": "119 identities retained; exact candidate offline regression and integrity gates pass, but full native installer gate and Revit acceptance not established; independent release approval outstanding."
     }
   ]
 }

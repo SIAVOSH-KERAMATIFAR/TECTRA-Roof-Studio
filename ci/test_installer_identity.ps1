@@ -13,6 +13,23 @@ function Alter-Marker([string]$Folder) {
     $m.version='99.0.0'; $m|ConvertTo-Json -Depth 10|Set-Content -LiteralPath $p -Encoding UTF8
 }
 try {
+    # Existing file, missing descendant and directory ancestry must remain
+    # supported by the optimized .NET path guard; no writes via a reparse point.
+    Assert-PlainPath $root
+    $regular=Join-Path $root 'regular.txt'
+    [IO.File]::WriteAllText($regular,'guard fixture')
+    Assert-PlainPath $regular
+    Assert-PlainPath (Join-Path $root 'not-created/child.txt')
+    $link=Join-Path $root 'junction'
+    $safeDir=Join-Path $root 'directory'
+    [IO.Directory]::CreateDirectory($safeDir)|Out-Null
+    $null=New-Item -ItemType Junction -Path $link -Target $safeDir
+    try {
+        $blocked=$false
+        try {Assert-PlainPath (Join-Path $link 'not-created.txt')} catch {$blocked=$_.Exception.Message -like 'Reparse point refused:*'}
+        Check $blocked 'Path guard accepted descendant of reparse point'
+    } finally {[IO.Directory]::Delete($link)}
+    Write-Host 'PASS path guard existing/missing paths and nested junction refusal'
     $expected=Marker-Digest $Source
     $copy=Join-Path $root 'copy'; $null=Copy-VerifiedTree $Source $copy $expected
     Check ((Marker-Digest $copy) -ceq $expected) 'Verified copy differs'

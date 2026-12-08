@@ -16,7 +16,7 @@ from tectra_roof.modules.roof_assembly import layer_patch
 from tectra_roof.modules.system_lifecycle import fingerprint, validate_members, deletion_ids, section_box
 from tectra_roof.modules.connection_library import template_members
 from tectra_roof.modules.independent_beams import verify_distinct, collinear_overlap
-from tectra_roof.modules.independent_connections import validate_sources, referenced_system, verify_sources_unchanged
+from tectra_roof.modules.independent_connections import validate_sources, referenced_system, verify_sources_unchanged, validate_connection_record
 from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile, verify_face_contact, verify_no_interpenetration
 from tectra_roof.modules.connection_joint import select_joint, verify_connected_ids, TEMPLATE_ID, TEMPLATE_VERSION
 from tectra_roof.core.transactions import execute
@@ -219,9 +219,12 @@ class RevitWriter(object):
         for e,row in records:
             if e.Id.Equals(storage.Id): continue
             if row.get('source_unique_id') in elements or (row.get('source_ownership') or {}).get('system_id')==sid or referenced_system(row,sid,elements): refs.append(e.UniqueId)
-        if 'connection_sources' in record:
-            self._verify_independent_sources(record, schema)
+        if 'connection_sources' in record or (record.get('plan') or {}).get('mode')=='independent_connection':
             if len(elements)!=1: raise ValueError('Invalid independent connection inventory')
+            observed=Component.from_dict(list(observations.values())[0]['tag']['component'])
+            if observed.module_id!='M11': raise ValueError('Invalid independent connection ownership module')
+            validate_connection_record(record,observed.configuration)
+            self._verify_independent_sources(record, schema)
             handler=list(elements.values())[0]
             if not isinstance(handler,self.db.Structure.StructuralConnectionHandler): raise ValueError('Owned connection handler missing')
             verify_connected_ids([str(self.doc.GetElement(r['uid']).Id) for r in record['connection_sources']],[str(i) for i in handler.GetConnectedElementIds()],bool(handler.IsDetailed()),len(list(handler.GetSubelements())))
