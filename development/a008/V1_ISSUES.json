@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "authority": "A-008 development only",
+  "original_register": "TECTRA_RoofStudio/quality/ISSUE_REGISTER.json",
+  "issues": [
+    {
+      "id": "V1-00",
+      "title": "Original source and foundation continuity",
+      "status": "OPEN",
+      "remaining": "106/196 original archive files restored byte-exact; 56 reviewable documents remain external and 34 historical/private files retained separately; reconcile original foundation defects."
+    },
+    {
+      "id": "V1-01",
+      "title": "Installer and native host",
+      "status": "OPEN",
+      "remaining": "Production inventory/refusal gate passes; integrated synthetic authorized workflow at 7e52d29 failed at 300-second fixture limit. Candidate path-check optimization 9209784 and safe failure diagnostics pending native verification. Real Revit unavailable; ISS-028–037 and retention/recovery remain open."
+    },
+    {
+      "id": "V1-02",
+      "title": "Roof inputs and geometry",
+      "status": "OPEN",
+      "remaining": "Arbitrary supported boundaries, true selected curves, native roof-first acceptance"
+    },
+    {
+      "id": "V1-03",
+      "title": "Surface and true fillet engine",
+      "status": "OPEN",
+      "remaining": "True native curved/filleted and additional multi-plane geometry"
+    },
+    {
+      "id": "V1-04",
+      "title": "Structural layout",
+      "status": "OPEN",
+      "remaining": "Verified supports, actual bearing, explicit cantilevers, irregular spans"
+    },
+    {
+      "id": "V1-05",
+      "title": "Primary members and columns",
+      "status": "OPEN",
+      "remaining": "Independent C15/C16 guarded interfaces added; remaining independent primary/transfer design, profiles, inclined/layered columns and shared supports require implementation/native verification."
+    },
+    {
+      "id": "V1-06",
+      "title": "Secondary and perimeter",
+      "status": "OPEN",
+      "remaining": "Full perimeter, bracing profiles, support/interface checks, anti-sag"
+    },
+    {
+      "id": "V1-07",
+      "title": "Connection library",
+      "status": "OPEN",
+      "remaining": "Eight frame paths and two guarded independent owned-member paths implemented; seven unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified."
+    },
+    {
+      "id": "V1-08",
+      "title": "Envelope",
+      "status": "OPEN",
+      "remaining": "Continuous multilayer geometry only; standing seam details, gutters/drainage, movement joints, clips and full glazing"
+    },
+    {
+      "id": "V1-09",
+      "title": "Documentation",
+      "status": "OPEN",
+      "remaining": "Native section and CSV initial; plans, dimensions, tags, native schedules, detailed construction sheets"
+    },
+    {
+      "id": "V1-10",
+      "title": "Editing and regeneration",
+      "status": "OPEN",
+      "remaining": "Cross-system connection dependency protection added; audit/fingerprint/deletion and safe editing remain partial; dependency regeneration, schema migration and recovery outstanding."
+    },
+    {
+      "id": "V1-11",
+      "title": "Final V1 integration",
+      "status": "OPEN",
+      "remaining": "119 identities retained; exact candidate offline regression and integrity gates pass, but full native installer gate and Revit acceptance not established; independent release approval outstanding."
+    }
+  ]
+}

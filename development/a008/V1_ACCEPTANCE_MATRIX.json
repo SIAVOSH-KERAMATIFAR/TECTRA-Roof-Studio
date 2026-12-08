@@ -1,0 +1,2763 @@
+{
+  "schema": 1,
+  "authority": "A-008",
+  "source": "TECTRA_RoofStudio/project/REQUIREMENTS_MATRIX.csv",
+  "source_sha256": "eb45b03724b8eb704c7d757a10c65e76d1201e9820bd824ca7e415a0c9f8cec4",
+  "reviewed_baseline": "9e5a052a0fa14dadd7230958c4daac3a6a3a2670",
+  "requirement_count": 119,
+  "final_release_approved": false,
+  "records": [
+    {
+      "id": "SPEC-01",
+      "description": "Skill activation and operating environment",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-02",
+      "description": "Available plugins",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-03",
+      "description": "Product mission",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-04",
+      "description": "Separation of responsibilities",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-05",
+      "description": "Development and approval workflow",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-06",
+      "description": "User installation policy",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-07",
+      "description": "Mandatory project continuity system",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-08",
+      "description": "Permanent project documentation structure",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-09",
+      "description": "START_HERE.md requirements",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-10",
+      "description": "MASTER_SPECIFICATION.md",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original 83,109-byte master specification restored byte-for-byte; original SHA256 6b5b273c27cb0eb0c72565be40bae5b0772673453a60f63f69773e3b3ea6902c. Full V1 reconciliation remains open.",
+      "status": "PARTIAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-11",
+      "description": "PROJECT_STATE.json",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-12",
+      "description": "Requirements traceability matrix",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-13",
+      "description": "Architecture decision records",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-14",
+      "description": "Development session history",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-15",
+      "description": "New conversation handoff",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-16",
+      "description": "Continuity verification",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-17",
+      "description": "Recovery from interrupted development",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-18",
+      "description": "Central core architecture",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-19",
+      "description": "Independent feature modules",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-20",
+      "description": "Source structure",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-21",
+      "description": "Revit 2027 and pyRevit compatibility",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-22",
+      "description": "UI/UX design requirements",
+      "original_phase": "01",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-23",
+      "description": "Main dashboard",
+      "original_phase": "01",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-24",
+      "description": "Project information",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-25",
+      "description": "Editable project preset",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-26",
+      "description": "Roof geometry input",
+      "original_phase": "02",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/roof_design.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/design_plan.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/input_controls.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/architectural_command.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_input_controls.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-02",
+      "remaining": "True curves, additional face inputs, complex loops and native host acceptance"
+    },
+    {
+      "id": "SPEC-27",
+      "description": "Roof surface and elevation engine",
+      "original_phase": "03",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/roof_design.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/design_plan.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-03",
+      "remaining": "Native arbitrary multi-plane roofs and true curved boundary surfaces"
+    },
+    {
+      "id": "SPEC-28",
+      "description": "Virtual Corner and Fillet Engine",
+      "original_phase": "03",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/roof_design.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-03",
+      "remaining": "True native arcs and general corner fillets; sampled only"
+    },
+    {
+      "id": "SPEC-29",
+      "description": "Main roof-to-structure workflow",
+      "original_phase": "03",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/owned_roof.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/architectural_command.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_owned_roof.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-02",
+      "remaining": "Native roof-first end-to-end acceptance and cross-system dependency regeneration"
+    },
+    {
+      "id": "SPEC-30",
+      "description": "Structural layout engine",
+      "original_phase": "04",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/frame_layout.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/input_controls.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/column_layout.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_input_controls.py",
+        "development/a007/tests/test_column_layout.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-04",
+      "remaining": "Actual support bearing, explicit cantilever/overhang framing and irregular multi-span support arrangements"
+    },
+    {
+      "id": "SPEC-31",
+      "description": "Primary truss engine",
+      "original_phase": "05",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/frame_layout.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/profile_rules.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_profile_rules.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-05",
+      "remaining": "Additional original truss types, actual member interfaces and independent engineering verification"
+    },
+    {
+      "id": "SPEC-32",
+      "description": "Primary beams and transfer members",
+      "original_phase": "05",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/supplemental.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/independent_connections.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_supplemental.py",
+        "development/a007/tests/test_independent_connections.py"
+      ],
+      "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
+      "status": "PARTIAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-05",
+      "remaining": "Independent primary and transfer beams, existing members and native interfaces"
+    },
+    {
+      "id": "SPEC-33",
+      "description": "Secondary structure and purlins",
+      "original_phase": "06",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/secondary_system.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/supplemental.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_secondary.py",
+        "development/a007/tests/test_supplemental.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-06",
+      "remaining": "All profile/offset/direction/continuity options and native member physical interfaces"
+    },
+    {
+      "id": "SPEC-34",
+      "description": "Perimeter beam engine",
+      "original_phase": "06",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/supplemental.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_supplemental.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-06",
+      "remaining": "True curved and full perimeter framing; current ties at supported end nodes"
+    },
+    {
+      "id": "SPEC-35",
+      "description": "Bracing and stability layout",
+      "original_phase": "06",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/supplemental.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_supplemental.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-06",
+      "remaining": "Bracing profiles, detailed joints, restraints, permanent/temporary and anti-sag options"
+    },
+    {
+      "id": "SPEC-36",
+      "description": "Independent column designer",
+      "original_phase": "05",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/column_layout.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_column_layout.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-05",
+      "remaining": "Independent inclined/tapered/custom columns, layers, base/head and shared-column interfaces"
+    },
+    {
+      "id": "SPEC-37",
+      "description": "Parametric connection library",
+      "original_phase": "07",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/connection_library.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/connection_joint.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/independent_connections.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_connection_library.py",
+        "development/a007/tests/test_connection_joint.py",
+        "development/a007/tests/test_independent_connections.py"
+      ],
+      "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
+      "status": "PARTIAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-07",
+      "remaining": "Nine templates explicitly unsupported; native service compatibility and actual detail geometry unverified"
+    },
+    {
+      "id": "SPEC-38",
+      "description": "Connection component requirements",
+      "original_phase": "07",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/connection_library.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/independent_connections.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_connection_library.py",
+        "development/a007/tests/test_independent_connections.py"
+      ],
+      "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
+      "status": "PARTIAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-07",
+      "remaining": "Independent plates, bolts, welds, fasteners, setbacks, cuts and contact checks"
+    },
+    {
+      "id": "SPEC-39",
+      "description": "Technical reference library",
+      "original_phase": "07",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/connection_library.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_connection_library.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-07",
+      "remaining": "Verified SCI/NCCI/Metsec/Kalzip references and full parameter provenance"
+    },
+    {
+      "id": "SPEC-40",
+      "description": "Roof assembly engine",
+      "original_phase": "08",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/roof_assembly.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_roof_assembly.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-08",
+      "remaining": "Actual standing seams, clips, flashings, drainage, movement and independent layer updates"
+    },
+    {
+      "id": "SPEC-41",
+      "description": "Clerestory designer",
+      "original_phase": "08",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/secondary_system.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_secondary.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-08",
+      "remaining": "Glazed wall, mullions, frames, flashings, independent opening/drainage details"
+    },
+    {
+      "id": "SPEC-42",
+      "description": "Modeling detail levels",
+      "original_phase": "09",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/system_lifecycle.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_system_lifecycle.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-09",
+      "remaining": "Full coordinated detail representation levels, plates/bolts/clips and detail families"
+    },
+    {
+      "id": "SPEC-43",
+      "description": "Documentation engine",
+      "original_phase": "09",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/quantity_preview.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/system_lifecycle.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_quantity_preview.py",
+        "development/a007/tests/test_system_lifecycle.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-09",
+      "remaining": "Native plans, dimensioned/details, sheets, tags and native schedules; current overall section and CSV"
+    },
+    {
+      "id": "SPEC-44",
+      "description": "Ownership system",
+      "original_phase": "10",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/system_lifecycle.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/owned_roof.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_system_lifecycle.py",
+        "development/a007/tests/test_owned_roof.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-10",
+      "remaining": "Schema migration, cross-system ownership and actual host validation"
+    },
+    {
+      "id": "SPEC-45",
+      "description": "Editing and regeneration",
+      "original_phase": "10",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/system_lifecycle.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/architectural_writer.py",
+        "development/a007/overlay/TECTRA_RoofStudio.extension/lib/tectra_roof/modules/independent_connections.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_system_lifecycle.py",
+        "development/a007/tests/test_independent_connections.py"
+      ],
+      "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
+      "status": "PARTIAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-10",
+      "remaining": "Dependency-aware editing/regeneration and recovery; currently audit and conservative deletion"
+    },
+    {
+      "id": "SPEC-46",
+      "description": "Installation and update system",
+      "original_phase": "01",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "ci/build_candidate.py",
+        "ci/controlled_candidate.py",
+        "development/a007/installer_overlay/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1"
+      ],
+      "applicable_test_files": [
+        "ci/test_controlled_candidate.py",
+        "ci/test_installer_identity.ps1",
+        "TECTRA_RoofStudio/tests/test_workflow.ps1"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Explicit real management authorization, positive production-launcher acceptance, native Revit hot reload and outstanding original installer issues"
+    },
+    {
+      "id": "SPEC-47",
+      "description": "Diagnostics",
+      "original_phase": "01",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/errors.py",
+        "ci/build_candidate.py"
+      ],
+      "applicable_test_files": [
+        "TECTRA_RoofStudio/tests/test_phase01_rc04_c02.py",
+        "ci/test_integrated_candidate.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Complete diagnostics privacy and retention, actual host acceptance"
+    },
+    {
+      "id": "SPEC-48",
+      "description": "Automated testing",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "ci/test_architectural_slice.py",
+        "ci/test_integrated_candidate.py",
+        "ci/test_controlled_candidate.py"
+      ],
+      "applicable_test_files": [
+        "development/a007/tests/test_system_lifecycle.py",
+        "TECTRA_RoofStudio/tests/test_rc04_c02.ps1",
+        "TECTRA_RoofStudio/tests/test_phase01_payload.py",
+        "TECTRA_RoofStudio/tests/test_phase01_c02.py",
+        "TECTRA_RoofStudio/tests/test_phase01_rc02.py",
+        "TECTRA_RoofStudio/tests/test_phase01_rc03.py",
+        "ci/candidate_tests/test_candidate_manifest.py"
+      ],
+      "evidence": "Original archived suite: 213 passed, 4 skipped without Windows; restored four regression modules byte-exact. Candidate integrated offline regression step passed at 9e5a052; native installer and Revit checks remain outstanding.",
+      "status": "PARTIAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-11",
+      "remaining": "Restore all original tests and complete native runtime and performance acceptance"
+    },
+    {
+      "id": "SPEC-49",
+      "description": "Verification honesty",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-50",
+      "description": "Systematic debugging",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-51",
+      "description": "Regression protection",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [
+        "TECTRA_RoofStudio/tests/test_phase01_payload.py",
+        "TECTRA_RoofStudio/tests/test_phase01_c02.py",
+        "TECTRA_RoofStudio/tests/test_phase01_rc02.py",
+        "TECTRA_RoofStudio/tests/test_phase01_rc03.py",
+        "ci/candidate_tests/test_candidate_manifest.py"
+      ],
+      "evidence": "Original archived suite: 213 passed, 4 skipped without Windows; restored four regression modules byte-exact. Candidate integrated offline regression step passed at 9e5a052; native installer and Revit checks remain outstanding.",
+      "status": "PARTIAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-52",
+      "description": "Performance requirements",
+      "original_phase": "11",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-11",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-53",
+      "description": "Mandatory development roadmap",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-54",
+      "description": "Phase acceptance criteria",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-55",
+      "description": "Cumulative ZIP delivery",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [
+        "ci/build_candidate.py",
+        "ci/controlled_candidate.py"
+      ],
+      "applicable_test_files": [
+        "ci/test_controlled_candidate.py",
+        "ci/test_integrated_candidate.py"
+      ],
+      "evidence": "Automated non-host tests exist; native and full requirement acceptance pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-11",
+      "remaining": "Final cumulative V1 package not built; original historical archive preservation outside runtime"
+    },
+    {
+      "id": "SPEC-56",
+      "description": "Phase development report — Markdown and direct chat text (A-001 supersedes PDF)",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "DOCUMENT CHECK",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [],
+      "historical_missing_source": [
+        "reports/PHASE_REPORT.md"
+      ],
+      "historical_test_references": "verify_release.py",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-57",
+      "description": "Future expansion",
+      "original_phase": "11",
+      "original_status": "PLANNED",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-11",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-58",
+      "description": "Structural engineering boundaries",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-59",
+      "description": "Permanent development rules",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "SPEC-60",
+      "description": "Begin Phase 00 now",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "See detailed core rows",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-001",
+      "description": "Version and compatibility checks",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/version.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_version",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/version.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-002",
+      "description": "Manifest and dependency DAG",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/registry.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_registry; test_cycle",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/registry.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-003",
+      "description": "Shared geometry contracts",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/geometry.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_geometry; test_transform; test_vectors; test_invalid_geometry; test_arc; test_boundary_surface; test_units; test_segment_mutation; test_arc_parameters_endpoints; test_frame_mutation; test_boundary_aliasing; test_surface_and_elevation",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/geometry.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-004",
+      "description": "Resource path resolution",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/resources.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_resources",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/resources.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-005",
+      "description": "Configuration schema and migrations",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/config.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_config; test_invalid_insulation; test_all_fields; test_layers; test_migration; test_migration_chain; test_invalid_layers",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/config.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-006",
+      "description": "Central logging and diagnostics foundation",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/diagnostics.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_log; test_debug_and_redaction; test_logging_failure; test_log_retention",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/diagnostics.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-007",
+      "description": "Ownership and component dependency contracts",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/project.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_ownership; test_manual; test_mutation_regression; test_defensive_copy; test_dependency_update; test_cross_system; test_serialization",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/project.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-008",
+      "description": "Validation infrastructure",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/validation.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_config; test_all_fields; test_invalid_geometry",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/validation.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-009",
+      "description": "Transaction and group abstraction",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/transactions.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_transactions; test_commit_dispose; test_pending_no_rollback; test_rollback_failure; test_group_reverses_prior_commit; test_pending_child_parent_recovery; test_original_outcome_and_parent_id; test_parent_rollback_failure_quarantined",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/transactions.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-010",
+      "description": "Revit API adapter foundation",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/revit.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_readonly; test_start_failure; test_start_setup_failure; test_pending_blocks_followup; test_same_document_blocks; test_different_documents_isolated; test_missing_context_fails_closed; test_coordinator_pruned_after_terminal",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/revit.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-011",
+      "description": "UI contract and command router",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/router.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_router",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/router.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "CORE-012",
+      "description": "Service composition and lifecycle",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/registry.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_registry; test_manifest_validation; test_lifecycle; test_undeclared_service_denied; test_declared_service; test_core_service_and_shutdown; test_failed_registration_retry; test_reverse_shutdown_and_transitive_policy",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/registry.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "INSTALL-001",
+      "description": "Installation architecture",
+      "original_phase": "00",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "NOT TESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [],
+      "historical_missing_source": [
+        "documentation/INSTALLATION_GUIDE.md"
+      ],
+      "historical_test_references": "",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "HANDOFF-001",
+      "description": "Permanent continuity structure",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [],
+      "historical_missing_source": [
+        "project/HANDOFF.md"
+      ],
+      "historical_test_references": "verify_release.py",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "HANDOFF-002",
+      "description": "Granular requirement traceability",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/REQUIREMENTS_MATRIX.csv"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "verify_release.py; test_release_counts; test_release_approval_consistency; test_release_checksum_path; verify_release.py; test_stale_assignment_rehashed; test_contradictory_next_rehashed; test_matrix_tampering_rehashed; test_management_source_tampering_rehashed",
+      "implementation_source": [
+        "TECTRA_RoofStudio/project/REQUIREMENTS_MATRIX.csv"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "QA-001",
+      "description": "Automated test foundation",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/test_core.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_core",
+      "implementation_source": [
+        "TECTRA_RoofStudio/tests/test_core.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "MGMT-C02-01",
+      "description": "Public ownership mutation regression",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED / DOCUMENT CHECK (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/project.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_mutation_regression",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/project.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "MGMT-C02-02",
+      "description": "Insulation and malformed preset regression",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED / DOCUMENT CHECK (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/config.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_invalid_insulation; test_all_fields",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/config.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "MGMT-C02-03",
+      "description": "Generalized release verification",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED / DOCUMENT CHECK (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/verify_release.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_release_counts; test_release_approval_consistency; test_release_checksum_path",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "MGMT-C02-04",
+      "description": "Permanent report amendment and spec preservation",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED / DOCUMENT CHECK (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/SPECIFICATION_AMENDMENTS.json"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "verify_release.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/project/SPECIFICATION_AMENDMENTS.json"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-012",
+      "description": "Pending child and parent group recovery",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/transactions.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/revit.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_pending_child_parent_recovery; test_original_outcome_and_parent_id; test_parent_rollback_failure_quarantined",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/transactions.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/revit.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-013",
+      "description": "Document-scoped transaction coordination",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/revit.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_same_document_blocks; test_different_documents_isolated; test_missing_context_fails_closed; test_coordinator_pruned_after_terminal",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/revit.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-014",
+      "description": "Immutable validated geometry",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/geometry.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_segment_mutation; test_arc_parameters_endpoints; test_frame_mutation; test_boundary_aliasing; test_surface_and_elevation",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/geometry.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-015",
+      "description": "Bound management authorization and release traceability",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/verify_release.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_stale_assignment_rehashed; test_contradictory_next_rehashed; test_matrix_tampering_rehashed; test_management_source_tampering_rehashed; test_rc02_authorization",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-016",
+      "description": "Declared module service dependencies",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/registry.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_undeclared_service_denied; test_declared_service; test_core_service_and_shutdown; test_failed_registration_retry; test_reverse_shutdown_and_transitive_policy",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/core/registry.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-017",
+      "description": "Effective authorization revocation and reinstatement precedence",
+      "original_phase": "00",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "AUTOMATED TEST PASSED (limited scope)",
+      "original_acceptance": "APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/verify_release.py"
+      ],
+      "historical_missing_source": [
+        "architecture/decisions/ADR-0009-RC02-authorization-precedence.md"
+      ],
+      "historical_test_references": "test_rc02_authorization",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-00",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "P01-UI",
+      "description": "Modal dashboard and command bindings",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/window.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01; test_phase01_payload; test_phase01_c02",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/window.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "P01-SETTINGS",
+      "description": "Local validated preferences",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01; test_phase01_payload",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "P01-HOST",
+      "description": "Read-only host context snapshot",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01; test_phase01_c02",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "P01-DEPLOY",
+      "description": "Installer staging, backups and rollback",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1",
+        "TECTRA_RoofStudio/START_TECTRA.bat"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_rc01.PreflightWiring;test_deploy.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1",
+        "TECTRA_RoofStudio/START_TECTRA.bat"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "P01-THEME",
+      "description": "Shared WPF style resources",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/resources/ui/Theme.xaml"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_payload",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/resources/ui/Theme.xaml"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "P01-PAYLOAD",
+      "description": "Offline source inventory and bundle checks",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/tests/test_phase01_payload.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01; test_phase01_payload",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-018",
+      "description": "Installer safe discovery and recovery",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "PARTIAL RC02 WINDOWS / RC03 OFFLINE CONTRACT",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1",
+        "TECTRA_RoofStudio/START_TECTRA.bat"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_rc01.PreflightWiring;test_deploy.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1",
+        "TECTRA_RoofStudio/START_TECTRA.bat"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-019",
+      "description": "Command-scoped host identity and lifecycle",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/host.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_c02.HostSession",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/host.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-020",
+      "description": "Grouped professional UI and structured workspaces",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/window.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/resources/ui/Studio.xaml",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/resources/ui/Theme.xaml"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_payload",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/window.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/resources/ui/Studio.xaml",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/resources/ui/Theme.xaml"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-021",
+      "description": "Resource integrity and installation identity validation",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / PARTIAL",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/inspection.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_c02.Integrity",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/inspection.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-022",
+      "description": "Centralized exception reporting and fallback export",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/errors.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/window.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_c02.ErrorRecovery",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/errors.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/window.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "A002-PROTOCOL",
+      "description": "Consolidated development and risk-based review",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/DEVELOPMENT_PROTOCOL.md"
+      ],
+      "historical_missing_source": [
+        "quality/PRE_SUBMISSION_REVIEW.md"
+      ],
+      "historical_test_references": "release verification",
+      "implementation_source": [
+        "TECTRA_RoofStudio/project/DEVELOPMENT_PROTOCOL.md"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "A002-PREFLIGHT",
+      "description": "Mandatory actual isolated installer safety preflight",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "PARTIAL RC02 WINDOWS / RC03 OFFLINE CONTRACT",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_rc01.PreflightWiring;test_deploy.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "A002-EVIDENCE",
+      "description": "Consolidated local compatibility evidence",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/errors.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "test_phase01_rc01.EvidenceTests",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/errors.py",
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-023",
+      "description": "Prevent ownership reinitialization and query alias mutation",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "CPython regression pass",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/project.py"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/project.py"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-024",
+      "description": "Preserve preflight failure and independent fallback evidence",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "PARTIAL RC02 WINDOWS / RC03 OFFLINE CONTRACT",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_deploy.ps1;tests/test_workflow.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-025",
+      "description": "Atomic file replacement with nonempty backup and preserved prior evidence",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "INDEPENDENTLY VERIFIED IN RC02 WINDOWS REPORT-WRITING SCOPE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_deploy.ps1;tests/test_workflow.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "A003-REGISTER",
+      "description": "Full review and persistent issue register",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "DOCUMENTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/quality/ISSUE_REGISTER.json",
+        "TECTRA_RoofStudio/quality/ISSUE_REGISTER.md"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/verify_release.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/quality/ISSUE_REGISTER.json",
+        "TECTRA_RoofStudio/quality/ISSUE_REGISTER.md"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "A004-HOT",
+      "description": "Hot install/update and reload safety",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "SOURCE / OFFLINE CONTRACT",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1"
+      ],
+      "historical_missing_source": [
+        "documentation/INSTALLATION_GUIDE.md"
+      ],
+      "historical_test_references": "tests/test_phase01_rc02.py;tests/test_workflow.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "A004-WORKFLOW",
+      "description": "Mandatory actual isolated full workflow safety gate",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "PARTIAL RC02 WINDOWS / RC03 OFFLINE CONTRACT",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_workflow.ps1"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_workflow.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_workflow.ps1"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-026",
+      "description": "Controlled operation-specific compatibility evidence retention and current failure report",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE CONTRACT / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1",
+        "TECTRA_RoofStudio/tests/test_workflow.ps1"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc03.py;tests/test_deploy.ps1;tests/test_workflow.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1",
+        "TECTRA_RoofStudio/tests/test_workflow.ps1"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-027",
+      "description": "PowerShell 5.1-safe strict configuration array parsing and confirmed fallback",
+      "original_phase": "01",
+      "original_status": "IMPLEMENTED",
+      "original_verification": "OFFLINE CONTRACT / RUNTIME GATE",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1",
+        "TECTRA_RoofStudio/tests/test_workflow.ps1"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc03.py;tests/test_deploy.ps1;tests/test_workflow.ps1",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/tests/test_deploy.ps1",
+        "TECTRA_RoofStudio/tests/test_workflow.ps1"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-028",
+      "description": "Fixture child null exit code",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-029",
+      "description": "Full workflow child process verification",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-030",
+      "description": "Separate stage-specific child process evidence",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-031",
+      "description": "Sanitized actionable child error evidence",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-032",
+      "description": "Recovery/rollback independent of new payload",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-033",
+      "description": "Deployment outcome separated from reporting",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-034",
+      "description": "Staging interruption and cleanup",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-035",
+      "description": "Bounded validated retention across storage classes",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-036",
+      "description": "Destination revalidation after confirmation",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_phase01_rc04.py;tests/test_process_runner.ps1;tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/installer/Preflight.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.ps1",
+        "TECTRA_RoofStudio/installer/ProcessRunner.cs"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "A005-RELIABILITY",
+      "description": "Necessary complexity and evidence-based deployment",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "DOCUMENTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/project/MASTER_SPECIFICATION.md"
+      ],
+      "historical_missing_source": [
+        "project/MANAGEMENT_DIRECTIVE_01_RC04.txt"
+      ],
+      "historical_test_references": "tests/verify_release.py",
+      "implementation_source": [],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "OPEN",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    },
+    {
+      "id": "ISS-037",
+      "description": "Incomplete checkpoint live installation protection",
+      "original_phase": "01",
+      "original_status": "IN DEVELOPMENT",
+      "original_verification": "PARTIAL SOURCE / NATIVE UNTESTED",
+      "original_acceptance": "NOT APPROVED",
+      "historical_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/releases/RELEASE_MANIFEST.json",
+        "TECTRA_RoofStudio/project/CURRENT_ASSIGNMENT.json"
+      ],
+      "historical_missing_source": [],
+      "historical_test_references": "tests/test_rc04_c02.ps1;tests/test_phase01_rc04_c02.py",
+      "implementation_source": [
+        "TECTRA_RoofStudio/installer/Deploy.ps1",
+        "TECTRA_RoofStudio/releases/RELEASE_MANIFEST.json",
+        "TECTRA_RoofStudio/project/CURRENT_ASSIGNMENT.json"
+      ],
+      "applicable_test_files": [],
+      "evidence": "Original archive evidence retained; current full requirement verification pending",
+      "status": "PARTIAL_OR_HISTORICAL",
+      "acceptance": "NOT_APPROVED_FOR_V1",
+      "issue": "V1-01",
+      "remaining": "Reconcile full original detailed requirement and historical test evidence against V1; no new completion assertion"
+    }
+  ]
+}
