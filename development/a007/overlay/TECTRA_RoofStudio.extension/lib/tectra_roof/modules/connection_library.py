@@ -23,8 +23,8 @@ TEMPLATES={
 'C12':('Clerestory head and sill','requires independent supporting frame and flashing'),
 'C13':('Thermal movement and expansion','requires movement joint geometry'),
 'C14':('Mezzanine interface','requires actual mezzanine supports'),
-'C15':('Primary beam-to-column','requires independent primary beam module'),
-'C16':('Transfer beam connection','requires transfer beam module'),
+'C15':('Primary beam-to-column','selected owned members; independent command'),
+'C16':('Transfer beam connection','selected owned members; independent command'),
 'C17':('Shared-column roof interface','requires shared-column interface design')}
 VERSION='0.2.0'
 BRACES=('roof_brace','vertical_brace','bottom_brace')

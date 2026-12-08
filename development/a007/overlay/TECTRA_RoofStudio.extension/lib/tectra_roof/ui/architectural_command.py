@@ -361,7 +361,7 @@ def launch(uiapp,local):
     doc=uidoc.Document
     if not doc.IsValidObject or doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable: raise ValueError('Writable Revit project required')
     guard=OperationGuard(local); guard.check()
-    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams']
+    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams','Connect owned primary beam to column (C15)','Connect owned transfer beam to support (C16)']
     method=forms.SelectFromList.show(inputs,title='TECTRA | Roof input',button_name='Continue',multiselect=False)
     if not method: return None
     patch=None; existing=False; thickness=None; source_ref=None; source_id=None; owned=False
@@ -371,7 +371,27 @@ def launch(uiapp,local):
         return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
     writer=RevitWriter(doc,DB,context)
     try:
-        if method in inputs[9:]:
+        if method in inputs[11:]:
+            template='C15' if method==inputs[11] else 'C16'
+            first=doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,'Select first owned steel member').ElementId)
+            second=doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,'Select second owned steel member').ElementId)
+            rows,contact=writer.preview_independent_connection(template,first,second)
+            types=sorted([e for e in DB.FilteredElementCollector(doc).OfClass(DB.Structure.StructuralConnectionHandlerType) if e.IsDetailed()],key=lambda e:_element_label(DB,e))
+            if not types: raise ValueError('Load a compatible detailed native connection type first')
+            labels=[('%d | '%(i+1))+_element_label(DB,e) for i,e in enumerate(types)]
+            choice=forms.SelectFromList.show(labels,title='Choose compatible detailed connection type',multiselect=False)
+            if not choice: return None
+            if not forms.alert('%s: native face contact %.6f m2. Source geometry/parameters must remain unchanged or the transaction rolls back. No bearing or connection capacity is certified. Continue?'%(template,contact['contact_area_m2']),title='Confirm owned connection',yes=True,no=True): return None
+            if not context(): raise RuntimeError('Active project changed')
+            guard.begin()
+            try: result=writer.create_independent_connection(template,first,second,types[labels.index(choice)],rows)
+            except BaseException:
+                try: guard.finish(safe_rollback_observed(writer.adapter))
+                except Exception: pass
+                raise
+            guard.finish(True)
+            return 'Created one owned detailed native connection. Source systems protected; engineering capacity unverified.'
+        if method in inputs[9:11]:
             symbols=sorted(list(DB.FilteredElementCollector(doc).OfClass(DB.FamilySymbol).OfCategory(DB.BuiltInCategory.OST_StructuralFraming)),key=lambda e:_element_label(DB,e))
             if not symbols: raise ValueError('Load a structural framing family type first')
             labels=[('%d | '%(i+1))+_element_label(DB,e) for i,e in enumerate(symbols)]

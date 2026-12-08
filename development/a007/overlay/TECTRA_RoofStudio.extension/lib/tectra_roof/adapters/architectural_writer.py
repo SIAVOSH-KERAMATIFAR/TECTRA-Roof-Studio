@@ -16,6 +16,7 @@ from tectra_roof.modules.roof_assembly import layer_patch
 from tectra_roof.modules.system_lifecycle import fingerprint, validate_members, deletion_ids, section_box
 from tectra_roof.modules.connection_library import template_members
 from tectra_roof.modules.independent_beams import verify_distinct, collinear_overlap
+from tectra_roof.modules.independent_connections import validate_sources, referenced_system, verify_sources_unchanged
 from tectra_roof.modules.profile_rules import bounds, same_rotation, check_profile, verify_face_contact, verify_no_interpenetration
 from tectra_roof.modules.connection_joint import select_joint, verify_connected_ids, TEMPLATE_ID, TEMPLATE_VERSION
 from tectra_roof.core.transactions import execute
@@ -217,7 +218,13 @@ class RevitWriter(object):
             if data.get('kind')=='documentation' and data.get('source_system_id')==sid: refs.append(e.UniqueId)
         for e,row in records:
             if e.Id.Equals(storage.Id): continue
-            if row.get('source_unique_id') in elements or (row.get('source_ownership') or {}).get('system_id')==sid: refs.append(e.UniqueId)
+            if row.get('source_unique_id') in elements or (row.get('source_ownership') or {}).get('system_id')==sid or referenced_system(row,sid,elements): refs.append(e.UniqueId)
+        if 'connection_sources' in record:
+            self._verify_independent_sources(record, schema)
+            if len(elements)!=1: raise ValueError('Invalid independent connection inventory')
+            handler=list(elements.values())[0]
+            if not isinstance(handler,self.db.Structure.StructuralConnectionHandler): raise ValueError('Owned connection handler missing')
+            verify_connected_ids([str(self.doc.GetElement(r['uid']).Id) for r in record['connection_sources']],[str(i) for i in handler.GetConnectedElementIds()],bool(handler.IsDetailed()),len(list(handler.GetSubelements())))
         rows=validate_members(record,observations)
         return storage,record,elements,observations,rows,refs
     def audit_schedule(self,element):
@@ -247,6 +254,8 @@ class RevitWriter(object):
             # Refuse the entire transaction if anything unexpected is included.
             if deleted!=expected: raise ValueError('Deletion would affect other or unexpected elements; rolled back')
             if any(self.doc.GetElement(uid) is not None for uid in ids): raise RuntimeError('Owned element deletion incomplete')
+            if 'connection_sources' in record:
+                self.doc.Regenerate(); self._verify_independent_sources(record,self._schema())
             return len(ids)
         return create_with_transaction(self.adapter,write)
     def create_system_section(self,element,scale):
@@ -284,6 +293,78 @@ class RevitWriter(object):
             self._tag(view,{'schema':1,'kind':'documentation','source_system_id':sid,'documentation_key':key,
                             'scale':scale,'engineering_verified':False})
             return view.Id
+        return create_with_transaction(self.adapter,write)
+    def _independent_source(self,e,schema):
+        db=self.db
+        if not isinstance(e,db.FamilyInstance) or not e.IsValidObject or not e.Document.Equals(self.doc) or e.Category is None:
+            raise ValueError('Select a native structural family instance in the active document')
+        tag=self._read(e,schema)
+        if not isinstance(tag,dict) or tag.get('kind')!='component' or tag.get('schema')!=1: raise ValueError('Select a TECTRA-owned source member')
+        c=Component.from_dict(tag['component']); role=c.configuration.get('role')
+        category=db.BuiltInCategory.OST_StructuralColumns if role=='column' else db.BuiltInCategory.OST_StructuralFraming
+        if not e.Category.Id.Equals(db.ElementId(category)) or e.Pinned or c.manual_modified: raise ValueError('Invalid or manually protected structural source')
+        return {'uid':e.UniqueId,'system_id':c.system_id,'component_id':c.component_id,'module_id':c.module_id,
+                'role':role,'fingerprint':self._fingerprint(e)}
+    def _verify_independent_sources(self,record,schema):
+        template=record['connection_template']
+        expected=validate_sources(template,record['connection_sources'])
+        actual=[self._independent_source(self.doc.GetElement(r['uid']),schema) for r in expected]
+        verify_sources_unchanged(expected,actual,template)
+        return actual
+    def preview_independent_connection(self,template,first,second):
+        self._authorize()
+        schema=self._schema()
+        if schema is None: raise ValueError('No verified TECTRA source systems')
+        rows=[]
+        for e in (first,second):
+            _,record,elements,observations,audit,refs=self._system_audit(e)
+            if any(x['status']!='verified' for x in audit): raise ValueError('Source system has changed or unverified components')
+            rows.append(self._independent_source(e,schema))
+        rows=validate_sources(template,rows)
+        a,b=[self.doc.GetElement(r['uid']) for r in rows]
+        return rows,self._verify_contact(a,b)
+    def create_independent_connection(self,template,first,second,connection_type,preview):
+        self._authorize(); db=self.db
+        if not isinstance(connection_type,db.Structure.StructuralConnectionHandlerType) or not connection_type.IsValidObject or not connection_type.Document.Equals(self.doc) or not connection_type.IsDetailed():
+            raise ValueError('Select a loaded detailed structural connection type')
+        rows,contact=self.preview_independent_connection(template,first,second)
+        verify_sources_unchanged(preview,rows,template)
+        native_members=[self.doc.GetElement(r['uid']) for r in rows]
+        expected_ids=set(str(e.Id) for e in native_members)
+        # Native connection types may change source members. This first safe
+        # cross-system implementation refuses such types instead of silently
+        # rewriting independent system geometry or ownership.
+        for handler in db.FilteredElementCollector(self.doc).OfClass(db.Structure.StructuralConnectionHandler):
+            if expected_ids.issubset(set(str(i) for i in handler.GetConnectedElementIds())):
+                raise ValueError('A native connection already relates these two members')
+        sid='connection-'+uuid.uuid4().hex; cid='joint-'+uuid.uuid4().hex
+        registry=ProjectRegistry(sid); schema=self._schema()
+        def write():
+            self.schema=schema
+            native_ids=self.List[db.ElementId]()
+            # Supporting member first, carried member second.
+            for e in native_members: native_ids.Add(e.Id)
+            handler=db.Structure.StructuralConnectionHandler.Create(self.doc,native_ids,connection_type.Id)
+            if handler is None: raise RuntimeError('Native detailed connection creation failed')
+            self.doc.Regenerate()
+            if not handler.GetTypeId().Equals(connection_type.Id): raise ValueError('Native connection type was changed')
+            verify_connected_ids([str(e.Id) for e in native_members],[str(i) for i in handler.GetConnectedElementIds()],bool(handler.IsDetailed()),len(list(handler.GetSubelements())))
+            meta={'connection_template':template,'connection_sources':rows}
+            self._verify_independent_sources(meta,schema)
+            # Check contact again on the regenerated native solids.
+            contact_after=self._verify_contact(native_members[0],native_members[1])
+            evidence={'role':'independent_connection','template':template,'type_unique_id':connection_type.UniqueId,
+                      'sources':rows,'pre_contact':contact,'post_contact':contact_after,
+                      'native_detailed':True,'subelements':len(list(handler.GetSubelements())),
+                      'engineering_verified':False}
+            comp=Component(sid,cid,'M11',VERSION,uuid.uuid4().hex,[],False,evidence); registry.add(comp)
+            self._tag(handler,{'schema':1,'kind':'component','component':json.loads(json.dumps(comp.to_dict()))})
+            storage=self.DataStorage.Create(self.doc)
+            meta.update(schema=1,kind='system',duplicate_keys=[],plan={'mode':'independent_connection','layout':[0.]},
+                        source_unique_id=None,source_ownership=None,registry=json.loads(json.dumps(registry.to_dict())),
+                        elements=[handler.UniqueId],element_fingerprints={handler.UniqueId:self._fingerprint(handler)})
+            self._tag(storage,meta)
+            return handler.Id
         return create_with_transaction(self.adapter,write)
     def _check_existing_beams(self,entries,exclude=()):
         db=self.db; exclude=set(exclude)
