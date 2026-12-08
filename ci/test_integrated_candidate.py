@@ -26,10 +26,18 @@ def flatten(tests):
 # package's exact 0.2.6 manifest, ledger and approval, not the A008 overlay.
 # They are executed against the original archive separately, never counted here.
 historical_metadata_class='test_checkpoint03.EndToEndReleaseVerification.'
-for module in ('test_core','test_checkpoint02','test_checkpoint03','test_rc02_authorization','test_phase01','test_phase01_rc01','test_phase01_rc04','test_phase01_rc04_c02'):
+# These assertions depend on private historical ZIPs or original runtime evidence.
+# Executed without alteration against the original archive; never counted here.
+historical_archive_cases={
+    'test_phase01_payload.PayloadTests.test_approved_core_and_tests',
+    'test_phase01_rc03.RC03Contracts.test_prior_runtime_evidence_is_separate',
+    'test_phase01_rc03.RC03Contracts.test_prior_python_tests_and_original_fixture_preserved',
+}
+
+for module in ('test_core','test_checkpoint02','test_checkpoint03','test_rc02_authorization','test_phase01','test_phase01_rc01','test_phase01_rc04','test_phase01_rc04_c02','test_phase01_c02','test_phase01_payload','test_phase01_rc02','test_phase01_rc03'):
     for test in flatten(unittest.defaultTestLoader.loadTestsFromModule(__import__(module))):
         if test.id() in native_wrappers: print('Native wrapper executed by separate Windows suite:',test.id())
-        elif test.id().startswith(historical_metadata_class): print('Historical package-specific regression, baseline archive only:',test.id())
+        elif test.id().startswith(historical_metadata_class) or test.id() in historical_archive_cases: print('Historical package-specific regression, baseline archive only:',test.id())
         else: suite.addTest(test)
 suite.addTests(unittest.defaultTestLoader.discover(str(root/'tests/a007'),pattern='test_*.py'))
 class IntegratedContracts(unittest.TestCase):

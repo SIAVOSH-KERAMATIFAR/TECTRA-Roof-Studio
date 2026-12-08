@@ -85,6 +85,8 @@ def build(dest):
     # Candidate-only correction: keep the original migration bytes unchanged.
     patch(dest/'tests/verify_release.py',"def verify_checksums(root,relative):\n","def verify_checksums(root,relative):\n    root=Path(root).resolve()\n")
     patch(dest/'tests/verify_release.py',"        p=safe_path(root,path); require(path not in listed,'Duplicate manifest entry: '+path)","        p=safe_path(root,path); require(p!=manifest,'Manifest cannot list itself'); require(path not in listed,'Duplicate manifest entry: '+path)")
+    # Candidate adds one real command; the original four-command regression remains intact in the migration tree.
+    patch(dest/'tests/test_phase01_payload.py',"self.assertEqual(len(buttons),4)","self.assertEqual(len(buttons),5)")
     deploy=dest/'installer/Deploy.ps1'
     patch(deploy,"version='0.2.6'","version='0.3.0'",2)
     # Require the runtime authorization record to agree with the existing independent
