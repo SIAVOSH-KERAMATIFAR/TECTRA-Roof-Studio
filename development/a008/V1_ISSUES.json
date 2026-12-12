@@ -13,7 +13,15 @@
       "id": "V1-01",
       "title": "Installer and native host",
       "status": "OPEN",
-      "remaining": "Production inventory/refusal gate passes; integrated synthetic authorized workflow at 7e52d29 failed at 300-second fixture limit. Candidate path-check optimization 9209784 and safe failure diagnostics pending native verification. Real Revit unavailable; ISS-028–037 and retention/recovery remain open."
+      "remaining": "Revit 2027 host acceptance, independent release review and installer recovery/retention remain open.",
+      "verified_windows": {
+        "commit": "7ca9b3992765ef0cbb4d157a991febbf751dbc61",
+        "run_id": 48150951507,
+        "job_id": 147777614312,
+        "offline_passed": 315,
+        "isolated_windows_passed": 45,
+        "revit_host_verified": false
+      }
     },
     {
       "id": "V1-02",
@@ -49,7 +57,8 @@
       "id": "V1-07",
       "title": "Connection library",
       "status": "OPEN",
-      "remaining": "Eight frame paths and two guarded independent owned-member paths implemented; seven unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified."
+      "remaining": "Eight frame paths and two guarded independent owned-member paths implemented; seven unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified.",
+      "regression_tests": "development/a007/tests/test_native_dependency_audit.py"
     },
     {
       "id": "V1-08",
@@ -67,13 +76,22 @@
       "id": "V1-10",
       "title": "Editing and regeneration",
       "status": "OPEN",
-      "remaining": "Cross-system connection dependency protection added; audit/fingerprint/deletion and safe editing remain partial; dependency regeneration, schema migration and recovery outstanding."
+      "remaining": "Cross-system connection dependency protection added; audit/fingerprint/deletion and safe editing remain partial; dependency regeneration, schema migration and recovery outstanding.",
+      "regression_tests": "development/a007/tests/test_native_dependency_audit.py"
     },
     {
       "id": "V1-11",
       "title": "Final V1 integration",
       "status": "OPEN",
-      "remaining": "119 identities retained; exact candidate offline regression and integrity gates pass, but full native installer gate and Revit acceptance not established; independent release approval outstanding."
+      "remaining": "Revit 2027 host acceptance, independent release review and installer recovery/retention remain open.",
+      "verified_windows": {
+        "commit": "7ca9b3992765ef0cbb4d157a991febbf751dbc61",
+        "run_id": 48150951507,
+        "job_id": 147777614312,
+        "offline_passed": 315,
+        "isolated_windows_passed": 45,
+        "revit_host_verified": false
+      }
     }
   ]
 }

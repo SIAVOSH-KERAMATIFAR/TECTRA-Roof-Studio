@@ -210,24 +210,42 @@ class RevitWriter(object):
         # Detect copied/extra tagged components without treating them as ours.
         tagged=self.db.FilteredElementCollector(self.doc).WherePasses(self.ExtensibleStorageFilter(self.guid)).WhereElementIsNotElementType()
         refs=[]
+        handlers={}
         for e in tagged:
             data=self._read(e,schema)
             if not data: continue
             if data.get('kind')=='component' and data.get('component',{}).get('system_id')==sid and e.UniqueId not in elements:
                 raise ValueError('Extra or copied ownership tag detected')
+            component=data.get('component',{})
+            if (component.get('configuration') or {}).get('role')=='independent_connection':
+                owner=component.get('system_id')
+                if owner in handlers: raise ValueError('Ambiguous independent handler ownership')
+                handlers[owner]=e
             if data.get('kind')=='documentation' and data.get('source_system_id')==sid: refs.append(e.UniqueId)
+        checked=set()
         for e,row in records:
+            owner=(row.get('registry') or {}).get('system_id')
+            independent=(owner in handlers or 'connection_sources' in row or 'connection_template' in row
+                         or (row.get('plan') or {}).get('mode')=='independent_connection')
+            if independent:
+                handler=handlers.get(owner)
+                if owner in checked or handler is None or row.get('elements')!=[handler.UniqueId]:
+                    raise ValueError('Missing or ambiguous independent connection registry or handler')
+                checked.add(owner)
+                tag=self._read(handler,schema)
+                component=Component.from_dict(tag['component'])
+                if component.module_id!='M11' or not isinstance(handler,self.db.Structure.StructuralConnectionHandler):
+                    raise ValueError('Invalid independent connection handler')
+                validate_connection_record(row,component.configuration)
+                audit=validate_members(row,{handler.UniqueId:{'tag':tag,'fingerprint':self._try_fingerprint(handler)}})
+                if audit[0]['status']!='verified': raise ValueError('Independent handler has changed')
+                sources=self._verify_independent_sources(row,schema)
+                verify_connected_ids([str(self.doc.GetElement(r['uid']).Id) for r in sources],
+                                     [str(i) for i in handler.GetConnectedElementIds()],
+                                     bool(handler.IsDetailed()),len(list(handler.GetSubelements())))
             if e.Id.Equals(storage.Id): continue
             if row.get('source_unique_id') in elements or (row.get('source_ownership') or {}).get('system_id')==sid or referenced_system(row,sid,elements): refs.append(e.UniqueId)
-        if 'connection_sources' in record or (record.get('plan') or {}).get('mode')=='independent_connection':
-            if len(elements)!=1: raise ValueError('Invalid independent connection inventory')
-            observed=Component.from_dict(list(observations.values())[0]['tag']['component'])
-            if observed.module_id!='M11': raise ValueError('Invalid independent connection ownership module')
-            validate_connection_record(record,observed.configuration)
-            self._verify_independent_sources(record, schema)
-            handler=list(elements.values())[0]
-            if not isinstance(handler,self.db.Structure.StructuralConnectionHandler): raise ValueError('Owned connection handler missing')
-            verify_connected_ids([str(self.doc.GetElement(r['uid']).Id) for r in record['connection_sources']],[str(i) for i in handler.GetConnectedElementIds()],bool(handler.IsDetailed()),len(list(handler.GetSubelements())))
+        if set(handlers)!=checked: raise ValueError('Independent connection storage missing')
         rows=validate_members(record,observations)
         return storage,record,elements,observations,rows,refs
     def audit_schedule(self,element):
@@ -325,7 +343,7 @@ class RevitWriter(object):
             rows.append(self._independent_source(e,schema))
         rows=validate_sources(template,rows)
         a,b=[self.doc.GetElement(r['uid']) for r in rows]
-        return rows,self._verify_contact(a,b)
+        return rows,self._verify_bearing(a,b)
     def create_independent_connection(self,template,first,second,connection_type,preview):
         self._authorize(); db=self.db
         if not isinstance(connection_type,db.Structure.StructuralConnectionHandlerType) or not connection_type.IsValidObject or not connection_type.Document.Equals(self.doc) or not connection_type.IsDetailed():
@@ -355,7 +373,7 @@ class RevitWriter(object):
             meta={'connection_template':template,'connection_sources':rows}
             self._verify_independent_sources(meta,schema)
             # Check contact again on the regenerated native solids.
-            contact_after=self._verify_contact(native_members[0],native_members[1])
+            contact_after=self._verify_bearing(native_members[0],native_members[1])
             evidence={'role':'independent_connection','template':template,'type_unique_id':connection_type.UniqueId,
                       'sources':rows,'pre_contact':contact,'post_contact':contact_after,
                       'native_detailed':True,'subelements':len(list(handler.GetSubelements())),
@@ -630,6 +648,40 @@ class RevitWriter(object):
             if s is None: raise RuntimeError('Native contact union unavailable')
             return metrics(s)
         return verify_face_contact(self._physical_solids(a),self._physical_solids(b),self._intersection_volume,union,metrics)
+    def _verify_bearing(self,support,carried):
+        # C15/C16 qualify only a horizontal top-to-bottom seat. General
+        # inclined, notched and faceted seats need separate geometric rules.
+        evidence=self._verify_contact(support,carried)
+        db=self.db
+        def seating_faces(member,up):
+            faces=[face for solid,_ in self._physical_solids(member) for face in solid.Faces]
+            heights=[v.Z for face in faces for v in face.Triangulate().Vertices]
+            if not heights: raise ValueError('Cannot locate the physical bearing envelope')
+            level=max(heights) if up else min(heights)
+            sign=1 if up else -1
+            candidates=[f for f in faces if isinstance(f,db.PlanarFace)
+                        and abs(f.FaceNormal.Z-sign)<1e-12
+                        and abs(f.Origin.Z-level)<1e-7]
+            return level,candidates
+        top,upper=seating_faces(support,True)
+        bottom,lower=seating_faces(carried,False)
+        if abs(top-bottom)>1e-7: raise ValueError('Supporting top and carried underside do not coincide')
+        # Extrude trimmed face loops in the same direction (one internal foot).
+        # Their intersection volume divided by common height is the seat area.
+        def prism(face):
+            return db.GeometryCreationUtilities.CreateExtrusionGeometry(face.GetEdgesAsCurveLoops(),db.XYZ.BasisZ,1.0)
+        carried_prisms=[prism(f) for f in lower]
+        largest=0.
+        for face in upper:
+            solid=prism(face)
+            for other in carried_prisms:
+                overlap=self._intersection_volume(solid,other)
+                area=overlap/feet_to_metres(1.0-abs(top-bottom))
+                if math.isnan(area) or math.isinf(area) or area<0: raise ValueError('Invalid bearing area')
+                largest=max(largest,area)
+        if largest<=1e-6: raise ValueError('No positive-area horizontal bearing patch at supporting top')
+        evidence.update(seat_elevation_m=feet_to_metres(top),seat_patch_m2=largest,seat_normal_z=1.)
+        return evidence
     def _intersection_volume(self,a,b):
         db=self.db
         result=db.BooleanOperationsUtils.ExecuteBooleanOperation(a,b,db.BooleanOperationsType.Intersect)
