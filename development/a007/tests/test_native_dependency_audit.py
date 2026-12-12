@@ -59,7 +59,8 @@ class DependencyAudit(unittest.TestCase):
         self.w._authorize = lambda: None
         self.w._schema = lambda: True
         self.w._read = lambda e, schema: e.tag
-        self.w._try_fingerprint = lambda e: 'a'*64
+        self.w._fingerprint = lambda e: getattr(e,'digest','a'*64)
+        self.w._try_fingerprint = self.w._fingerprint
         self.w.adapter = Mock()
         self.sources = {}
         self.w._independent_source = lambda e, schema: self.sources[e.UniqueId]
@@ -146,6 +147,68 @@ class DependencyAudit(unittest.TestCase):
         w.adapter.transaction.return_value.rollback.assert_called_once()
         w.adapter.transaction.return_value.commit.assert_not_called()
 
+    def create_shared(self, fault=None):
+        w=self.w
+        class NativeList(list):
+            Add=list.append
+        w.db.ElementId=Id
+        w.List={Id:NativeList}
+        class Factory:
+            @staticmethod
+            def Create(doc):
+                store=Element('new-store')
+                doc.stores.append(store)
+                return store
+        w.DataStorage=Factory
+        typ=Mock()
+        typ.Id=Id('detail-type')
+        typ.UniqueId='detail-type-uid'
+        w.db.Structure.StructuralConnectionHandlerType=type(typ)
+        def create(doc,ids,type_id):
+            handler=Handler('new-joint')
+            handler.connected=list(ids)
+            handler.GetTypeId=lambda:type_id
+            self.elements[handler.UniqueId]=handler
+            doc.native.append(handler)
+            return handler
+        with unittest.mock.patch.object(Handler,'Create',create,create=True):
+            def tag(elem,data):
+                elem.tag=data
+                if elem not in w.doc.tagged: w.doc.tagged.append(elem)
+            w._tag=tag
+            w._verify_bearing=lambda *args:{'seat_patch_m2':0.04}
+            def regenerate():
+                # The host forbids nested entry while the write is open.
+                w._authorize=Mock(side_effect=RuntimeError('nested transaction entry'))
+                if fault=='handler': self.handler.digest='b'*64
+                if fault=='beam': self.elements['beam'].digest='c'*64
+                if fault=='relationship': self.handler.connected=['column','other']
+            w.doc.Regenerate=regenerate
+            w.adapter.operation_history.return_value=[dict(outcome='success',host_status='Committed')]
+            w.adapter.recovery_status.return_value=False
+            col,other=self.elements['column'],self.elements['other']
+            rows,_=w.preview_independent_connection('C17',col,other)
+            return w.create_independent_connection('C17',col,other,typ,rows)
+
+    def test_public_shared_success(self):
+        self.assertEqual('new-joint',self.create_shared())
+        self.w.adapter.transaction.return_value.commit.assert_called_once()
+
+    def assert_shared_rollback(self, fault):
+        with self.assertRaises(ValueError):
+            self.create_shared(fault)
+        self.w.adapter.transaction.return_value.rollback.assert_called_once()
+        self.w.adapter.transaction.return_value.commit.assert_not_called()
+
+    def test_prior_handler_changed(self):
+        self.assert_shared_rollback('handler')
+
+    def test_prior_beam_changed(self):
+        self.assert_shared_rollback('beam')
+
+    def test_prior_native_membership_changed(self):
+        self.assert_shared_rollback('relationship')
+
     def test_shared_column_preview_and_deletion(self):
         w=self.w
         col=self.elements['column']
@@ -189,6 +252,46 @@ class DependencyAudit(unittest.TestCase):
     def test_incomplete_storage(self):
         del self.record['connection_sources']
         self.blocked()
+
+    def test_delete_rolls_back_changed_surviving_beam(self):
+        w=self.w
+        self.create_shared()
+        w._authorize=lambda:None
+        w.doc.Regenerate=lambda:setattr(self.elements['beam'],'digest','d'*64)
+        def delete(ids):
+            shared=self.elements.pop('new-joint')
+            w.doc.tagged.remove(shared)
+            w.doc.native.remove(shared)
+            w.doc.stores[:]=[store for store in w.doc.stores if store.Id not in ids]
+            return ids
+        w.doc.Delete=delete
+        w.adapter.reset_mock()
+        with self.assertRaises(ValueError):
+            w.delete_system(self.elements['new-joint'])
+        w.adapter.transaction.return_value.rollback.assert_called_once()
+        w.adapter.transaction.return_value.commit.assert_not_called()
+
+    def test_inspect_column_base(self):
+        w=self.w
+        w.db.BuiltInCategory=NS(OST_StructuralColumns='column',OST_StructConnectionPlates='plate',OST_StructuralFoundation='foundation')
+        w.db.ElementId=Id
+        col=self.elements['column']
+        plate,foundation=Element('plate'),Element('foundation')
+        for e in (col,plate,foundation):
+            e.Document=NS(Equals=lambda other:other is w.doc)
+            e.Category=NS(Id=Id(e.UniqueId))
+        w._verify_bearing=Mock(side_effect=[dict(seat_elevation_m=0.,seat_patch_m2=.09),
+                                           dict(seat_elevation_m=.02,seat_patch_m2=.04)])
+        observed=w.inspect_column_base(col,plate,foundation)
+        self.assertEqual(observed['plate_thickness_m'],.02)
+        self.assertEqual(observed['column']['system_id'],'column')
+        self.assertEqual(w._verify_bearing.call_args_list,[unittest.mock.call(foundation,plate),unittest.mock.call(plate,col)])
+        w._verify_bearing.side_effect=ValueError('missing seat')
+        with self.assertRaises(ValueError):
+            w.inspect_column_base(col,plate,foundation)
+        with self.assertRaises(ValueError):
+            w.inspect_column_base(col,plate,None)
+        self.assertEqual(w.adapter.mock_calls,[])
 
     def test_missing_handler(self):
         self.w.doc.tagged.remove(self.handler)

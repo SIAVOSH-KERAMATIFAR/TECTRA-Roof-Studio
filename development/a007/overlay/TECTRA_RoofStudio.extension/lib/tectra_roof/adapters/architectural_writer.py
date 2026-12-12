@@ -186,6 +186,12 @@ class RevitWriter(object):
         except Exception: return None
     def _system_audit(self,element):
         self._authorize()
+        return self._read_system_audit(element)
+
+    def _read_system_audit(self,element):
+        # Read-only audit used both by authorized entry points and by their
+        # active transaction before commit. Opening a new transaction here
+        # would reject a valid Modifiable document on the real host.
         schema=self._schema()
         if schema is None: raise ValueError('No TECTRA ownership records')
         tag=self._read(element,schema)
@@ -277,6 +283,8 @@ class RevitWriter(object):
         native=self.List[self.db.ElementId]()
         for uid in ids: native.Add(elements[uid].Id)
         native.Add(storage.Id)
+        column_uid=next((r['uid'] for r in record.get('connection_sources',[]) if r['role']=='column'),None)
+        previous=self._column_connections(column_uid,self._schema(),element.UniqueId) if column_uid else {}
         def write():
             deleted=set(str(i) for i in self.doc.Delete(native))
             # Revit may delete hosting, sketches, tags or external dependents.
@@ -287,12 +295,14 @@ class RevitWriter(object):
                 self.doc.Regenerate()
                 sources=self._verify_independent_sources(record,self._schema())
                 for source in sources:
-                    self._system_audit(self.doc.GetElement(source['uid']))
+                    self._verified_system(self.doc.GetElement(source['uid']))
+                if column_uid and previous!=self._column_connections(column_uid,self._schema()):
+                    raise ValueError('Deleting this joint changed a surviving column connection')
             return len(ids)
         return create_with_transaction(self.adapter,write)
     def create_system_section(self,element,scale):
         if scale not in (50,20,10,5): raise ValueError('Supported drawing scales are 1:50, 1:20, 1:10 and 1:5')
-        storage,record,elements,observations,rows,refs=self._system_audit(element)
+        storage,record,elements,observations,rows,refs=self._read_system_audit(element)
         if any(row['status']!='verified' for row in rows): raise ValueError('Section requires verified current system geometry')
         db=self.db; points=[]
         for e in elements.values():
@@ -343,6 +353,57 @@ class RevitWriter(object):
         actual=[self._independent_source(self.doc.GetElement(r['uid']),schema) for r in expected]
         verify_sources_unchanged(expected,actual,template)
         return actual
+    def _verified_system(self,element):
+        storage,record,elements,observations,rows,refs=self._read_system_audit(element)
+        if any(row['status']!='verified' for row in rows):
+            raise ValueError('Source system has changed or unverified components')
+        return storage,record
+
+    def _column_connections(self,column_uid,schema,exclude=None):
+        """Capture immutable live evidence for every older joint on this column."""
+        result={}
+        for storage in self.db.FilteredElementCollector(self.doc).OfClass(self.DataStorage):
+            record=self._read(storage,schema)
+            if not record or 'connection_sources' not in record: continue
+            sources=validate_sources(record['connection_template'],record['connection_sources'])
+            if sources[0]['uid']!=column_uid: continue
+            uid,=record['elements']
+            if uid==exclude: continue
+            handler=self.doc.GetElement(uid)
+            if handler is None: raise ValueError('Shared column handler missing')
+            self._verified_system(handler)
+            owners=[]
+            for source in sources:
+                member=self.doc.GetElement(source['uid'])
+                owner,owner_record=self._verified_system(member)
+                owners.append((owner.UniqueId,fingerprint(owner_record),self._independent_source(member,schema)))
+            result[uid]=fingerprint([storage.UniqueId,record,self._fingerprint(handler),
+                                     sorted(str(i) for i in handler.GetConnectedElementIds()),owners])
+        return result
+
+    def inspect_column_base(self,column,plate,foundation):
+        """Read an existing C05 assembly without taking ownership of supports."""
+        self._authorize()
+        db=self.db
+        ids=set()
+        for element,category in ((column,db.BuiltInCategory.OST_StructuralColumns),
+                                 (plate,db.BuiltInCategory.OST_StructConnectionPlates),
+                                 (foundation,db.BuiltInCategory.OST_StructuralFoundation)):
+            if (element is None or not element.IsValidObject or not element.Document.Equals(self.doc)
+                    or element.Category is None or not element.Category.Id.Equals(db.ElementId(category))):
+                raise ValueError('Select the column, a native steel plate and a structural foundation in the active project')
+            ids.add(element.UniqueId)
+        if len(ids)!=3: raise ValueError('Column base requires three distinct physical elements')
+        self._verified_system(column)
+        owner=self._independent_source(column,self._schema())
+        if owner['module_id']!='M10' or owner['role']!='column': raise ValueError('Select an owned structural column')
+        bottom=self._verify_bearing(foundation,plate)
+        top=self._verify_bearing(plate,column)
+        thickness=top['seat_elevation_m']-bottom['seat_elevation_m']
+        if thickness<=0: raise ValueError('Base plate has no positive seated thickness')
+        return dict(column=owner,plate_uid=plate.UniqueId,foundation_uid=foundation.UniqueId,
+                    lower_seat=bottom,upper_seat=top,plate_thickness_m=thickness,engineering_verified=False)
+
     def preview_independent_connection(self,template,first,second):
         self._authorize()
         schema=self._schema()
@@ -385,6 +446,8 @@ class RevitWriter(object):
         registry=ProjectRegistry(sid); schema=self._schema()
         def write():
             self.schema=schema
+            previous=self._column_connections(rows[0]['uid'],schema) if template=='C17' else {}
+            if template=='C17' and not previous: raise ValueError('Shared column connection missing before creation')
             native_ids=self.List[db.ElementId]()
             # Supporting member first, carried member second.
             for e in native_members: native_ids.Add(e.Id)
@@ -408,6 +471,11 @@ class RevitWriter(object):
                         source_unique_id=None,source_ownership=None,registry=json.loads(json.dumps(registry.to_dict())),
                         elements=[handler.UniqueId],element_fingerprints={handler.UniqueId:self._fingerprint(handler)})
             self._tag(storage,meta)
+            if template=='C17':
+                self.doc.Regenerate()
+                self._verified_system(handler)
+                if previous!=self._column_connections(rows[0]['uid'],schema,handler.UniqueId):
+                    raise ValueError('Creating this joint changed a prior shared column connection')
             return handler.Id
         return create_with_transaction(self.adapter,write)
     def _check_existing_beams(self,entries,exclude=()):

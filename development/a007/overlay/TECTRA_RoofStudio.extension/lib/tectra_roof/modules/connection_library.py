@@ -13,7 +13,7 @@ TEMPLATES={
 'C02':('Truss-to-column','native'),
 'C03':('Truss splice','native'),
 'C04':('Beam-to-beam','native'),
-'C05':('Column base','requires foundation and base-plate interface'),
+'C05':('Column base','existing foundation and plate inspection only; creation pending'),
 'C06':('Purlin-to-truss','native'),
 'C07':('Purlin sleeve or lap','native'),
 'C08':('Bracing connection','native'),

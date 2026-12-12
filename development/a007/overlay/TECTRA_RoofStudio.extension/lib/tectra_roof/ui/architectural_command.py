@@ -361,7 +361,7 @@ def launch(uiapp,local):
     doc=uidoc.Document
     if not doc.IsValidObject or doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable: raise ValueError('Writable Revit project required')
     guard=OperationGuard(local); guard.check()
-    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams','Connect owned primary beam to column (C15)','Connect owned transfer beam to support (C16)','Connect another beam system to shared column (C17)']
+    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams','Connect owned primary beam to column (C15)','Connect owned transfer beam to support (C16)','Connect another beam system to shared column (C17)','Inspect existing foundation and steel base plate (C05)']
     method=forms.SelectFromList.show(inputs,title='TECTRA | Roof input',button_name='Continue',multiselect=False)
     if not method: return None
     patch=None; existing=False; thickness=None; source_ref=None; source_id=None; owned=False
@@ -371,7 +371,15 @@ def launch(uiapp,local):
         return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
     writer=RevitWriter(doc,DB,context)
     try:
-        if method in inputs[11:]:
+        if method==inputs[14]:
+            members=[doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,prompt).ElementId)
+                     for prompt in ('Select owned structural column','Select existing native steel base plate','Select structural foundation')]
+            base=writer.inspect_column_base(*members)
+            return ('C05 existing base: foundation %s, plate %s, column %s. Lower seat %.6f m2; '
+                    'upper seat %.6f m2; plate thickness %.4f m. Capacity unverified.' %
+                    (base['foundation_uid'],base['plate_uid'],base['column']['uid'],base['lower_seat']['seat_patch_m2'],
+                     base['upper_seat']['seat_patch_m2'],base['plate_thickness_m']))
+        if method in inputs[11:14]:
             template=('C15','C16','C17')[inputs[11:].index(method)]
             first=doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,'Select first owned steel member').ElementId)
             second=doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,'Select second owned steel member').ElementId)

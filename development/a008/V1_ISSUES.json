@@ -15,6 +15,14 @@
       "status": "OPEN",
       "remaining": "Revit 2027 host acceptance, independent release review and installer recovery/retention remain open.",
       "verified_windows": {
+        "commit": "dc412fd663b6492328f7ea81180d7ef99466e78a",
+        "run_id": 49011814641,
+        "job_id": 150752658369,
+        "offline_passed": 328,
+        "isolated_windows_passed": 45,
+        "revit_host_verified": false
+      },
+      "prior_verified_windows": {
         "commit": "7ca9b3992765ef0cbb4d157a991febbf751dbc61",
         "run_id": 48150951507,
         "job_id": 147777614312,
@@ -57,7 +65,7 @@
       "id": "V1-07",
       "title": "Connection library",
       "status": "OPEN",
-      "remaining": "Eight frame paths and three guarded independent owned-member paths implemented; six unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified.",
+      "remaining": "Eight frame paths and three guarded independent owned-member paths implemented; six unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified. C05 now inspects existing foundation/steel plate/owned column seats. Plate generation, anchors and fabrication detail remain open.",
       "regression_tests": "development/a007/tests/test_native_dependency_audit.py"
     },
     {
@@ -85,6 +93,14 @@
       "status": "OPEN",
       "remaining": "Revit 2027 host acceptance, independent release review and installer recovery/retention remain open.",
       "verified_windows": {
+        "commit": "dc412fd663b6492328f7ea81180d7ef99466e78a",
+        "run_id": 49011814641,
+        "job_id": 150752658369,
+        "offline_passed": 328,
+        "isolated_windows_passed": 45,
+        "revit_host_verified": false
+      },
+      "prior_verified_windows": {
         "commit": "7ca9b3992765ef0cbb4d157a991febbf751dbc61",
         "run_id": 48150951507,
         "job_id": 147777614312,
