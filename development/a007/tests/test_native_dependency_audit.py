@@ -35,6 +35,8 @@ class Collector:
         self.doc = doc
 
     def OfClass(self, cls):
+        if cls is Handler:
+            return [e for e in self.doc.native if isinstance(e,Handler)]
         return self.doc.stores
 
     def WherePasses(self, filter_):
@@ -47,7 +49,7 @@ class Collector:
 class DependencyAudit(unittest.TestCase):
     def setUp(self):
         self.elements = {}
-        doc = NS(stores=[], tagged=[], GetElement=self.elements.get)
+        doc = NS(stores=[], tagged=[], native=[], GetElement=self.elements.get)
         self.w = object.__new__(RevitWriter)
         self.w.doc = doc
         self.w.db = NS(FilteredElementCollector=Collector, Structure=NS(StructuralConnectionHandler=Handler))
@@ -79,6 +81,7 @@ class DependencyAudit(unittest.TestCase):
         member.tag = dict(schema=1,kind='component',component=comp.to_dict())
         self.elements[uid] = member
         self.w.doc.tagged.append(member)
+        self.w.doc.native.append(member)
         store = Element('store-'+uid)
         store.tag = dict(schema=1,kind='system',registry=reg.to_dict(),elements=[uid],element_fingerprints={uid:'a'*64},plan=dict(mode=mode))
         self.w.doc.stores.append(store)
@@ -143,6 +146,42 @@ class DependencyAudit(unittest.TestCase):
         w.adapter.transaction.return_value.rollback.assert_called_once()
         w.adapter.transaction.return_value.commit.assert_not_called()
 
+    def test_shared_column_preview_and_deletion(self):
+        w=self.w
+        col=self.elements['column']
+        other=self.elements['other']
+        w._verify_bearing=Mock(return_value={'seat_patch_m2':0.01})
+        rows,_=w.preview_independent_connection('C17',other,col)
+        self.assertEqual([r['uid'] for r in rows],['column','other'])
+        w._verify_bearing.assert_called_once_with(col,other,'C17')
+        with self.assertRaises(ValueError):
+            w.preview_independent_connection('C17',self.elements['beam'],col)
+        shared=Handler('shared')
+        shared.connected=['column','other']
+        record=self.system(shared,'M11',dict(role='independent_connection',template='C17',sources=rows),'independent_connection')
+        record.update(connection_template='C17',connection_sources=rows)
+        with self.assertRaises(ValueError):
+            w.delete_system(col)
+        class NativeList(list):
+            Add=list.append
+        w.db.ElementId=Id
+        w.List={Id:NativeList}
+        w.doc.Regenerate=Mock()
+        def delete(ids):
+            self.assertEqual(set(ids),{'shared','store-shared'})
+            w.doc.tagged.remove(shared)
+            w.doc.native.remove(shared)
+            del self.elements['shared']
+            w.doc.stores[:]=[store for store in w.doc.stores if store.Id not in ids]
+            return ids
+        w.doc.Delete=delete
+        w.adapter.operation_history.return_value=[dict(outcome='success',host_status='Committed')]
+        w.adapter.recovery_status.return_value=False
+        self.assertEqual(w.delete_system(shared),1)
+        self.assertIs(self.elements['column'],col)
+        self.assertEqual(w._system_audit(col)[-1],['store-handler'])
+        self.assertEqual(self.handler.connected,['column','beam'])
+
     def test_swapped_valid_uid(self):
         self.record['connection_sources'] = [self.sources['column'], self.sources['other']]
         self.blocked()
@@ -153,6 +192,11 @@ class DependencyAudit(unittest.TestCase):
 
     def test_missing_handler(self):
         self.w.doc.tagged.remove(self.handler)
+        self.blocked()
+
+    def test_live_handler_without_tag_or_storage(self):
+        self.w.doc.tagged.remove(self.handler)
+        self.w.doc.stores.pop()
         self.blocked()
 
     def test_native_ids_disagree(self):

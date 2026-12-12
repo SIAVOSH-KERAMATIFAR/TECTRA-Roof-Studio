@@ -45,7 +45,7 @@
       "id": "V1-05",
       "title": "Primary members and columns",
       "status": "OPEN",
-      "remaining": "Independent C15/C16 guarded interfaces added; remaining independent primary/transfer design, profiles, inclined/layered columns and shared supports require implementation/native verification."
+      "remaining": "Independent C15/C16 bearing and C17 shared-column interfaces added; remaining independent primary/transfer design, profiles, inclined/layered columns and native shared-support verification remain open."
     },
     {
       "id": "V1-06",
@@ -57,7 +57,7 @@
       "id": "V1-07",
       "title": "Connection library",
       "status": "OPEN",
-      "remaining": "Eight frame paths and two guarded independent owned-member paths implemented; seven unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified.",
+      "remaining": "Eight frame paths and three guarded independent owned-member paths implemented; six unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified.",
       "regression_tests": "development/a007/tests/test_native_dependency_audit.py"
     },
     {

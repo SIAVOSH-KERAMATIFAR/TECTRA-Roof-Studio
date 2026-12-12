@@ -6,7 +6,7 @@ from tectra_roof.modules.independent_beams import ROLES
 PRIMARY_ROLES=tuple(x for x in ROLES if x!='transfer_beam')
 FIELDS=set(('uid','system_id','component_id','module_id','role','fingerprint'))
 def validate_sources(template,rows):
-    if template not in ('C15','C16'): raise ValueError('Unsupported independent connection template')
+    if template not in ('C15','C16','C17'): raise ValueError('Unsupported independent connection template')
     if not isinstance(rows,(list,tuple)) or len(rows)!=2: raise ValueError('Select exactly two owned members')
     out=[]
     for row in rows:
@@ -20,8 +20,8 @@ def validate_sources(template,rows):
     if out[0]['uid']==out[1]['uid'] or (out[0]['system_id'],out[0]['component_id'])==(out[1]['system_id'],out[1]['component_id']):
         raise ValueError('Duplicate connection source')
     roles=[r['role'] for r in out]
-    if template=='C15':
-        if roles.count('column')!=1 or not any(r in PRIMARY_ROLES for r in roles): raise ValueError('C15 requires a primary beam and column')
+    if template in ('C15','C17'):
+        if roles.count('column')!=1 or not any(r in PRIMARY_ROLES for r in roles): raise ValueError(template+' requires a primary beam and column')
         out.sort(key=lambda r:r['role']!='column')
     else:
         if roles.count('transfer_beam')!=1 or not any(r in PRIMARY_ROLES+('column',) for r in roles): raise ValueError('C16 requires a transfer beam and explicit supporting member')

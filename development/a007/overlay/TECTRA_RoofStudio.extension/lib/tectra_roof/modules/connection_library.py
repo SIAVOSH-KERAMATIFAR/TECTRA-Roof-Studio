@@ -25,7 +25,7 @@ TEMPLATES={
 'C14':('Mezzanine interface','requires actual mezzanine supports'),
 'C15':('Primary beam-to-column','selected owned members; independent command'),
 'C16':('Transfer beam connection','selected owned members; independent command'),
-'C17':('Shared-column roof interface','requires shared-column interface design')}
+'C17':('Shared-column roof interface','shared owned column and distinct beam system; independent command')}
 VERSION='0.2.0'
 BRACES=('roof_brace','vertical_brace','bottom_brace')
 CHORDS=('top','bottom')

@@ -246,6 +246,14 @@ class RevitWriter(object):
             if e.Id.Equals(storage.Id): continue
             if row.get('source_unique_id') in elements or (row.get('source_ownership') or {}).get('system_id')==sid or referenced_system(row,sid,elements): refs.append(e.UniqueId)
         if set(handlers)!=checked: raise ValueError('Independent connection storage missing')
+        # A native handler can outlive both its tag and its storage record.
+        # Guard foreign dependencies too, without claiming ownership of them.
+        member_ids=set(str(e.Id) for e in elements.values())
+        known=set(h.UniqueId for h in handlers.values())
+        for handler in self.db.FilteredElementCollector(self.doc).OfClass(self.db.Structure.StructuralConnectionHandler):
+            if handler.UniqueId in known or handler.UniqueId in elements: continue
+            if member_ids.intersection(str(i) for i in handler.GetConnectedElementIds()):
+                refs.append(handler.UniqueId)
         rows=validate_members(record,observations)
         return storage,record,elements,observations,rows,refs
     def audit_schedule(self,element):
@@ -276,7 +284,10 @@ class RevitWriter(object):
             if deleted!=expected: raise ValueError('Deletion would affect other or unexpected elements; rolled back')
             if any(self.doc.GetElement(uid) is not None for uid in ids): raise RuntimeError('Owned element deletion incomplete')
             if 'connection_sources' in record:
-                self.doc.Regenerate(); self._verify_independent_sources(record,self._schema())
+                self.doc.Regenerate()
+                sources=self._verify_independent_sources(record,self._schema())
+                for source in sources:
+                    self._system_audit(self.doc.GetElement(source['uid']))
             return len(ids)
         return create_with_transaction(self.adapter,write)
     def create_system_section(self,element,scale):
@@ -343,7 +354,19 @@ class RevitWriter(object):
             rows.append(self._independent_source(e,schema))
         rows=validate_sources(template,rows)
         a,b=[self.doc.GetElement(r['uid']) for r in rows]
-        return rows,self._verify_bearing(a,b)
+        if template=='C17':
+            # A first connection establishes the single column owner. A shared
+            # interface adds a distinct beam system to this same native column.
+            prior=False
+            for storage in self.db.FilteredElementCollector(self.doc).OfClass(self.DataStorage):
+                record=self._read(storage,schema)
+                if not record or 'connection_sources' not in record: continue
+                sources=validate_sources(record['connection_template'],record['connection_sources'])
+                if (sources[0]==rows[0] and sources[1]['system_id']!=rows[1]['system_id']
+                        and sources[1]['uid']!=rows[1]['uid']):
+                    prior=True
+            if not prior: raise ValueError('C17 requires an audited connection to another system on this column')
+        return rows,self._verify_bearing(a,b,template)
     def create_independent_connection(self,template,first,second,connection_type,preview):
         self._authorize(); db=self.db
         if not isinstance(connection_type,db.Structure.StructuralConnectionHandlerType) or not connection_type.IsValidObject or not connection_type.Document.Equals(self.doc) or not connection_type.IsDetailed():
@@ -373,7 +396,7 @@ class RevitWriter(object):
             meta={'connection_template':template,'connection_sources':rows}
             self._verify_independent_sources(meta,schema)
             # Check contact again on the regenerated native solids.
-            contact_after=self._verify_bearing(native_members[0],native_members[1])
+            contact_after=self._verify_bearing(native_members[0],native_members[1],template)
             evidence={'role':'independent_connection','template':template,'type_unique_id':connection_type.UniqueId,
                       'sources':rows,'pre_contact':contact,'post_contact':contact_after,
                       'native_detailed':True,'subelements':len(list(handler.GetSubelements())),
@@ -648,35 +671,36 @@ class RevitWriter(object):
             if s is None: raise RuntimeError('Native contact union unavailable')
             return metrics(s)
         return verify_face_contact(self._physical_solids(a),self._physical_solids(b),self._intersection_volume,union,metrics)
-    def _verify_bearing(self,support,carried):
+    def _verify_bearing(self,support,carried,template=None):
         # C15/C16 qualify only a horizontal top-to-bottom seat. General
         # inclined, notched and faceted seats need separate geometric rules.
         evidence=self._verify_contact(support,carried)
         db=self.db
-        def seating_faces(member,up):
+        def seating_faces(member,up,seat_level=None):
             faces=[face for solid,_ in self._physical_solids(member) for face in solid.Faces]
             heights=[v.Z for face in faces for v in face.Triangulate().Vertices]
             if not heights: raise ValueError('Cannot locate the physical bearing envelope')
-            level=max(heights) if up else min(heights)
+            level=(max(heights) if up else min(heights)) if seat_level is None else seat_level
             sign=1 if up else -1
             candidates=[f for f in faces if isinstance(f,db.PlanarFace)
                         and abs(f.FaceNormal.Z-sign)<1e-12
                         and abs(f.Origin.Z-level)<1e-7]
             return level,candidates
-        top,upper=seating_faces(support,True)
         bottom,lower=seating_faces(carried,False)
+        # A shared column can present an upward ledge below its global top.
+        top,upper=seating_faces(support,True,bottom if template=='C17' else None)
         if abs(top-bottom)>1e-7: raise ValueError('Supporting top and carried underside do not coincide')
         # Extrude trimmed face loops in the same direction (one internal foot).
         # Their intersection volume divided by common height is the seat area.
         def prism(face):
             return db.GeometryCreationUtilities.CreateExtrusionGeometry(face.GetEdgesAsCurveLoops(),db.XYZ.BasisZ,1.0)
-        carried_prisms=[prism(f) for f in lower]
+        carried_prisms=[(prism(f),f.Origin.Z) for f in lower]
         largest=0.
         for face in upper:
             solid=prism(face)
-            for other in carried_prisms:
+            for other,elevation in carried_prisms:
                 overlap=self._intersection_volume(solid,other)
-                area=overlap/feet_to_metres(1.0-abs(top-bottom))
+                area=overlap/feet_to_metres(1.0-abs(face.Origin.Z-elevation))
                 if math.isnan(area) or math.isinf(area) or area<0: raise ValueError('Invalid bearing area')
                 largest=max(largest,area)
         if largest<=1e-6: raise ValueError('No positive-area horizontal bearing patch at supporting top')

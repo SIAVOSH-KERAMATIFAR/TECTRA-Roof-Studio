@@ -14,7 +14,7 @@ class IndependentConnectionTests(unittest.TestCase):
         self.assertEqual(validate_sources('C16',[self.transfer,self.beam]),[self.beam,self.transfer])
         self.assertEqual(validate_sources('C16',[self.transfer,self.column]),[self.column,self.transfer])
     def test_reject_wrong_roles_and_duplicate(self):
-        for template,pair in [('C15',[self.beam,self.transfer]),('C16',[self.beam,self.column]),('C15',[self.beam,self.beam]),('C17',[self.beam,self.column])]:
+        for template,pair in [('C15',[self.beam,self.transfer]),('C16',[self.beam,self.column]),('C15',[self.beam,self.beam]),('C17',[self.beam,self.transfer])]:
             self.assertRaises(ValueError,validate_sources,template,pair)
     def test_refuse_foreign_role_module(self):
         bad=dict(self.column,module_id='M06')
