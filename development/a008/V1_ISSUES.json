@@ -65,8 +65,13 @@
       "id": "V1-07",
       "title": "Connection library",
       "status": "OPEN",
-      "remaining": "Eight frame paths and three guarded independent owned-member paths implemented; six unsupported remain; native host, plates/bolts/welds, fabrication and capacity not verified. C05 now inspects existing foundation/steel plate/owned column seats. Plate generation, anchors and fabrication detail remain open.",
-      "regression_tests": "development/a007/tests/test_native_dependency_audit.py"
+      "remaining": "C05 native host acceptance, anchors and fabrication drawings; C10 through C14 and wider V1 verification remain open.",
+      "regression_tests": "development/a007/tests/test_native_dependency_audit.py",
+      "c05": {
+        "plate_generation": "Bounded horizontal rectangular native reference plate; offline public writer tests; Revit 2027 verification outstanding",
+        "anchors": "OPEN",
+        "fabrication_drawings": "OPEN"
+      }
     },
     {
       "id": "V1-08",

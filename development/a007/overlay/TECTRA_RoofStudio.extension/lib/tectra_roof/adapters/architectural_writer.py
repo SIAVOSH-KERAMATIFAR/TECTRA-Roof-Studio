@@ -404,6 +404,130 @@ class RevitWriter(object):
         return dict(column=owner,plate_uid=plate.UniqueId,foundation_uid=foundation.UniqueId,
                     lower_seat=bottom,upper_seat=top,plate_thickness_m=thickness,engineering_verified=False)
 
+    def _plate_extent(self,element,rectangular=False):
+        solids=self._physical_solids(element)
+        pts=[from_xyz(v).xyz() for solid,_ in solids for face in solid.Faces
+             for v in face.Triangulate().Vertices]
+        lo,hi=bounds(pts)
+        if rectangular:
+            volume=(hi[0]-lo[0])*(hi[1]-lo[1])*(hi[2]-lo[2])
+            if (len(solids)!=1 or volume<=0 or
+                    abs(solids[0][0].Volume*0.3048**3-volume)>volume*1e-7):
+                raise ValueError('C05 requires a solid, unperforated rectangular plate aligned to project axes')
+        return lo,hi
+
+    def _base_layout(self,column,foundation,pattern):
+        db=self.db
+        for element,category in ((column,db.BuiltInCategory.OST_StructuralColumns),
+                                 (foundation,db.BuiltInCategory.OST_StructuralFoundation),
+                                 (pattern,db.BuiltInCategory.OST_StructConnectionPlates)):
+            if (element is None or not element.IsValidObject or not element.Document.Equals(self.doc)
+                    or element.Category is None or not element.Category.Id.Equals(db.ElementId(category))):
+                raise ValueError('C05 needs a project column, foundation and native reference plate')
+        schema=self._schema()
+        self._verified_system(column)
+        owner=self._independent_source(column,schema)
+        if owner['role']!='column' or owner['module_id']!='M10': raise ValueError('Select an owned M10 column')
+        plo,phi=self._plate_extent(pattern,True)
+        clo,chi=self._plate_extent(column)
+        flo,fhi=self._plate_extent(foundation)
+        size=[phi[k]-plo[k] for k in range(3)]
+        if abs(clo[2]-fhi[2]-size[2])>1e-7*0.3048:
+            raise ValueError('Clear vertical gap must equal the reference plate thickness')
+        lo=[(clo[k]+chi[k]-size[k])/2 for k in (0,1)]+[fhi[2]]
+        hi=[lo[k]+size[k] for k in range(3)]
+        if any(lo[k]<flo[k]-1e-7 or hi[k]>fhi[k]+1e-7 or
+               lo[k]>clo[k]+1e-7 or hi[k]<chi[k]-1e-7 for k in (0,1)):
+            raise ValueError('Insufficient horizontal room for full plate and column footprint')
+        materials=sorted(str(x) for x in pattern.GetMaterialIds(False))
+        if not materials: raise ValueError('Reference plate material identity is unavailable')
+        return dict(column=owner,foundation=foundation.UniqueId,foundation_digest=self._fingerprint(foundation),
+                    pattern=pattern.UniqueId,pattern_digest=self._fingerprint(pattern),
+                    materials=materials,
+                    size=size,lo=lo,hi=hi,shift=[lo[k]-plo[k] for k in range(3)])
+
+    def _base_matches(self,layout,column,foundation):
+        db=self.db
+        # Search the open interior, excluding mere contact with the two seats.
+        low=self.xyz(Point(*layout['lo'])); high=self.xyz(Point(*layout['hi']))
+        box=db.Outline(low,high)
+        filt=db.BoundingBoxIntersectsFilter(box,-1e-8)
+        matches=[]
+        for e in db.FilteredElementCollector(self.doc).WherePasses(filt).WhereElementIsNotElementType():
+            if e.UniqueId in (column.UniqueId,foundation.UniqueId) or e.ViewSpecific or e.Category is None: continue
+            if e.Category.CategoryType!=db.CategoryType.Model: continue
+            if not e.Category.Id.Equals(db.ElementId(db.BuiltInCategory.OST_StructConnectionPlates)):
+                raise ValueError('Insufficient installation space: model bounds occupy the plate location')
+            lo,hi=self._plate_extent(e,True)
+            if (any(abs(actual-expected)>1e-7 for actual,expected in zip(tuple(lo)+tuple(hi),layout['lo']+layout['hi']))
+                    or sorted(str(x) for x in e.GetMaterialIds(False))!=layout['materials']):
+                raise ValueError('An incompatible plate occupies the requested base')
+            lower=self._verify_bearing(foundation,e)
+            self._verify_bearing(e,column)
+            area=layout['size'][0]*layout['size'][1]
+            if abs(lower['seat_patch_m2']-area)>area*1e-6:
+                raise ValueError('Foundation does not support the complete plate footprint')
+            matches.append(e)
+        if len(matches)>1: raise ValueError('Multiple plates occupy the same base')
+        return matches
+
+    def preview_base_plate(self,column,foundation,pattern):
+        self._authorize()
+        layout=self._base_layout(column,foundation,pattern)
+        matches=self._base_matches(layout,column,foundation)
+        existing=matches[0] if matches else None
+        key='C05:'+column.UniqueId
+        for storage in self.db.FilteredElementCollector(self.doc).OfClass(self.DataStorage):
+            record=self._read(storage,self._schema())
+            if record and key in record.get('duplicate_keys',[]):
+                if existing is None or record.get('elements')!=[existing.UniqueId] or record.get('source_unique_id')!=foundation.UniqueId:
+                    raise ValueError('Existing owned base has moved or its support record disagrees')
+                self._verified_system(existing)
+        if existing is not None and self._read(existing,self._schema()) is not None:
+            _,record=self._verified_system(existing)
+            if key not in record.get('duplicate_keys',[]): raise ValueError('Base plate belongs to another system')
+        layout['existing']=existing.UniqueId if existing is not None else None
+        return layout
+
+    def generate_base_plate(self,column,foundation,pattern,preview):
+        layout=self.preview_base_plate(column,foundation,pattern)
+        if layout!=preview: raise ValueError('Base plate preview changed; inspect the current site')
+        if layout['existing']: return layout['existing']
+        schema=self._schema()
+        if self._read(pattern,schema) is not None or list(pattern.GetEntitySchemaGuids()):
+            raise ValueError('Use a standalone reference plate without ownership or custom records')
+        if list(pattern.GetDependentElements(None)):
+            raise ValueError('Reference plate has dependent elements; select an isolated plate')
+        if pattern.Pinned or not pattern.GroupId.Equals(self.db.ElementId.InvalidElementId):
+            raise ValueError('Reference plate must be unpinned and ungrouped')
+        def write():
+            self.schema=schema
+            ids=list(self.db.ElementTransformUtils.CopyElement(self.doc,pattern.Id,self.xyz(Point(*layout['shift']))))
+            if len(ids)!=1: raise ValueError('Native copy did not create exactly one plate')
+            self.doc.Regenerate()
+            plate=self.doc.GetElement(ids[0])
+            if plate is None or plate.UniqueId==pattern.UniqueId or list(plate.GetEntitySchemaGuids()):
+                raise ValueError('Native copy identity could not be verified')
+            if self._base_layout(column,foundation,pattern)!=dict((k,v) for k,v in layout.items() if k!='existing'):
+                raise ValueError('Column, foundation or reference plate changed during generation')
+            matches=self._base_matches(layout,column,foundation)
+            if len(matches)!=1 or matches[0].UniqueId!=plate.UniqueId: raise ValueError('Final seat or plate identity mismatch')
+            sid='base-'+uuid.uuid4().hex
+            cfg=dict(role='base_plate',foundation_uid=foundation.UniqueId,column_uid=column.UniqueId,
+                     dimensions_m=layout['size'],elevation_m=layout['lo'][2],engineering_verified=False)
+            component=Component(sid,'plate','M11',VERSION,uuid.uuid4().hex,[],False,cfg)
+            registry=ProjectRegistry(sid)
+            registry.add(component)
+            self._tag(plate,dict(schema=1,kind='component',component=component.to_dict()))
+            storage=self.DataStorage.Create(self.doc)
+            self._tag(storage,dict(schema=1,kind='system',registry=registry.to_dict(),
+                      duplicate_keys=['C05:'+column.UniqueId],source_unique_id=foundation.UniqueId,
+                      source_ownership=layout['column'],plan=dict(mode='column_base',layout=[0.]),
+                      elements=[plate.UniqueId],element_fingerprints={plate.UniqueId:self._fingerprint(plate)}))
+            self._verified_system(plate)
+            return plate.UniqueId
+        return create_with_transaction(self.adapter,write)
+
     def preview_independent_connection(self,template,first,second):
         self._authorize()
         schema=self._schema()

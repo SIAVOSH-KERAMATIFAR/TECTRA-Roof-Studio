@@ -361,7 +361,7 @@ def launch(uiapp,local):
     doc=uidoc.Document
     if not doc.IsValidObject or doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable: raise ValueError('Writable Revit project required')
     guard=OperationGuard(local); guard.check()
-    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams','Connect owned primary beam to column (C15)','Connect owned transfer beam to support (C16)','Connect another beam system to shared column (C17)','Inspect existing foundation and steel base plate (C05)']
+    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams','Connect owned primary beam to column (C15)','Connect owned transfer beam to support (C16)','Connect another beam system to shared column (C17)','Inspect existing foundation and steel base plate (C05)','Generate horizontal steel base plate (C05)']
     method=forms.SelectFromList.show(inputs,title='TECTRA | Roof input',button_name='Continue',multiselect=False)
     if not method: return None
     patch=None; existing=False; thickness=None; source_ref=None; source_id=None; owned=False
@@ -371,6 +371,22 @@ def launch(uiapp,local):
         return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
     writer=RevitWriter(doc,DB,context)
     try:
+        if method==inputs[15]:
+            col,foundation,pattern=[doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,prompt).ElementId)
+                                  for prompt in ('Select owned column','Select supporting foundation','Select rectangular native reference plate with required dimensions')]
+            preview=writer.preview_base_plate(col,foundation,pattern)
+            if preview['existing']: return 'Compatible base plate already present: '+preview['existing']
+            values=tuple(preview['size'])+(preview['lo'][2],)
+            if not forms.alert('C05: %.4f x %.4f x %.4f m at elevation %.4f m. Create one plate?'%values,
+                               title='Base plate preview',yes=True,no=True): return None
+            if not context(): raise RuntimeError('Active project changed')
+            guard.begin()
+            try: uid=writer.generate_base_plate(col,foundation,pattern,preview)
+            except BaseException:
+                guard.finish(safe_rollback_observed(writer.adapter))
+                raise
+            guard.finish(True)
+            return 'C05 base plate: '+uid
         if method==inputs[14]:
             members=[doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,prompt).ElementId)
                      for prompt in ('Select owned structural column','Select existing native steel base plate','Select structural foundation')]

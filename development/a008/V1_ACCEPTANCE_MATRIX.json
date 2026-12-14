@@ -805,13 +805,19 @@
       "applicable_test_files": [
         "development/a007/tests/test_connection_library.py",
         "development/a007/tests/test_connection_joint.py",
-        "development/a007/tests/test_independent_connections.py"
+        "development/a007/tests/test_independent_connections.py",
+        "development/a007/tests/test_base_plate_generation.py"
       ],
       "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
       "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-07",
-      "remaining": "Nine templates explicitly unsupported; native service compatibility and actual detail geometry unverified"
+      "remaining": "Nine templates explicitly unsupported; native service compatibility and actual detail geometry unverified",
+      "c05": {
+        "plate_generation": "Bounded horizontal rectangular native reference plate; offline public writer tests; Revit 2027 verification outstanding",
+        "anchors": "OPEN",
+        "fabrication_drawings": "OPEN"
+      }
     },
     {
       "id": "SPEC-38",
@@ -832,13 +838,19 @@
       ],
       "applicable_test_files": [
         "development/a007/tests/test_connection_library.py",
-        "development/a007/tests/test_independent_connections.py"
+        "development/a007/tests/test_independent_connections.py",
+        "development/a007/tests/test_base_plate_generation.py"
       ],
       "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
       "status": "PARTIAL",
       "acceptance": "NOT_APPROVED_FOR_V1",
       "issue": "V1-07",
-      "remaining": "Independent plates, bolts, welds, fasteners, setbacks, cuts and contact checks"
+      "remaining": "Independent plates, bolts, welds, fasteners, setbacks, cuts and contact checks",
+      "c05": {
+        "plate_generation": "Bounded horizontal rectangular native reference plate; offline public writer tests; Revit 2027 verification outstanding",
+        "anchors": "OPEN",
+        "fabrication_drawings": "OPEN"
+      }
     },
     {
       "id": "SPEC-39",
