@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "authority": "A-008 development only",
+  "original_register": "TECTRA_RoofStudio/quality/ISSUE_REGISTER.json",
+  "issues": [
+    {
+      "id": "V1-00",
+      "title": "Original source and foundation continuity",
+      "status": "OPEN",
+      "remaining": "106/196 original archive files restored byte-exact; 56 reviewable documents remain external and 34 historical/private files retained separately; reconcile original foundation defects."
+    },
+    {
+      "id": "V1-01",
+      "title": "Installer and native host",
+      "status": "OPEN",
+      "remaining": "Revit 2027 host acceptance, independent release review and installer recovery/retention remain open.",
+      "verified_windows": {
+        "commit": "dc412fd663b6492328f7ea81180d7ef99466e78a",
+        "run_id": 49011814641,
+        "job_id": 150752658369,
+        "offline_passed": 328,
+        "isolated_windows_passed": 45,
+        "revit_host_verified": false
+      },
+      "prior_verified_windows": {
+        "commit": "7ca9b3992765ef0cbb4d157a991febbf751dbc61",
+        "run_id": 48150951507,
+        "job_id": 147777614312,
+        "offline_passed": 315,
+        "isolated_windows_passed": 45,
+        "revit_host_verified": false
+      }
+    },
+    {
+      "id": "V1-02",
+      "title": "Roof inputs and geometry",
+      "status": "OPEN",
+      "remaining": "Arbitrary supported boundaries, true selected curves, native roof-first acceptance"
+    },
+    {
+      "id": "V1-03",
+      "title": "Surface and true fillet engine",
+      "status": "OPEN",
+      "remaining": "True native curved/filleted and additional multi-plane geometry"
+    },
+    {
+      "id": "V1-04",
+      "title": "Structural layout",
+      "status": "OPEN",
+      "remaining": "Verified supports, actual bearing, explicit cantilevers, irregular spans"
+    },
+    {
+      "id": "V1-05",
+      "title": "Primary members and columns",
+      "status": "OPEN",
+      "remaining": "Independent C15/C16 bearing and C17 shared-column interfaces added; remaining independent primary/transfer design, profiles, inclined/layered columns and native shared-support verification remain open."
+    },
+    {
+      "id": "V1-06",
+      "title": "Secondary and perimeter",
+      "status": "OPEN",
+      "remaining": "Full perimeter, bracing profiles, support/interface checks, anti-sag"
+    },
+    {
+      "id": "V1-07",
+      "title": "Connection library",
+      "status": "OPEN",
+      "remaining": "C05 native host acceptance, anchors and fabrication drawings; C10 through C14 and wider V1 verification remain open.",
+      "regression_tests": "development/a007/tests/test_native_dependency_audit.py",
+      "c05": {
+        "plate_generation": "Bounded horizontal rectangular native reference plate; offline public writer tests; Revit 2027 verification outstanding",
+        "anchors": "OPEN",
+        "fabrication_drawings": "OPEN",
+        "model_detail": "Model-derived C05 detail view 1:5 / 1:10 with measured plate width, length, thickness and bottom elevation; offline writer tests; native host pending",
+        "anchor_layout": "OPEN",
+        "anchor_production": "OPEN",
+        "drilling": "OPEN",
+        "welding": "OPEN",
+        "structural_capacity": "Requires independent engineering review"
+      }
+    },
+    {
+      "id": "V1-08",
+      "title": "Envelope",
+      "status": "OPEN",
+      "remaining": "Continuous multilayer geometry only; standing seam details, gutters/drainage, movement joints, clips and full glazing"
+    },
+    {
+      "id": "V1-09",
+      "title": "Documentation",
+      "status": "OPEN",
+      "remaining": "Native section and CSV initial; plans, dimensions, tags, native schedules, detailed construction sheets"
+    },
+    {
+      "id": "V1-10",
+      "title": "Editing and regeneration",
+      "status": "OPEN",
+      "remaining": "Cross-system connection dependency protection added; audit/fingerprint/deletion and safe editing remain partial; dependency regeneration, schema migration and recovery outstanding.",
+      "regression_tests": "development/a007/tests/test_native_dependency_audit.py"
+    },
+    {
+      "id": "V1-11",
+      "title": "Final V1 integration",
+      "status": "OPEN",
+      "remaining": "Revit 2027 host acceptance, independent release review and installer recovery/retention remain open.",
+      "verified_windows": {
+        "commit": "dc412fd663b6492328f7ea81180d7ef99466e78a",
+        "run_id": 49011814641,
+        "job_id": 150752658369,
+        "offline_passed": 328,
+        "isolated_windows_passed": 45,
+        "revit_host_verified": false
+      },
+      "prior_verified_windows": {
+        "commit": "7ca9b3992765ef0cbb4d157a991febbf751dbc61",
+        "run_id": 48150951507,
+        "job_id": 147777614312,
+        "offline_passed": 315,
+        "isolated_windows_passed": 45,
+        "revit_host_verified": false
+      }
+    }
+  ]
+}

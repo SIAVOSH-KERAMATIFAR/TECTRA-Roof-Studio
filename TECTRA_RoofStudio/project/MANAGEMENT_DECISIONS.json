@@ -1,0 +1,163 @@
+[
+  {
+    "approved": false,
+    "authority": "independent_management",
+    "date": "2026-12-04",
+    "decision": "continue",
+    "id": "MGMT-00-C01-CONTINUE",
+    "phase": "00",
+    "release_version": "0.1.0",
+    "report_format_amendment": "A-001",
+    "source": "project/MANAGEMENT_REVIEW_C01.md"
+  },
+  {
+    "approved": false,
+    "authority": "independent_management",
+    "conditions": {
+      "next_phase_authorized": false,
+      "no_installation": true,
+      "phase_only": true
+    },
+    "date": "2026-12-04",
+    "decision": "revise",
+    "id": "MGMT-00-C02-REVISE",
+    "phase": "00",
+    "release_version": "0.1.1",
+    "source": "project/MANAGEMENT_REVIEW_C02.md",
+    "source_sha256": "c95e5368e0668c22078f9843e200b701c3f3f0bc55146eef00572b794dbd677a"
+  },
+  {
+    "approved": false,
+    "authority": "independent_management",
+    "conditions": {
+      "next_phase_authorized": false,
+      "no_installation": true,
+      "phase_only": true
+    },
+    "date": "2026-12-04",
+    "decision": "revise",
+    "id": "MGMT-00-RC01-REVISE",
+    "phase": "00",
+    "release_version": "0.1.2",
+    "source": "project/MANAGEMENT_REVIEW_RC01.md",
+    "source_sha256": "38029bf3aa1aa830be05c8a759a5b15a6dee017251b61a107715d17e9b444f74"
+  },
+  {
+    "approved": true,
+    "authority": "independent_management",
+    "decision": "approve",
+    "id": "MGMT-00-RC02-APPROVE",
+    "phase": "00",
+    "release_version": "0.1.3",
+    "source": "project/MANAGEMENT_APPROVAL_RC02.md",
+    "source_sha256": "58be33dd0b6da20649d9bbd9f6d97adb313b39377242d112ab2695231647d94f"
+  },
+  {
+    "approved": false,
+    "authority": "independent_management",
+    "decision": "authorize_next",
+    "id": "MGMT-00-RC02-AUTH01",
+    "phase": "00",
+    "release_version": "0.1.3",
+    "source": "project/MANAGEMENT_APPROVAL_RC02.md",
+    "source_sha256": "58be33dd0b6da20649d9bbd9f6d97adb313b39377242d112ab2695231647d94f",
+    "target_phase": "01"
+  },
+  {
+    "id": "MGMT-01-C01-CONTINUE",
+    "phase": "01",
+    "release_version": "0.2.0",
+    "decision": "continue",
+    "authority": "independent_management",
+    "approved": false,
+    "conditions": {
+      "next_phase_authorized": false,
+      "no_installation": true,
+      "phase_only": true
+    },
+    "source": "project/MANAGEMENT_REVIEW_01_C01.md",
+    "source_sha256": "7654b16327e09af6cee65fda10eeab083f46c290200c4cb3393594d00c051444",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "MGMT-01-C02-CONTINUE",
+    "phase": "01",
+    "release_version": "0.2.1",
+    "decision": "continue",
+    "authority": "independent_management",
+    "approved": false,
+    "conditions": {
+      "next_phase_authorized": false,
+      "no_installation": true,
+      "phase_only": true
+    },
+    "source": "project/MANAGEMENT_REVIEW_01_C02.md",
+    "source_sha256": "5e0df8ec9e78f164d9c9882485dda415f1e06683ccd8a76085d86c09ac5812c8",
+    "date": "2026-12-04",
+    "development_protocol_amendment": "A-002"
+  },
+  {
+    "id": "MGMT-01-RC01-REVISE",
+    "phase": "01",
+    "release_version": "0.2.2",
+    "decision": "revise",
+    "authority": "independent_management",
+    "approved": false,
+    "conditions": {
+      "next_phase_authorized": false,
+      "no_installation": true,
+      "phase_only": true
+    },
+    "date": "2026-12-04",
+    "source": "project/MANAGEMENT_REVIEW_01_RC01.md",
+    "source_sha256": "8ad00891e4395a31f2afb2d41e8e968ff6f8ed07430509e2b2635cce0acae8b4"
+  },
+  {
+    "id": "MGMT-01-RC02-REVISE",
+    "phase": "01",
+    "release_version": "0.2.3",
+    "decision": "revise",
+    "authority": "independent_management",
+    "approved": false,
+    "conditions": {
+      "next_phase_authorized": false,
+      "no_installation": true,
+      "phase_only": true
+    },
+    "date": "2026-12-04",
+    "source": "project/MANAGEMENT_REVIEW_01_RC02.md",
+    "source_sha256": "fb12109ac2bbbb78ac1227bbf3585e2d53909e3e187949cc14ccf7358046d876"
+  },
+  {
+    "id": "MGMT-01-RC03-REVISE",
+    "phase": "01",
+    "release_version": "0.2.4",
+    "decision": "revise",
+    "authority": "independent_management",
+    "approved": false,
+    "conditions": {
+      "next_phase_authorized": false,
+      "no_installation": true,
+      "phase_only": true
+    },
+    "source": "project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+    "source_sha256": "035b87c918f434ed87f6417d97c9009ffc7e6becaf418458592995001c32ce23",
+    "date": "2026-12-05"
+  },
+  {
+    "id": "MGMT-01-RC04-C01-CONTINUE",
+    "phase": "01",
+    "release_version": "0.2.5",
+    "decision": "continue",
+    "authority": "independent_management",
+    "approved": false,
+    "conditions": {
+      "next_phase_authorized": false,
+      "no_installation": true,
+      "phase_only": true
+    },
+    "source": "project/MANAGEMENT_DIRECTIVE_01_RC04_C01_CONTINUATION.txt",
+    "source_sha256": "75b2663d2db06cc06b5f9f118afe208239482595e1a20d1e881297bc790e1849",
+    "date": "2026-12-05"
+  }
+]

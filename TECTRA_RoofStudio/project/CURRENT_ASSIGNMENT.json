@@ -1,0 +1,16 @@
+{
+  "authorization": "continue",
+  "authorized_from_release": "0.2.5",
+  "conditions": {
+    "next_phase_authorized": false,
+    "no_installation": true,
+    "phase_only": true
+  },
+  "delivery_status": "recoverable_development_checkpoint_installation_blocked",
+  "id": "MGMT-01-RC04-C01-CONTINUE",
+  "next_phase_authorized": false,
+  "phase": "01",
+  "phase_entry_authorization_id": "MGMT-00-RC02-AUTH01",
+  "release_version": "0.2.6",
+  "source": "project/MANAGEMENT_DIRECTIVE_01_RC04_C01_CONTINUATION.txt"
+}

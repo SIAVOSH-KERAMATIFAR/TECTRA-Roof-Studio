@@ -1,0 +1,126 @@
+{
+  "available_test_results": "quality/TEST_RESULTS.json",
+  "completed_modules": [
+    "Core numeric version checks",
+    "Manifest dependency ordering",
+    "Basic resource path guard",
+    "Command router contract",
+    "Geometry immutability contracts",
+    "Document-object-scoped transaction coordination and mocked recovery policy",
+    "Declared module service dependencies and lifecycle visibility",
+    "Release authorization, traceability and effective decision precedence"
+  ],
+  "core_version": "0.1.3",
+  "current_authorized_assignment": "Phase 01 RC04 continuation only; incomplete checkpoint C02",
+  "current_authorized_assignment_id": "MGMT-01-RC04-C01-CONTINUE",
+  "current_candidate_release": "Phase 01 RC04 C02",
+  "current_phase": "01",
+  "documentation_schema_version": 1,
+  "final_installation": "not_performed",
+  "initial_installation": "not_performed",
+  "known_blockers": [
+    "Windows 10+ Job Object process runner Add-Type compilation, native PowerShell regression and nested job compatibility unverified",
+    "Global retention of verified backups, staging, quarantine, settings and historical incident reports incomplete; per-operation verified journal retention implemented",
+    "Independent recovery distribution/trust and native failure injection pending",
+    "Full application audit and Revit 2027, pyRevit, IronPython and WPF runtime verification incomplete; installation blocked"
+  ],
+  "last_approved_archive": "TECTRA_RoofStudio_00_RC02.zip",
+  "last_approved_phase": "00",
+  "last_approved_release": "0.1.3",
+  "last_updated_timestamp": "2026-12-05T11:49:15.009906+00:00",
+  "next_phase_authorized": false,
+  "next_proposed_phase": "02",
+  "partially_implemented_modules": [
+    "Phase 01 read-only WPF interface and structured workspaces (runtime pending)",
+    "Installation/preflight/update/recovery (actual PowerShell and Windows pending)",
+    "Consolidated compatibility evidence and local failure reports (offline tested; runtime pending)"
+  ],
+  "pending_management_decisions": [
+    "Independent review and continuation of RC04; no installation authorization"
+  ],
+  "pending_requirements": [
+    "Complete RC04 remaining engineering and whole-application audit",
+    "Execute actual native regression, 36+6+3 mandatory gates and adversarial Windows tests",
+    "Independent review and separate controlled runtime authorization; no Phase 02"
+  ],
+  "phase_status": "development_incomplete",
+  "planned_modules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18"
+  ],
+  "product": "TECTRA Roof Studio",
+  "project_identifier": "tectra-roof-studio",
+  "release_version": "0.2.6",
+  "report_format": "markdown_and_chat_text",
+  "reporting_amendment": "A-001",
+  "runtime_verification": "PARTIAL — historical RC03 Windows 36 PASS / 0 FAIL / 0 SKIP, null fixture exit code; no live deployment; RC04 C02 native runtime not tested",
+  "specification_version": "2.0",
+  "unresolved_issues": [
+    "ISS-001",
+    "ISS-007",
+    "ISS-008",
+    "ISS-009",
+    "ISS-010",
+    "ISS-011",
+    "ISS-018",
+    "ISS-019",
+    "ISS-020",
+    "ISS-021",
+    "ISS-022",
+    "ISS-023",
+    "ISS-024",
+    "ISS-026",
+    "ISS-027",
+    "ISS-028",
+    "ISS-029",
+    "ISS-030",
+    "ISS-031",
+    "ISS-032",
+    "ISS-033",
+    "ISS-034",
+    "ISS-035",
+    "ISS-036",
+    "ISS-037",
+    "UI-001",
+    "UI-002"
+  ],
+  "development_protocol_amendment": "A-002",
+  "historical_runtime_evidence": [
+    {
+      "release": "0.2.2",
+      "result": "FAILED",
+      "source": "project/MANAGEMENT_REVIEW_01_RC01.md",
+      "observed": "File.Replace three-argument path is not of a legal form; compatibility report could not be saved; successful completion not reported"
+    },
+    {
+      "release": "0.2.3",
+      "result": "FAILED PREFLIGHT; 27 PASS / 1 FAIL / 0 SKIP; no live deployment",
+      "source": "quality/RUNTIME_RC02_WINDOWS.json",
+      "observed": "registered custom config without CLI failed Read-ConfigRoots at line 169; atomic report scope passed"
+    },
+    {
+      "release": "0.2.4",
+      "result": "BLOCKED — 36 PASS, 0 FAIL, 0 SKIP; null exit code; no live deployment",
+      "source": "quality/RC03_compatibility.json; quality/TECTRA-install-failure-589c3fc1006a4effb5931092cac612ab.json"
+    }
+  ],
+  "management_review_amendment": "A-003",
+  "hot_deployment_amendment": "A-004",
+  "reliability_amendment": "A-005"
+}

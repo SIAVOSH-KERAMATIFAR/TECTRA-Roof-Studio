@@ -1,0 +1,949 @@
+{
+  "schema": 1,
+  "baseline": "0.2.6",
+  "baseline_archive": "TECTRA_RoofStudio_01_RC04_C02.zip",
+  "baseline_archive_sha256": "9e45fbd5fd112a2e6d7228d628183527c9f5bc87b663df3cea46d5df33fbb29e",
+  "local_git_baseline": "abb5e7ce490a60e46dcd7542701a494d6408141c",
+  "local_bundle": "TECTRA_RC04_C02_source_migration.bundle",
+  "local_bundle_sha256": "e98800418888eb9e0f274b13fe22ccea0e6c8955b8e1fe548d4934137c78ecde",
+  "original_package_files": 196,
+  "inventory_as_of_parent": "26d9f016273826a2f39e17b908121e64198941dd",
+  "public_migration_complete": false,
+  "imported": [
+    {
+      "path": "INSTALL.bat",
+      "git_blob_sha1": "d26363b787dd0cb710efbfcc1ca23e2bda44f460"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "44b0c61b00c2b2da735ec3235f17d4aded8488ff"
+    },
+    {
+      "path": "RECOVER.bat",
+      "git_blob_sha1": "c605747af65edf6976a68d21a9e7e7c3208d85f3"
+    },
+    {
+      "path": "ROLLBACK.bat",
+      "git_blob_sha1": "99020e715e2bee2f089aa7adecd3c7d9a87cf15f"
+    },
+    {
+      "path": "START_HERE.md",
+      "git_blob_sha1": "d0bebff620a0ce1ca344f6a9cfe4baae21ff6a46"
+    },
+    {
+      "path": "START_TECTRA.bat",
+      "git_blob_sha1": "d26363b787dd0cb710efbfcc1ca23e2bda44f460"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Open Roof Studio.pushbutton/bundle.yaml",
+      "git_blob_sha1": "399d48cf9113f0f8e056557d4cb851775a1e9401"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Open Roof Studio.pushbutton/icon.png",
+      "git_blob_sha1": "8a19947f2aac71f21df5540e01f4d343d09a80df"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Open Roof Studio.pushbutton/script.py",
+      "git_blob_sha1": "2e4af73d80123c3c3dd5076134c14586d914c020"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/README.md",
+      "git_blob_sha1": "9be015969412d8dda7f5a9d4004ac7e81a5cd4f6"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Run Diagnostics.pushbutton/bundle.yaml",
+      "git_blob_sha1": "d525a20ca770c5140a1d9a7d0bc660bc4c106184"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Run Diagnostics.pushbutton/icon.png",
+      "git_blob_sha1": "c76362098ed0622eea38df2005d0587a930395ad"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Run Diagnostics.pushbutton/script.py",
+      "git_blob_sha1": "1cf4b6930eccec27d366ee5993e2612f6b5f295b"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Settings.pushbutton/bundle.yaml",
+      "git_blob_sha1": "7e690eb84f462e24683513a166cf12e0233b10f0"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Settings.pushbutton/icon.png",
+      "git_blob_sha1": "9e096f79f55a04bac11d9cb8df07ed0f15bdb568"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/Settings.pushbutton/script.py",
+      "git_blob_sha1": "64296d6b0cefe1e8d7d39806bb3e69c2ae53cc8d"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/bundle.yaml",
+      "git_blob_sha1": "89f9551139f675bbabf07eac7a0d6ea555678e14"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/icon.png",
+      "git_blob_sha1": "2c1215920df870e7a2977a883bccdae5b753146c"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/TECTRA Roof Studio.tab/Roof Studio.panel/System Manager.pushbutton/script.py",
+      "git_blob_sha1": "6cd4a5f2b0a7ed349aa63810977bf39ed82afab1"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/adapters/revit.py",
+      "git_blob_sha1": "75a98d8c389e0fb9f722318b98981746fc1250e4"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/geometry.py",
+      "git_blob_sha1": "3e3ec59a881cbfd96a051e8800bfa6869389d8c6"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/contracts/project.py",
+      "git_blob_sha1": "ced711400c9ccbc5829a28d85aaa57f072c39c74"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/config.py",
+      "git_blob_sha1": "6d72913c1c898f5bc290a7184be0a8096326d195"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/diagnostics.py",
+      "git_blob_sha1": "632ea5c980213909648361978ab589512986b8b2"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/registry.py",
+      "git_blob_sha1": "393e3021c034027a25cd2fcbb3d003e9db72009a"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/resources.py",
+      "git_blob_sha1": "98dac53a02fa5462dd1f66557ac72c3cc71bebc6"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/transactions.py",
+      "git_blob_sha1": "74134ce7533d5b7c01d53b213e4e41034444b1ed"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/validation.py",
+      "git_blob_sha1": "01949ec4995a3686ef25c7667399a20e463e1bdf"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/core/version.py",
+      "git_blob_sha1": "ef85bbbb91ba045735f39b19126dc79a8dcee675"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/modules/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/__init__.py",
+      "git_blob_sha1": "24473c64c390fa857ecc5e10636a3f40d1563893"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/application.py",
+      "git_blob_sha1": "02f6b8c2b605d4ab7ca184a474d103b328189f61"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/errors.py",
+      "git_blob_sha1": "174b4d30c816110f17c345f9f07c00dad8673cb4"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/host.py",
+      "git_blob_sha1": "7c81e12a992d423d7260eba911bd173fa55f74fe"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/inspection.py",
+      "git_blob_sha1": "b36c208a089d02b5c6e2b6f2d6991ca755ad8cfc"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/router.py",
+      "git_blob_sha1": "4240bc330f53ba60f5c8b62cc8e2f6b48ad65379"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/lib/tectra_roof/ui/window.py",
+      "git_blob_sha1": "04f265b1c3193a57c9c1d2b866f068bca44cc742"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/connections/README.md",
+      "git_blob_sha1": "7eaca5d886e732a8ce1c7750502ac4ccc3b07d88"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/details/README.md",
+      "git_blob_sha1": "7eaca5d886e732a8ce1c7750502ac4ccc3b07d88"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/families/README.md",
+      "git_blob_sha1": "7eaca5d886e732a8ce1c7750502ac4ccc3b07d88"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/icons/README.md",
+      "git_blob_sha1": "7eaca5d886e732a8ce1c7750502ac4ccc3b07d88"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/materials/README.md",
+      "git_blob_sha1": "7eaca5d886e732a8ce1c7750502ac4ccc3b07d88"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/modules.json",
+      "git_blob_sha1": "5514e226e9b97cd32c003d706c42e35c48f4125e"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/presets/famagusta.json",
+      "git_blob_sha1": "29d16805e93413694db08a804c0560af2862d2d4"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/profiles/README.md",
+      "git_blob_sha1": "7eaca5d886e732a8ce1c7750502ac4ccc3b07d88"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/ui/Studio.xaml",
+      "git_blob_sha1": "397cf2c6d9cb740772ce339f2fc6dd286b2d9358"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/resources/ui/Theme.xaml",
+      "git_blob_sha1": "3c78a905e50e59255a917b53b0c0bffafd002944"
+    },
+    {
+      "path": "TECTRA_RoofStudio.extension/tectra-install.json",
+      "git_blob_sha1": "a8ea276d08c0d8897bc6b8e9c9cec8cd09888e7a"
+    },
+    {
+      "path": "UPDATE.bat",
+      "git_blob_sha1": "3117cc060812bf795da35bbd6da667bd7d4e2f93"
+    },
+    {
+      "path": "architecture/ARCHITECTURE.md",
+      "git_blob_sha1": "6b2b3cecd225b1ef13db98f560b3f687d653a0e0"
+    },
+    {
+      "path": "architecture/DATA_CONTRACTS.md",
+      "git_blob_sha1": "2f638690b6034febb88c2ae97b4462b89e139182"
+    },
+    {
+      "path": "architecture/DEPENDENCY_MAP.md",
+      "git_blob_sha1": "5ca3599db6fd836c9a64c082732a513583ace325"
+    },
+    {
+      "path": "architecture/GEOMETRY_CONTRACTS.md",
+      "git_blob_sha1": "700d97239d6c6d195efd275733dfd7daaf9b1a00"
+    },
+    {
+      "path": "architecture/MIGRATION_STRATEGY.md",
+      "git_blob_sha1": "5666ec4cf97d15e8b1ae5a6d71478fbf90ee317c"
+    },
+    {
+      "path": "architecture/MODULE_REGISTRY.json",
+      "git_blob_sha1": "5514e226e9b97cd32c003d706c42e35c48f4125e"
+    },
+    {
+      "path": "architecture/OWNERSHIP_MODEL.md",
+      "git_blob_sha1": "0eecdc4ec7de3d1afae97ec1bb305c52c6d7db00"
+    },
+    {
+      "path": "architecture/decisions/ADR-0001-execution-engine.md",
+      "git_blob_sha1": "732363454d3b0805e4c18da9cd7353246ca9c694"
+    },
+    {
+      "path": "architecture/decisions/ADR-0002-modular-architecture.md",
+      "git_blob_sha1": "fa2e149aaffe5edbec870eb53f2c9916f9078ba6"
+    },
+    {
+      "path": "architecture/decisions/ADR-0003-project-persistence.md",
+      "git_blob_sha1": "c12c306a972b5c43ba77a2f76605d7ba166a783e"
+    },
+    {
+      "path": "architecture/decisions/ADR-0004-geometry-tolerances.md",
+      "git_blob_sha1": "ed9a63732762cf9abdfbeebbc67be2d51c0afa57"
+    },
+    {
+      "path": "architecture/decisions/ADR-0005-ui-framework.md",
+      "git_blob_sha1": "888f0133836f1eccd7330d6ee42741cbc25df38f"
+    },
+    {
+      "path": "architecture/decisions/ADR-0006-connection-representation.md",
+      "git_blob_sha1": "b7ff325b8909eeb06467f815bdb856239f1c6dcf"
+    },
+    {
+      "path": "documentation/CONNECTION_LIBRARY.md",
+      "git_blob_sha1": "9f957eb3551efaee221cd2f78b76bc01bdefe5b5"
+    },
+    {
+      "path": "documentation/DEVELOPER_GUIDE.md",
+      "git_blob_sha1": "9c7e19b04a1dde38918ccb45122e9bd276aafe86"
+    },
+    {
+      "path": "documentation/USER_GUIDE.md",
+      "git_blob_sha1": "4fb2ff6523d6570997d9cd6f6bd36ee8a01c7d88"
+    },
+    {
+      "path": "fixtures/rectangle_metres.json",
+      "git_blob_sha1": "5d5ca0b9f7b53f58b3b5b477e6e8fa1457af775d"
+    },
+    {
+      "path": "installer/Deploy.ps1",
+      "git_blob_sha1": "440ed6445da413ed94d3f90dabebff5a938904a8"
+    },
+    {
+      "path": "installer/Preflight.ps1",
+      "git_blob_sha1": "8556a11e8a109bdf19c9c0f82d4a0ec9d41f1172"
+    },
+    {
+      "path": "installer/ProcessRunner.cs",
+      "git_blob_sha1": "e9bb45e1eba68617dd7de4ee04cd84776cba09ea"
+    },
+    {
+      "path": "installer/ProcessRunner.ps1",
+      "git_blob_sha1": "598aaf537d65ebb6cbcba97b06945da8724e6865"
+    },
+    {
+      "path": "project/CURRENT_ASSIGNMENT.json",
+      "git_blob_sha1": "b52a0bef917b8be084e70a85a3dd4a4bcd14f88e"
+    },
+    {
+      "path": "project/CURRENT_ASSIGNMENT.md",
+      "git_blob_sha1": "23f847aaee1c82e3439eacca718cbee2cc04b6b1"
+    },
+    {
+      "path": "project/DEVELOPMENT_PROTOCOL.md",
+      "git_blob_sha1": "b483f92f937588cc0be9f2748607319758b7f743"
+    },
+    {
+      "path": "project/MANAGEMENT_DECISIONS.json",
+      "git_blob_sha1": "39f7da5dbbb7f1250555e33db75c2e33afd31fc1"
+    },
+    {
+      "path": "project/MASTER_SPECIFICATION.md",
+      "git_blob_sha1": "2b9f76c9da8f14fd0824bfa9ba27304c3b5fb3cc"
+    },
+    {
+      "path": "project/PROJECT_STATE.json",
+      "git_blob_sha1": "c285c1baf857f21abb66cf414ad7717cc1dfd866"
+    },
+    {
+      "path": "project/RC04_C02_CONTINUATION.md",
+      "git_blob_sha1": "8add623900b40f11f634aae3b75adb104f11f032"
+    },
+    {
+      "path": "project/REQUIREMENTS_MATRIX.csv",
+      "git_blob_sha1": "b9ea7ffb55d619ae1e376289e013ff58c58af81f"
+    },
+    {
+      "path": "project/ROADMAP.md",
+      "git_blob_sha1": "862870e1cad67c342c6244653333afb562818c0d"
+    },
+    {
+      "path": "project/SPECIFICATION_AMENDMENTS.json",
+      "git_blob_sha1": "147461ef1b626dbcf09809f3c293b006d3e2728c"
+    },
+    {
+      "path": "quality/ISSUE_REGISTER.json",
+      "git_blob_sha1": "ff7999bd05b8902ff7e36b024e3927e74032846b"
+    },
+    {
+      "path": "quality/ISSUE_REGISTER.md",
+      "git_blob_sha1": "d3b144398d8adb3ac4215ccb033540bf4751a22d"
+    },
+    {
+      "path": "quality/KNOWN_ISSUES.md",
+      "git_blob_sha1": "ed0f9cff8d4473963bd64646d351916304aafa21"
+    },
+    {
+      "path": "releases/RELEASE_MANIFEST.json",
+      "git_blob_sha1": "dca2eed4bee06457daad28fe731a6a08025feb53"
+    },
+    {
+      "path": "tests/test_checkpoint02.py",
+      "git_blob_sha1": "e973d51599b0d542532e9797e09b5d43ba612994"
+    },
+    {
+      "path": "tests/test_checkpoint03.py",
+      "git_blob_sha1": "a414bd676fa96ce073e6ff90e1c69f56a66d55ca"
+    },
+    {
+      "path": "tests/test_core.py",
+      "git_blob_sha1": "f9b948bf00cc6abbf1bdb051af178e0645e58130"
+    },
+    {
+      "path": "tests/test_deploy.ps1",
+      "git_blob_sha1": "706c59863948e1a16e00959f3bf6617137f5fc62"
+    },
+    {
+      "path": "tests/test_phase01.py",
+      "git_blob_sha1": "8e9d5aeb33742a19112cf880fa3df40d13f418e4"
+    },
+    {
+      "path": "tests/test_phase01_c02.py",
+      "git_blob_sha1": "fb4fb7a1dbbaf32d9179c389c15f3704c75fb6c1"
+    },
+    {
+      "path": "tests/test_phase01_payload.py",
+      "git_blob_sha1": "841e7fd1c7fdae6f5951a762b8a238ef82839642"
+    },
+    {
+      "path": "tests/test_phase01_rc01.py",
+      "git_blob_sha1": "27e7e56faf66427954eac1f42280f4c2f3d93c7b"
+    },
+    {
+      "path": "tests/test_phase01_rc02.py",
+      "git_blob_sha1": "2870be0e936af2608f2c62b05013bacc9a1fd0da"
+    },
+    {
+      "path": "tests/test_phase01_rc03.py",
+      "git_blob_sha1": "9d73404bc76eeb6e9922be9e8448b5957bcdd5e8"
+    },
+    {
+      "path": "tests/test_phase01_rc04.py",
+      "git_blob_sha1": "b06944d5b20903ea9f6fe6ca9fa2c3d2cff4e78a"
+    },
+    {
+      "path": "tests/test_phase01_rc04_c02.py",
+      "git_blob_sha1": "a0a57b2e4b949caaf080674cf413499fe6692c30"
+    },
+    {
+      "path": "tests/test_powershell_installer.py",
+      "git_blob_sha1": "b6fbcc9635759d293f37433dc6c8d9de2d203578"
+    },
+    {
+      "path": "tests/test_process_runner.ps1",
+      "git_blob_sha1": "65ae8f1676c3bec6de727d9d4460e8efbc578bd1"
+    },
+    {
+      "path": "tests/test_rc02_authorization.py",
+      "git_blob_sha1": "5f7867bd91b2c145f05a9abcb4d12f88cbae1a70"
+    },
+    {
+      "path": "tests/test_rc04_c02.ps1",
+      "git_blob_sha1": "c4666ca0fdd4f5e272b1e456710fa75e5c0c0e66"
+    },
+    {
+      "path": "tests/test_workflow.ps1",
+      "git_blob_sha1": "85eeb332c1de44f7396f9936b09be0809e59038b"
+    },
+    {
+      "path": "tests/verify_release.py",
+      "git_blob_sha1": "edd6cd9038baca9ad3ac526a9ebacb8765504e5b"
+    }
+  ],
+  "external": [
+    {
+      "path": "architecture/API_COMPATIBILITY.md",
+      "sha256": "5d708ca902156fce6e549feb9fca311f78e7e90b7ed4133bb10d39535f228287",
+      "size": 7225,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0007-C02-foundation-policies.md",
+      "sha256": "00c8c8cfdf2aca7d6a540ec2a2022caa5a79d2ec1d9f4e07fd3f62509edd628b",
+      "size": 1628,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0008-RC01-review-revision.md",
+      "sha256": "a445db49b2458898bcb7803773bd8c2f70f3b774c5ac26f688a03920efdd508f",
+      "size": 4473,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0009-RC02-authorization-precedence.md",
+      "sha256": "688dadaa376e0f7b08d9a43768e2e7c471b5a2db73b88641e7cc168019f99e2a",
+      "size": 3616,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0010-P01-modal-and-deployment.md",
+      "sha256": "669ca4d2b05e1bbf45ffb95b7c1a988099a9a3630b0f57d724deb12d4e541dce",
+      "size": 607,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0011-P01-C02-recovery-and-diagnostics.md",
+      "sha256": "83c6bd4b96ab2edbf9cbcce4366bb35e6c73b4e23c5c8f1d43c35bc21f87749e",
+      "size": 2385,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0012-P01-RC01-preflight.md",
+      "sha256": "495af79effe6e138cb2c5f0ff0da8bba6b3e03269355c8eec4fc69ebe6de7210",
+      "size": 1313,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0013-P01-RC02-hot-deployment.md",
+      "sha256": "6d523dbf8cd778f0c12ba29dfb14bc29999716c1912e7698b8a35148b9c36d45",
+      "size": 2312,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "architecture/decisions/ADR-0014-P01-RC03-config-and-evidence.md",
+      "sha256": "084dd35f29b053306c3e05f4489cdf3d46f9a943f15e2141da76f4659d6708f8",
+      "size": 1789,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/ATELIER_original_installer_reference.txt",
+      "sha256": "a4ad35d4d2c9a9249347d9194d7e9bf0e38da4794e700ef3ceeef59a239d5975",
+      "size": 467,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/INSTALLATION_GUIDE.md",
+      "sha256": "48ef49e393234035952d933f20672ee94db61673174d95cb99bc29c2ffa23b7e",
+      "size": 3480,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/TECHNICAL_REFERENCES.md",
+      "sha256": "1960c5d14fb4f11edd82ec535a3993b6848ebc716c2dd2e9f044bc56a625665f",
+      "size": 3202,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "documentation/UI_DESIGN_SYSTEM.md",
+      "sha256": "3ce045331ab7abb231fc1e7809c1ec7bf4356549c670a778597655107a06c69c",
+      "size": 1482,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/APPROVAL_HISTORY.md",
+      "sha256": "06310d49417fffb337ca9d73e9bad351b7d00cd6c3165a7b6ce263c760c07f91",
+      "size": 2488,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/HANDOFF.md",
+      "sha256": "bea64a8475ec7d669c561d0cf799f6aa058d80a2123665f468e5a51a066b1a43",
+      "size": 2136,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/IMPLEMENTATION_PLAN.md",
+      "sha256": "0551b0a3dd4613fea6b0eab97f9f90d8030b4c68870124ae1907da9bc4698471",
+      "size": 778,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_APPROVAL_RC02.md",
+      "sha256": "58be33dd0b6da20649d9bbd9f6d97adb313b39377242d112ab2695231647d94f",
+      "size": 991,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_DIRECTIVE_01_RC04_C01_CONTINUATION.txt",
+      "sha256": "75b2663d2db06cc06b5f9f118afe208239482595e1a20d1e881297bc790e1849",
+      "size": 13802,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_DIRECTIVE_01_RC04.txt",
+      "sha256": "035b87c918f434ed87f6417d97c9009ffc7e6becaf418458592995001c32ce23",
+      "size": 12161,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_01_C01.md",
+      "sha256": "7654b16327e09af6cee65fda10eeab083f46c290200c4cb3393594d00c051444",
+      "size": 1366,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_01_C02.md",
+      "sha256": "5e0df8ec9e78f164d9c9882485dda415f1e06683ccd8a76085d86c09ac5812c8",
+      "size": 2614,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_01_RC01.md",
+      "sha256": "8ad00891e4395a31f2afb2d41e8e968ff6f8ed07430509e2b2635cce0acae8b4",
+      "size": 31820,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_01_RC02.md",
+      "sha256": "fb12109ac2bbbb78ac1227bbf3585e2d53909e3e187949cc14ccf7358046d876",
+      "size": 3128,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_C01.md",
+      "sha256": "519ba65802a17c807a36ee70dcd347b3bda28b024ac7bca50b4b562c2ef19beb",
+      "size": 1650,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_C02.md",
+      "sha256": "c95e5368e0668c22078f9843e200b701c3f3f0bc55146eef00572b794dbd677a",
+      "size": 16126,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/MANAGEMENT_REVIEW_RC01.md",
+      "sha256": "38029bf3aa1aa830be05c8a759a5b15a6dee017251b61a107715d17e9b444f74",
+      "size": 3120,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/PENDING_DECISIONS.md",
+      "sha256": "924b3adeaa5aa2cea28959bde315dc663762b3e8f298242a34c2e1778b295b74",
+      "size": 1222,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/PROJECT_CONTEXT.md",
+      "sha256": "ab4e1f1788aa56b9a9c9343eb935c43560b550f20fff86bab0973ef7de2e92eb",
+      "size": 2112,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/RC04_C01_CONTINUATION.md",
+      "sha256": "40bcba5431bc78c899c851647d5df8464ca0054f00092ebe1f2521629f273e0f",
+      "size": 4768,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "project/SESSION_HISTORY.md",
+      "sha256": "58b9fd555524d3b813bd0994578a1f37fe3304634abe08a6524bcda5005b2ad8",
+      "size": 4878,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/ACCEPTANCE_GATE.md",
+      "sha256": "899d290378fcd45e87ecb55ac950c2ef437a8f670dc7e7e36950878d8dd05ad1",
+      "size": 3071,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/C02_RED_ADDITIONAL.txt",
+      "sha256": "d5bc6b7471ab309b7f727857497b85155d2f1ddb28e4c90f70931cd5d8692128",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/C02_RED_DOCUMENTATION.txt",
+      "sha256": "22256573e1969e0212ae37d695913721d83241d28bdffe31678b9533148c5cd6",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/C02_RED_TEST_LOG.txt",
+      "sha256": "9cbd3d869f76aecc55579081bdb26d9e0d8cd3c398f2c19ca4b9f74d381972e5",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/C03_LEGACY_FIXTURE_DIFF.txt",
+      "sha256": "50c44631ee876494fb26eaf45810f9c29cce1081dd1d9693afe3ad4fb3ea710a",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/C03_RED_TEST_LOG.txt",
+      "sha256": "ba7d9e88a4f37f6f352ac5358de9a460a63b096d4a2401da400ba062162157a4",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_C02_RED.txt",
+      "sha256": "f0278ec143ad2f8b992ae00543d47afb26fc4f04b906debf97011cc321b83fd6",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC01_LEGACY_TEST_DIFF.txt",
+      "sha256": "07b60dfaddbfc9ae12cc302835fdf92dd47e333d62b774e0fe9ebbc550200a39",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC01_RED.txt",
+      "sha256": "e929bd9b1918f2f51ead7a6876cd1e0a966143a50a4c22c5e2884ac56bfaf2f1",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC02_LEGACY_TEST_DIFF.txt",
+      "sha256": "d34192443a1ef7529a1ef23588ef6f49251a3b76b9333ed757ca866b47883765",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC02_RED_LOG.txt",
+      "sha256": "43d029d820fbc824beb7a1095c60ae406ca57e255380734a6c56f8922e13dabe",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC03_RED_LOG.txt",
+      "sha256": "3071af2414284745fd9f3c1aa2ac5b2d05320f3d617bec9c0676bde4be6a279c",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC03_TEST_DIFF.txt",
+      "sha256": "085801d14a8526403c6dc0b23fc3e093c0de5323e1df7f43fe61fc21067b0a9f",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RC04_C02_TEST_DIFF.txt",
+      "sha256": "6d00b2daad1ede9cf3357efc1e70a8929994d00e0a0ff582d1b5ccf6ce3b2ddd",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_RED.txt",
+      "sha256": "2ad8680b40fa458e7eac07f533d1699e68c54e3ec3eeeb83f0b1d9087ee16362",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/P01_TARGETED_TEST_LOG.txt",
+      "sha256": "d34902d5f9691f64795a8db7e18edb2bce9cf07f6ad51b2fed2468e2a35586dd",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/PRE_SUBMISSION_REVIEW.md",
+      "sha256": "a8a926b979f6b22e3d11a63609139938a0bb9282be2472f2a1dba643c3830d20",
+      "size": 983,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/PS51_COMPATIBILITY_REVIEW.md",
+      "sha256": "6b934ee95bef5583f727ef214c7ee686cbaef2c27c87dd2b05f364c07cad4ad4",
+      "size": 5292,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RC02_RED_ADDITIONAL.txt",
+      "sha256": "6fd35f5f283adc557a85a6b578dda4903fc6d547ab0750226247e9db39a7f89f",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC02_RED_TEST_LOG.txt",
+      "sha256": "e699c01a7718217ea5b1f06f36fe08e3782e3e208b234f18813e8ca1076b97df",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC03_compatibility.json",
+      "sha256": "fae621fd3648ceed7e730b5247445aea2ee44336292f42171847a5330ca8d1f8",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC03_OFFLINE_TEST_LOG.txt",
+      "sha256": "40048c768e6c9c3ea72a585c631ae9ac8e592d1bd129e72e4edc93b65b9b0c76",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC03_OFFLINE_TEST_RESULTS.json",
+      "sha256": "1699f9f598283ce9526f082d9fd6ae0a742d4da33ac8c526bf36669fba1c67ae",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RC04_C02_RESEARCH_AND_REVIEW.md",
+      "sha256": "1a5748f8319620996033d1083a5ff6ea8fb57018fdc41a3376ed0209c2d73779",
+      "size": 4810,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RC04_HANDOFF_SHA256.json",
+      "sha256": "744c095a9979369f652a3a831d605e5622533d6c4d2303658369c46c660c5587",
+      "size": 614,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RC04_PROCESS_RESEARCH.md",
+      "sha256": "cfd9a1a4060e8ca8edad2464a70d208cf319ea9d5ef1a5c52cd7ece5153ab2de",
+      "size": 1181,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RED_TEST_LOG.txt",
+      "sha256": "024f155f6bbdef01106ff42008174a6d513c839d89c6ee75d4cf16c5dc155066",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/REGRESSION_REPORT.md",
+      "sha256": "d6f1d71fb5326ff07508770c574d3fea592d4c01be565c89395012d9bed61ce9",
+      "size": 2155,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RESOLVED_ISSUES.md",
+      "sha256": "f5fc6440a9ed61ab51cbf2e8ac841ce8b73e7fa3b76aed996d77685b84510f57",
+      "size": 5787,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RISK_REGISTER.md",
+      "sha256": "67514ae21125ab8ec63ba0ae487cac3f5d0b89a9f598756c6abda264b64e8acf",
+      "size": 2110,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/RUNTIME_RC02_WINDOWS.json",
+      "sha256": "983289c8053700d9cde4848a99dd2da051b7ef9dc43a73ec20b0589d99434248",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/RUNTIME_VERIFICATION.md",
+      "sha256": "9a31956d1d797f1f7ffef3e8c8f96a898fe5ab0ffd015f3f63005c1e5f01abd0",
+      "size": 1882,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/TECTRA-install-failure-589c3fc1006a4effb5931092cac612ab.json",
+      "sha256": "9072f33a05a7dc58f9158c743f6a965b97fefe0351f553b5a1147f14e7f06e7e",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/TEST_LOG.txt",
+      "sha256": "7b5a49f7c817f8ade8649cfa4ec361b7a243865c1a41f4c5e5fa5480844704c6",
+      "reason": "original raw evidence retained externally pending privacy review"
+    },
+    {
+      "path": "quality/TEST_PLAN.md",
+      "sha256": "5ccde3a5d1c2f407926d3636c064fc5c0a2da8a760060c3d052bb5038b5f870b",
+      "size": 2601,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "quality/TEST_RESULTS.json",
+      "sha256": "aac52efd3abd3e6ec1027f27ccf496a7a241cf98b30558fa58926c63f05a4b5e",
+      "size": 25468,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/C02_FILE_CHANGES.json",
+      "sha256": "a6282e2e3e44a9f4f34c129a52ebbb0101d825d23a29a4456b207052e5a15ba3",
+      "size": 2227,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/CHANGELOG.md",
+      "sha256": "957569419bddb53462250fdbf0128c2b1271944488f5fac45dd06c1e8a0534a2",
+      "size": 4772,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/FILE_MANIFEST.sha256",
+      "sha256": "0382fc8bde9989ad404a0e758c1aaa409c650e44db59ef347ccdcff29b7cf879",
+      "size": 21222,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_C01.zip",
+      "sha256": "2e1c42993af53fd8a7efdbdfe3fad332a5c63109431f50aa816237b57a435e92",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_C02.zip",
+      "sha256": "299a23877b9db8a110239504386b4423e981e48d082e62b1e24cba54e532e7d7",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_RC01.zip",
+      "sha256": "d7990de2bc48d6d953145d788499f3106383cf60f84b03bbf2e2955f675f9fc2",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_00_RC02.zip",
+      "sha256": "0454e39b0ba87741d6eb0aa6ef1abec349007b9d63af0fc3aaaf550504a00ac1",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_C01.zip",
+      "sha256": "6e586f7bb74d41356b1b782f63674f819edc0bc38a56b646f3b18914ea7b06c3",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_C02.zip",
+      "sha256": "12b82b938d046329d29abfe980f6a2ae4eeb51450719eee37249062f79b8fdd0",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC01.zip",
+      "sha256": "d862fe3bf7dc2c16f43a916e76bbd1648630a5989e35344925f9920bc8e296e1",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC02.zip",
+      "sha256": "13750bccd9c80a58169790dc928d92256310244b378aae4f67b675b29502fe38",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC03.zip",
+      "sha256": "f1f069e2d9a1235d45e2227bc0bbfca123c20c434b9861e063e7c73acc429f70",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/history/TECTRA_RoofStudio_01_RC04_C01.zip",
+      "sha256": "7f9b412fc6fbe514cd4633af454f5a361643c6154171f6e51eaf9d66ad3f40ae",
+      "reason": "historical archive; retain outside public repository"
+    },
+    {
+      "path": "releases/P01_C01_FILE_CHANGES.json",
+      "sha256": "9792e2c759c028f0aeaf36c3c1368c888ed53c8ff89c4e2b7e077bc5713381f2",
+      "size": 3186,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_C02_FILE_CHANGES.json",
+      "sha256": "16a7da79bc55c86145e559b713a2220ca0c5747d9024c27fb6e7d5b36a889a82",
+      "size": 2552,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC01_FILE_CHANGES.json",
+      "sha256": "6d28da083025af44356890dbe25c5415814d25ac3e36e5af282083ec3225e628",
+      "size": 8148,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC02_FILE_CHANGES.json",
+      "sha256": "3ac1db23ff9e0d25cf1aa22fc9a081d62790c2fa84e9a81347167258165150be",
+      "size": 8684,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC03_FILE_CHANGES.json",
+      "sha256": "711089e692c33bf6a33677dd86d979b232d617199d9cd092e83a16c9c3ca8657",
+      "size": 8933,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC04_C01_FILE_CHANGES.json",
+      "sha256": "4edaf0155972664837da4fe0471b644161936f4cbfb4067d836ec5a582fc9762",
+      "size": 2600,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/P01_RC04_C02_FILE_CHANGES.json",
+      "sha256": "c2505f37b1a69a64d0f7ba6b7c81f7f065fa2f4cf4c27bf36a400fcdef62406c",
+      "size": 10177,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/RC01_FILE_CHANGES.json",
+      "sha256": "a05fb934a9926f16cd4add5e3581e7b38c082f84e9d585cade010834c19a7a7b",
+      "size": 1963,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/RC02_FILE_CHANGES.json",
+      "sha256": "85875d14a868b52ab9751de280aadd5ef11bc1b68c9d7047d891a45e345e4634",
+      "size": 1537,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "releases/RELEASE_NOTES.md",
+      "sha256": "8bf5f40c045d6c83de1d9437521868b1566c7d89ea62a0811ecade88e5d5d055",
+      "size": 1250,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    },
+    {
+      "path": "reports/PHASE_REPORT.md",
+      "sha256": "7a588233a5edc4c683232bbb6a628079e0ab553b1e4b96c60df5b3a0e61af977",
+      "size": 3375,
+      "reason": "Retained in verified original archive; source/document migration and review remain open; not included in review distribution"
+    }
+  ],
+  "external_location": "Original TECTRA_RoofStudio_01_RC04_C02.zip preserved in ChatGPT Library; verified archive SHA-256 above. Each member is TECTRA_RoofStudio/<path>. Private original archive not published to GitHub.",
+  "unclassified_or_pending": 0,
+  "external_source_pending": 56
+}

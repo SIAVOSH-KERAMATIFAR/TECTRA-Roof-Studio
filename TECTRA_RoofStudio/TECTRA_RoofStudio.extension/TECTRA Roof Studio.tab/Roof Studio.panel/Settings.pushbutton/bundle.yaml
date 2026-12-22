@@ -1,0 +1,6 @@
+title: Settings
+tooltip: Configure local preferences
+
+engine:
+  clean: true
+  persistent: false

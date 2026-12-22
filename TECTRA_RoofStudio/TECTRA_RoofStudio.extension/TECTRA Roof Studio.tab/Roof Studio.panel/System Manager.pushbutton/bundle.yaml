@@ -1,0 +1,6 @@
+title: System Manager
+tooltip: Inspect actual module registry
+
+engine:
+  clean: true
+  persistent: false

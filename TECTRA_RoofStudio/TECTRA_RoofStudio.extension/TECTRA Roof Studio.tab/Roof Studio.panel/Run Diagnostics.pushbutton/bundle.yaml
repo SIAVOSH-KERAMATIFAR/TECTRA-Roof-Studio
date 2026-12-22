@@ -1,0 +1,6 @@
+title: Run Diagnostics
+tooltip: Inspect and export local diagnostics
+
+engine:
+  clean: true
+  persistent: false

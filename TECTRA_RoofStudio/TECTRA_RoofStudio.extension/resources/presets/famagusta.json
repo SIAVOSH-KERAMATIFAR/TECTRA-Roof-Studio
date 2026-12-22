@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "Famagusta Market - Long Span Steel Roof",
+  "frame_spacing_m": 8,
+  "purlin_spacing_m": 1.5,
+  "reference_clear_heights_m": [
+    5,
+    10,
+    15,
+    10
+  ],
+  "mezzanine_ffl_m": 5,
+  "truss_depth_ratio": [
+    0.0666666667,
+    0.1
+  ],
+  "profiles": [
+    "RHS",
+    "SHS"
+  ],
+  "covering": "Aluminum standing seam",
+  "cover_thickness_mm": 0.9,
+  "insulation": "Mineral wool",
+  "insulation_thickness_mm": [
+    180,
+    200
+  ],
+  "drawing_scales": [
+    50,
+    20,
+    10,
+    5
+  ],
+  "engineering_verified": false
+}

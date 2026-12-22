@@ -1,0 +1,22 @@
+name: RC04 C02 isolated process runner smoke
+on:
+  pull_request:
+    paths:
+      - 'TECTRA_RoofStudio/installer/ProcessRunner.cs'
+      - 'ci/verify_runner_isolated.ps1'
+      - '.github/workflows/rc04-runner-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runner-smoke:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run isolated Windows PowerShell 5.1 checks
+        shell: powershell
+        run: |
+          & ./ci/verify_runner_isolated.ps1
