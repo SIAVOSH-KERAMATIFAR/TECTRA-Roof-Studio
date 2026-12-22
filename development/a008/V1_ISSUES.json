@@ -70,7 +70,13 @@
       "c05": {
         "plate_generation": "Bounded horizontal rectangular native reference plate; offline public writer tests; Revit 2027 verification outstanding",
         "anchors": "OPEN",
-        "fabrication_drawings": "OPEN"
+        "fabrication_drawings": "OPEN",
+        "model_detail": "Model-derived C05 detail view 1:5 / 1:10 with measured plate width, length, thickness and bottom elevation; offline writer tests; native host pending",
+        "anchor_layout": "OPEN",
+        "anchor_production": "OPEN",
+        "drilling": "OPEN",
+        "welding": "OPEN",
+        "structural_capacity": "Requires independent engineering review"
       }
     },
     {

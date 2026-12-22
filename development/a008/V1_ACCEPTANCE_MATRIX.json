@@ -806,7 +806,8 @@
         "development/a007/tests/test_connection_library.py",
         "development/a007/tests/test_connection_joint.py",
         "development/a007/tests/test_independent_connections.py",
-        "development/a007/tests/test_base_plate_generation.py"
+        "development/a007/tests/test_base_plate_generation.py",
+        "development/a007/tests/test_base_detail.py"
       ],
       "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
       "status": "PARTIAL",
@@ -816,7 +817,13 @@
       "c05": {
         "plate_generation": "Bounded horizontal rectangular native reference plate; offline public writer tests; Revit 2027 verification outstanding",
         "anchors": "OPEN",
-        "fabrication_drawings": "OPEN"
+        "fabrication_drawings": "OPEN",
+        "model_detail": "Model-derived C05 detail view 1:5 / 1:10 with measured plate width, length, thickness and bottom elevation; offline writer tests; native host pending",
+        "anchor_layout": "OPEN",
+        "anchor_production": "OPEN",
+        "drilling": "OPEN",
+        "welding": "OPEN",
+        "structural_capacity": "Requires independent engineering review"
       }
     },
     {
@@ -839,7 +846,8 @@
       "applicable_test_files": [
         "development/a007/tests/test_connection_library.py",
         "development/a007/tests/test_independent_connections.py",
-        "development/a007/tests/test_base_plate_generation.py"
+        "development/a007/tests/test_base_plate_generation.py",
+        "development/a007/tests/test_base_detail.py"
       ],
       "evidence": "Guarded independent C15/C16 selection and creation, native face-contact checks, source fingerprints and dependency protection implemented; offline tests passed at 9e5a052; native Revit verification outstanding.",
       "status": "PARTIAL",
@@ -849,7 +857,13 @@
       "c05": {
         "plate_generation": "Bounded horizontal rectangular native reference plate; offline public writer tests; Revit 2027 verification outstanding",
         "anchors": "OPEN",
-        "fabrication_drawings": "OPEN"
+        "fabrication_drawings": "OPEN",
+        "model_detail": "Model-derived C05 detail view 1:5 / 1:10 with measured plate width, length, thickness and bottom elevation; offline writer tests; native host pending",
+        "anchor_layout": "OPEN",
+        "anchor_production": "OPEN",
+        "drilling": "OPEN",
+        "welding": "OPEN",
+        "structural_capacity": "Requires independent engineering review"
       }
     },
     {

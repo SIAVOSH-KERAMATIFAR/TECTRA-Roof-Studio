@@ -404,6 +404,111 @@ class RevitWriter(object):
         return dict(column=owner,plate_uid=plate.UniqueId,foundation_uid=foundation.UniqueId,
                     lower_seat=bottom,upper_seat=top,plate_thickness_m=thickness,engineering_verified=False)
 
+    def _detail_source(self,plate):
+        db=self.db
+        if (plate is None or not plate.IsValidObject or not plate.Document.Equals(self.doc)
+                or self.doc.GetElement(plate.UniqueId) is None):
+            raise ValueError('C05 detail source plate is missing from the active document')
+        if plate.Category is None or not plate.Category.Id.Equals(db.ElementId(db.BuiltInCategory.OST_StructConnectionPlates)):
+            raise ValueError('Select a generated C05 steel plate')
+        storage,record=self._verified_system(plate)
+        if record.get('plan',{}).get('mode')!='column_base' or record.get('elements')!=[plate.UniqueId]:
+            raise ValueError('C05 plate ownership is missing or changed')
+        comp=Component.from_dict(self._read(plate,self._schema())['component'])
+        cfg=comp.configuration
+        if comp.module_id!='M11' or cfg.get('role')!='base_plate': raise ValueError('Invalid base plate ownership')
+        column=self.doc.GetElement(cfg['column_uid'])
+        foundation=self.doc.GetElement(cfg['foundation_uid'])
+        if (column is None or foundation is None or record.get('source_unique_id')!=foundation.UniqueId
+                or self._independent_source(column,self._schema())!=record.get('source_ownership')):
+            raise ValueError('C05 column or foundation identity changed')
+        self._verified_system(column)
+        lo,hi=self._plate_extent(plate,True)
+        size=[hi[k]-lo[k] for k in range(3)]
+        saved=cfg.get('dimensions_m',[])
+        if len(saved)!=3 or max(abs(x-y) for x,y in zip(size,saved))>1e-7 or abs(lo[2]-cfg['elevation_m'])>1e-7:
+            raise ValueError('C05 plate dimensions or elevation changed')
+        return dict(plate_uid=plate.UniqueId,column_uid=column.UniqueId,foundation_uid=foundation.UniqueId,
+                    storage_uid=storage.UniqueId,system=comp.system_id,lo=list(lo),hi=list(hi),size=size,
+                    plate_digest=self._fingerprint(plate),foundation_digest=self._fingerprint(foundation))
+
+    def _draw_base_detail(self,source,scale,name):
+        db=self.db
+        types=[t for t in db.FilteredElementCollector(self.doc).OfClass(db.ViewFamilyType)
+               if t.ViewFamily==db.ViewFamily.Detail]
+        if not types: raise ValueError('No Detail view family type in this project')
+        lo,hi=source['lo'],source['hi']
+        x,y,t=source['size']
+        # Model coordinates in metres. Leave 65 mm of paper space for the legend.
+        margin=0.01*scale
+        frame=db.Transform.Identity
+        frame.Origin=self.xyz(Point(lo[0],lo[1],hi[2]))
+        frame.BasisX=db.XYZ.BasisX.Negate()
+        frame.BasisY=db.XYZ.BasisY
+        frame.BasisZ=db.XYZ.BasisZ.Negate()
+        box=db.BoundingBoxXYZ()
+        box.Transform=frame
+        box.Min=self.xyz(Point(-x-margin-0.065*scale,-margin,-margin))
+        box.Max=self.xyz(Point(margin,y+margin,t+margin))
+        view=db.ViewSection.CreateDetail(self.doc,types[0].Id,box)
+        view.Scale=scale
+        view.Name=name
+        anchor=self.xyz(Point(hi[0]+margin,hi[1],hi[2]))
+        lines=['C05 base plate','Width %.3f mm'%(x*1000),'Length %.3f mm'%(y*1000),
+               'Thickness %.3f mm'%(t*1000),'Bottom elevation %.6f m'%lo[2]]
+        label='\r'.join(lines)
+        style=self.doc.GetDefaultElementTypeId(db.ElementTypeGroup.TextNoteType)
+        note=db.TextNote.Create(self.doc,view.Id,anchor,label,style)
+        return view,note,label
+
+    def _detail_placement(self,view,note):
+        box=view.CropBox
+        transform=box.Transform
+        vectors=[box.Min,box.Max,transform.Origin,transform.BasisX,transform.BasisY,transform.BasisZ,note.Coord]
+        return [bool(view.CropBoxActive)]+[[round(p.X,8),round(p.Y,8),round(p.Z,8)] for p in vectors]
+
+    def _check_base_detail(self,view,tag,source,scale,name):
+        note=self.doc.GetElement(tag.get('note_uid'))
+        if (tag.get('view_uid')!=view.UniqueId or tag.get('source')!=source or tag.get('scale')!=scale
+                or view.Scale!=scale or view.IsTemplate or view.Name!=name or note is None
+                or self._detail_placement(view,note)!=tag.get('placement')
+                or not note.OwnerViewId.Equals(view.Id) or note.Text.splitlines()!=tag['label'].splitlines()
+                or not any(e.Id.Equals(self.doc.GetElement(source['plate_uid']).Id) for e in
+                           self.db.FilteredElementCollector(self.doc,view.Id).OfCategory(
+                               self.db.BuiltInCategory.OST_StructConnectionPlates).WhereElementIsNotElementType())):
+            raise ValueError('C05 detail view or source is stale; review its ownership, visibility and measurements')
+
+    def create_base_detail(self,plate,scale):
+        self._authorize()
+        if scale not in (5,10): raise ValueError('C05 detail scale must be 1:5 or 1:10')
+        source=self._detail_source(plate)
+        key='base-detail:'+plate.UniqueId+':'+str(scale)
+        name='TECTRA C05 '+plate.UniqueId+' 1-'+str(scale)
+        schema=self._schema()
+        matches=[]
+        for view in self.db.FilteredElementCollector(self.doc).OfClass(self.db.ViewSection):
+            tag=self._read(view,schema)
+            if (tag or {}).get('documentation_key')==key or view.Name==name:
+                if (tag or {}).get('documentation_key')!=key: raise ValueError('C05 detail name already occupied')
+                matches.append((view,tag))
+        if len(matches)>1: raise ValueError('Ambiguous duplicate C05 detail views')
+        if matches:
+            view,tag=matches[0]
+            self._check_base_detail(view,tag,source,scale,name)
+            return view.Id
+        def write():
+            self.schema=schema
+            view,note,label=self._draw_base_detail(source,scale,name)
+            self.doc.Regenerate()
+            tag=dict(schema=1,kind='documentation',placement=self._detail_placement(view,note),source_system_id=source['system'],documentation_key=key,
+                     view_uid=view.UniqueId,note_uid=note.UniqueId,source=source,label=label,scale=scale)
+            self._tag(view,tag)
+            self.doc.Regenerate()
+            if self._detail_source(plate)!=source: raise ValueError('C05 plate or source changed while creating detail')
+            self._check_base_detail(view,self._read(view,schema),source,scale,name)
+            return view.Id
+        return create_with_transaction(self.adapter,write)
+
     def _plate_extent(self,element,rectangular=False):
         solids=self._physical_solids(element)
         pts=[from_xyz(v).xyz() for solid,_ in solids for face in solid.Faces

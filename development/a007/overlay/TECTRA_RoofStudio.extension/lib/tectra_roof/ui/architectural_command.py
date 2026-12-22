@@ -361,7 +361,7 @@ def launch(uiapp,local):
     doc=uidoc.Document
     if not doc.IsValidObject or doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable: raise ValueError('Writable Revit project required')
     guard=OperationGuard(local); guard.check()
-    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams','Connect owned primary beam to column (C15)','Connect owned transfer beam to support (C16)','Connect another beam system to shared column (C17)','Inspect existing foundation and steel base plate (C05)','Generate horizontal steel base plate (C05)']
+    inputs=['Enter boundary coordinates','Pick corner points in active work plane','Select closed model lines','Select existing floor top face','Frame existing roof top face','Frame owned TECTRA geometric roof','Validate / export owned system schedule','Create owned system section','Delete verified owned system','Create independent primary / transfer beams','Edit verified independent beams','Connect owned primary beam to column (C15)','Connect owned transfer beam to support (C16)','Connect another beam system to shared column (C17)','Inspect existing foundation and steel base plate (C05)','Generate horizontal steel base plate (C05)','Create model detail of owned C05 base plate']
     method=forms.SelectFromList.show(inputs,title='TECTRA | Roof input',button_name='Continue',multiselect=False)
     if not method: return None
     patch=None; existing=False; thickness=None; source_ref=None; source_id=None; owned=False
@@ -371,6 +371,19 @@ def launch(uiapp,local):
         return threading.current_thread().ident==tid and doc.IsValidObject and current is not None and current.Document.Equals(doc)
     writer=RevitWriter(doc,DB,context)
     try:
+        if method==inputs[16]:
+            plate=doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,'Select generated C05 base plate').ElementId)
+            choice=forms.SelectFromList.show(['1:5','1:10'],title='C05 detail scale',multiselect=False)
+            if not choice: return None
+            if not context(): raise RuntimeError('Active project changed')
+            guard.begin()
+            try: vid=writer.create_base_detail(plate,int(choice.split(':')[1]))
+            except BaseException:
+                guard.finish(safe_rollback_observed(writer.adapter))
+                raise
+            guard.finish(True)
+            uidoc.RequestViewChange(doc.GetElement(vid))
+            return 'C05 model detail: '+doc.GetElement(vid).Name
         if method==inputs[15]:
             col,foundation,pattern=[doc.GetElement(uidoc.Selection.PickObject(ObjectType.Element,prompt).ElementId)
                                   for prompt in ('Select owned column','Select supporting foundation','Select rectangular native reference plate with required dimensions')]
